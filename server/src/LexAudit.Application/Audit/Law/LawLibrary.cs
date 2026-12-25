@@ -73,6 +73,10 @@ public sealed class LawArticle
 
     /// <summary>Passages copied word for word from the official text.</summary>
     public required List<string> Text { get; init; }
+
+    /// <summary>The day from which this wording applies. A contract signed earlier may fall under an older text.
+    /// Null when it also reaches contracts signed before it, such as a cap on rent renewals or a step required before court.</summary>
+    public required DateOnly? Since { get; init; }
 }
 
 public sealed class LegalField

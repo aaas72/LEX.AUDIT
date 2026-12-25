@@ -108,7 +108,8 @@
       "ERROR_NOT_CONTRACT": "This document does not look like a contract.",
       "ERROR_ANALYSIS": "The analysis could not be completed, so there is no result for this contract. Please try again.",
       "ERROR_LAW": "Choose the law that governs the contract.",
-      "ERROR_RELATION": "Say who the two parties are."
+      "ERROR_RELATION": "Say who the two parties are.",
+      "ERROR_DATE": "The signing date cannot be in the future."
     },
     "SCANNING": {
       "WATERMARK": "TRUST THE AUDIT"
@@ -190,7 +191,13 @@
       "CHECK": "Check first",
       "LAW_TEXT": "Text of the law",
       "CITATION": "{{law}} no. {{number}}, article {{article}}",
-      "VERSION": "Law library version {{version}}. Articles compared with the official texts on {{date}}."
+      "VERSION": "Law library version {{version}}. Articles compared with the official texts on {{date}}.",
+      "SIGNED_EARLIER": "The contract was signed before this text took effect on {{date}}, so an older text may apply. Ask a lawyer.",
+      "FULL_ARTICLE": "Read the whole article"
+    },
+    "SIGNED_ON": {
+      "QUESTION": "When was the contract signed? (optional)",
+      "NOTE": "If the law has changed since then, we tell you that an older text may apply. Leave it empty if the contract is not signed yet."
     }
   },
   "PRIVACY_PAGE": {
@@ -349,6 +356,7 @@
     "SETTINGS": "Settings",
     "AUDIT_PAGE": "Scan Page",
     "CONTRACTS": "Records",
+    "LAW": "Law library",
     "LOGOUT": "Logout"
   },
   "SETTINGS": {
@@ -387,5 +395,20 @@
       "Failed": "Failed",
       "NoReport": "No report"
     }
+  },
+  "LAW_PAGE": {
+    "TITLE": "Turkish law library",
+    "SUBTITLE": "Search the official text of the laws that govern contracts.",
+    "LABEL": "Word or article number",
+    "PLACEHOLDER": "For example: TBK 344 or kira bedeli",
+    "HINT": "The laws are in Turkish, so Turkish words work best. English words only find articles that our rules rest on.",
+    "SEARCH": "Search",
+    "EMPTY": "No article matches. Try a Turkish word or the number of the article.",
+    "ERROR": "The search failed. Please try again.",
+    "ERROR_QUERY": "Type a search of up to 200 characters.",
+    "NOTE": "The search shows articles about a subject. It does not mean that they apply to your contract.",
+    "RULES": "Rules that rest on this article",
+    "OFFICIAL": "Official text",
+    "CITATION": "{{law}} no. {{number}}, article {{article}}"
   }
 }

@@ -30,7 +30,18 @@ describe('UploadZoneComponent', () => {
     zone.selectRelation(PartyRelation.Consumer);
     choose();
 
-    expect(sent).toEqual([{ file, role: UserRole.Client, law: GoverningLaw.Turkey, relation: PartyRelation.Consumer }]);
+    expect(sent).toEqual([{ file, role: UserRole.Client, law: GoverningLaw.Turkey, relation: PartyRelation.Consumer, signedOn: null }]);
+  });
+
+  it('sends the signing date only for the law that uses it', () => {
+    zone.selectRole(UserRole.Employee);
+    zone.signedOn = '2018-05-01';
+    zone.selectLaw(GoverningLaw.Turkey);
+    choose();
+    zone.selectLaw(GoverningLaw.Other);
+    choose();
+
+    expect(sent.map(request => request.signedOn)).toEqual(['2018-05-01', null]);
   });
 
   for (const [role, law] of [[UserRole.Employee, GoverningLaw.Turkey], [UserRole.Client, GoverningLaw.Other]]) {

@@ -122,7 +122,7 @@ public class AuditOrchestrator
         await Notify("Applying the playbook", 60);
         var findings = new PlaybookAuditor(_playbook).Audit(clauses, reading, overview, role, language);
 
-        var legal = law == null ? null : new LegalAuditor(law).Audit(clauses, reading, overview, role, relation, language);
+        var legal = law == null ? null : new LegalAuditor(law).Audit(clauses, reading, overview, role, relation, language, contract.SignedOn);
 
         await Notify("Reviewing high risks", 65);
         await new FindingReviewer(_playbook).ReviewAsync(model, findings, clauses, role, ct);

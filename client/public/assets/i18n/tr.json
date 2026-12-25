@@ -108,7 +108,8 @@
       "ERROR_NOT_CONTRACT": "Bu belge bir sözleşmeye benzemiyor.",
       "ERROR_ANALYSIS": "Analiz tamamlanamadı, bu nedenle bu sözleşme için sonuç yok. Lütfen tekrar deneyin.",
       "ERROR_LAW": "Sözleşmeye uygulanan hukuku seçin.",
-      "ERROR_RELATION": "Tarafların kim olduğunu seçin."
+      "ERROR_RELATION": "Tarafların kim olduğunu seçin.",
+      "ERROR_DATE": "İmza tarihi gelecekte olamaz."
     },
     "SCANNING": {
       "WATERMARK": "DENETİME GÜVEN"
@@ -190,7 +191,13 @@
       "CHECK": "Önce kontrol edin",
       "LAW_TEXT": "Kanun metni",
       "CITATION": "{{number}} sayılı {{law}}, madde {{article}}",
-      "VERSION": "Hukuk kütüphanesi sürümü {{version}}. Maddeler {{date}} tarihinde resmî metinlerle karşılaştırıldı."
+      "VERSION": "Hukuk kütüphanesi sürümü {{version}}. Maddeler {{date}} tarihinde resmî metinlerle karşılaştırıldı.",
+      "SIGNED_EARLIER": "Sözleşme, bu metnin yürürlüğe girdiği {{date}} tarihinden önce imzalandı; eski metin uygulanabilir. Bir avukata danışın.",
+      "FULL_ARTICLE": "Maddenin tamamını okuyun"
+    },
+    "SIGNED_ON": {
+      "QUESTION": "Sözleşme ne zaman imzalandı? (isteğe bağlı)",
+      "NOTE": "Kanun metni imzadan sonra değiştiyse eski metnin uygulanabileceğini bildiririz. Sözleşme henüz imzalanmadıysa boş bırakın."
     }
   },
   "PRIVACY_PAGE": {
@@ -349,6 +356,7 @@
     "SETTINGS": "Ayarlar",
     "AUDIT_PAGE": "Tarama Sayfası",
     "CONTRACTS": "Kayıtlar",
+    "LAW": "Kanun kütüphanesi",
     "LOGOUT": "Çıkış Yap"
   },
   "SETTINGS": {
@@ -387,5 +395,20 @@
       "Failed": "Tamamlanamadı",
       "NoReport": "Rapor yok"
     }
+  },
+  "LAW_PAGE": {
+    "TITLE": "Türk hukuku kütüphanesi",
+    "SUBTITLE": "Sözleşmelere uygulanan kanunların resmî metninde arayın.",
+    "LABEL": "Kelime veya madde numarası",
+    "PLACEHOLDER": "Örneğin: TBK 344 veya kira bedeli",
+    "HINT": "Kanunun adı veya numarasıyla madde numarasını yazarsanız doğrudan o madde gelir.",
+    "SEARCH": "Ara",
+    "EMPTY": "Eşleşen madde bulunamadı. Başka bir kelime veya madde numarası deneyin.",
+    "ERROR": "Arama yapılamadı. Lütfen tekrar deneyin.",
+    "ERROR_QUERY": "En fazla 200 karakterlik bir arama yazın.",
+    "NOTE": "Arama, konuyla ilgili maddeleri gösterir. Sözleşmenize uygulandıkları anlamına gelmez.",
+    "RULES": "Bu maddeye dayanan kurallar",
+    "OFFICIAL": "Resmî metin",
+    "CITATION": "{{number}} sayılı {{law}}, madde {{article}}"
   }
 }

@@ -37,6 +37,7 @@ public class ContractsController : ControllerBase
         [FromForm] UserRole userRole,
         [FromForm] GoverningLaw governingLaw,
         [FromForm] PartyRelation partyRelation,
+        [FromForm] DateOnly? signedOn,
         CancellationToken ct)
     {
         if (file == null || file.Length == 0)
@@ -65,6 +66,12 @@ public class ContractsController : ControllerBase
         else if (partyRelation is not (PartyRelation.Business or PartyRelation.Consumer or PartyRelation.Private))
         {
             return BadRequest(new { error = "AUDIT.UPLOAD.ERROR_RELATION" });
+        }
+
+        // One day of slack, because the user can be in a time zone ahead of UTC
+        if (signedOn > DateOnly.FromDateTime(DateTime.UtcNow).AddDays(1))
+        {
+            return BadRequest(new { error = "AUDIT.UPLOAD.ERROR_DATE" });
         }
 
         if (file.ContentType != "application/pdf")
@@ -99,6 +106,7 @@ public class ContractsController : ControllerBase
             UserPartyRole = userRole,
             GoverningLaw = governingLaw,
             PartyRelation = partyRelation,
+            SignedOn = signedOn,
             PageCount = 0 
         };
 
@@ -187,6 +195,7 @@ public class ContractsController : ControllerBase
             UserPartyRole = contract.UserPartyRole.ToString(),
             GoverningLaw = contract.GoverningLaw.ToString(),
             PartyRelation = contract.PartyRelation.ToString(),
+            SignedOn = contract.SignedOn,
             Report = contract.AuditReport == null ? null : AuditReportDto.From(contract.AuditReport)
         };
 

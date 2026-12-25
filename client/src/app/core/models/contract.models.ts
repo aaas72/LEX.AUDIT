@@ -37,6 +37,7 @@ export interface ContractDetail {
   userPartyRole: keyof typeof UserRole;
   governingLaw: string;
   partyRelation: string;
+  signedOn: string | null;
   report: AuditReport | null;
 }
 
@@ -62,6 +63,7 @@ export interface LegalReview {
   country: string;
   libraryVersion: string;
   checkedOn: string;
+  signedOn: string | null;
   field: string | null; // null when only the general rules apply to this type of contract
   coverage: 'Core' | 'Initial' | null;
   findings: LegalFinding[];
@@ -86,6 +88,8 @@ export interface LegalCitation {
   article: string;
   text: string[]; // official wording, in the language of the law
   url: string;
+  since: string | null; // the day from which this wording applies; null when it also reaches older contracts
+  signedEarlier: boolean; // the contract is older than this wording
 }
 
 export interface AuditFinding {

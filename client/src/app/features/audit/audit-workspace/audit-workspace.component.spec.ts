@@ -15,6 +15,7 @@ const contract: ContractDetail = {
   userPartyRole: 'Client',
   governingLaw: 'Turkey',
   partyRelation: 'Business',
+  signedOn: '2011-01-01',
   report: {
     id: 'r1', language: 'en', status: 'Completed', errorMessage: '', contractType: 'Supply', playbookVersion: 'v1', model: 'm1', totalClauses: 11, analyzedClauses: 9, flaggedFindings: 1,
     overallRiskScore: 51, riskClassification: 'High', executiveSummary: 'One-sided supply contract.',
@@ -23,11 +24,11 @@ const contract: ContractDetail = {
       reasoningText: 'Low cap.', worstCaseScenario: '', alternatives: []
     }],
     legalReview: {
-      country: 'TR', libraryVersion: 'l1', checkedOn: '2026-01-01', field: 'Sale and supply', coverage: 'Core',
+      country: 'TR', libraryVersion: 'l1', checkedOn: '2026-01-01', signedOn: '2011-01-01', field: 'Sale and supply', coverage: 'Core',
       findings: [{
         code: 'TR-GEN-GROSS', effect: 'Void', clauseId: 'C001', quote: 'Even for gross fault.', title: 'No exemption for gross fault', reason: 'Void in advance.',
         condition: 'Was it standard?', needsReview: false, approved: false,
-        citations: [{ law: 'Code of Obligations', lawNumber: '6098', article: '115', text: ['Kesin olarak hükümsüzdür.'], url: 'https://www.mevzuat.gov.tr/x' }]
+        citations: [{ law: 'Code of Obligations', lawNumber: '6098', article: '115', text: ['Kesin olarak hükümsüzdür.'], url: 'https://www.mevzuat.gov.tr/x', since: '2012-07-01', signedEarlier: true }]
       }]
     }
   }
@@ -80,10 +81,11 @@ describe('AuditWorkspaceComponent', () => {
     harness.detectChanges();
 
     const element = harness.routeNativeElement!;
-    for (const expected of ['No exemption for gross fault', 'AUDIT.LEGAL.EFFECTS.Void', 'Kesin olarak hükümsüzdür.', 'Sale and supply', 'AUDIT.LEGAL.COVERAGE.Core', 'AUDIT.LEGAL.NOT_APPROVED']) {
+    for (const expected of ['No exemption for gross fault', 'AUDIT.LEGAL.EFFECTS.Void', 'Kesin olarak hükümsüzdür.', 'Sale and supply', 'AUDIT.LEGAL.COVERAGE.Core', 'AUDIT.LEGAL.NOT_APPROVED', 'AUDIT.LEGAL.SIGNED_EARLIER']) {
       expect(element.textContent).toContain(expected);
     }
     expect(element.querySelector('a[href="https://www.mevzuat.gov.tr/x"]')).not.toBeNull();
+    expect(element.querySelector('a[href="/law?q=6098%20115"]')).not.toBeNull();
   });
 
   it('says so when there was no legal review', async () => {
@@ -110,7 +112,7 @@ describe('AuditWorkspaceComponent', () => {
     const component = await harness.navigateByUrl('/audit', AuditWorkspaceComponent);
     component.langService.setLanguage('tr');
     component.onUpload({
-      file: new File(['x'], 'a.pdf', { type: 'application/pdf' }), role: UserRole.Client, law: GoverningLaw.Turkey, relation: PartyRelation.Consumer
+      file: new File(['x'], 'a.pdf', { type: 'application/pdf' }), role: UserRole.Client, law: GoverningLaw.Turkey, relation: PartyRelation.Consumer, signedOn: null
     });
 
     http.expectOne(r => r.url.endsWith('/api-key/verify')).flush({ isValid: true });

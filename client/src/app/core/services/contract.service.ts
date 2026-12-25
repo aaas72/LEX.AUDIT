@@ -9,6 +9,7 @@ export interface UploadRequest {
   role: UserRole;
   law: GoverningLaw;
   relation: PartyRelation | null; // only asked when the legal review needs it
+  signedOn: string | null; // yyyy-mm-dd
 }
 
 export interface UploadResponse {
@@ -23,12 +24,13 @@ export class ContractService {
   private readonly http = inject(HttpClient);
   private readonly apiUrl = `${environment.apiUrl}/contracts`;
 
-  uploadContract({ file, role, law, relation }: UploadRequest, language: string): Observable<UploadResponse> {
+  uploadContract({ file, role, law, relation, signedOn }: UploadRequest, language: string): Observable<UploadResponse> {
     const formData = new FormData();
     formData.append('file', file);
     formData.append('userRole', role.toString());
     formData.append('governingLaw', law.toString());
     if (relation !== null) formData.append('partyRelation', relation.toString());
+    if (signedOn !== null) formData.append('signedOn', signedOn);
 
     // We do not set Content-Type header manually when using FormData, 
     // the browser sets it automatically with the correct boundary.

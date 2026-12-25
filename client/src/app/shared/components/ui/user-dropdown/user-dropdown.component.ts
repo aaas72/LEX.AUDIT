@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { TranslatePipe, TranslateDirective } from '@ngx-translate/core';
 import { NgIconComponent, provideIcons } from '@ng-icons/core';
-import { lucideUser, lucideLogOut, lucideSettings, lucideFileText, lucideBookOpen } from '@ng-icons/lucide';
+import { lucideUser, lucideLogOut, lucideSettings, lucideFileText, lucideBookOpen, lucideScale } from '@ng-icons/lucide';
 import { AuthService } from '../../../../core/services/auth.service';
 
 @Component({
@@ -13,6 +13,7 @@ import { AuthService } from '../../../../core/services/auth.service';
   providers: [
     provideIcons({
       lucideUser,
+      lucideScale,
       lucideLogOut,
       lucideSettings,
       lucideFileText,
@@ -97,6 +98,23 @@ import { AuthService } from '../../../../core/services/auth.service';
 
             <span class="transition-colors duration-700 text-brandYellow group-hover:text-black">
               {{ 'USER_MENU.CONTRACTS' | translate }}
+            </span>
+          </a>
+
+          <!-- Item: Law library -->
+          <a
+            routerLink="/law"
+            (click)="closeDropdown()"
+            class="group relative z-0 flex items-center gap-3 px-3 py-2 rounded-lg font-black text-sm tracking-tight overflow-hidden cursor-pointer"
+          >
+            <span class="absolute top-1/2 -translate-y-1/2 w-0 h-0 rounded-full transition-all duration-700 ease-out group-hover:w-[400px] group-hover:h-[400px] -z-10 ltr:left-[28px] ltr:-translate-x-1/2 rtl:right-[28px] rtl:translate-x-1/2 bg-brandYellow"></span>
+
+            <div class="flex items-center justify-center w-8 h-8 shrink-0 rounded-full border transition-colors duration-700 border-white/10 group-hover:border-black">
+              <ng-icon name="lucideScale" size="16" class="transition-colors duration-700 text-brandYellow group-hover:text-black"></ng-icon>
+            </div>
+
+            <span class="transition-colors duration-700 text-brandYellow group-hover:text-black">
+              {{ 'USER_MENU.LAW' | translate }}
             </span>
           </a>
 

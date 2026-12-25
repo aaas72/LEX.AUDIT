@@ -98,6 +98,67 @@ public class TurkishLawTests
         ["TR-GEN-DATA-ABROAD"] = (new("Services", Business, "DATA_ABROAD"), new("Services", Business, "DATA_MISUSE")),
         ["TR-GEN-LANGUAGE"] = (new("Services", Business, Language: "en"), new("Services", Business, Language: "tr")),
 
+        ["TR-CONS-DELIVERY"] = (new("Sale", Consumer, "DELIVERY_PERIOD", 45, "days"), new("Sale", Consumer, "DELIVERY_PERIOD", 1, "months")),
+        ["TR-CONS-SUBSCRIPTION"] = (new("Services", Consumer, "AUTO_RENEWAL"), new("Services", Business, "AUTO_RENEWAL")),
+        ["TR-CONS-NOTE"] = (new("Sale", Consumer, "PROMISSORY_NOTE"), new("Sale", Business, "PROMISSORY_NOTE")),
+        ["TR-CONS-COMPOUND"] = (new("Loan", Consumer, "COMPOUND_INTEREST"), new("Loan", Private, "COMPOUND_INTEREST")),
+        ["TR-CONS-GUARANTEE"] = (new("Loan", Consumer, "PERSONAL_GUARANTEE"), new("Loan", Business, "PERSONAL_GUARANTEE")),
+        ["TR-CONS-EARLY-LOAN"] = (new("Loan", Consumer, "EARLY_PAYMENT_FEE"), new("Loan", Business, "EARLY_PAYMENT_FEE")),
+        ["TR-CONS-ACCELERATION-LOAN"] = (new("Loan", Consumer, "DEBT_ACCELERATION"), new("Sale", Consumer, "DEBT_ACCELERATION")),
+        ["TR-CONS-ACCELERATION"] = (new("Sale", Consumer, "DEBT_ACCELERATION"), new("Loan", Consumer, "DEBT_ACCELERATION")),
+        ["TR-CONS-TYING"] = (new("Services", Consumer, "TIED_PURCHASE"), new("Services", Business, "TIED_PURCHASE")),
+        ["TR-CONS-OFFPLAN"] = (new("RealEstateSale", Consumer, "OFF_PLAN_HOME"), new("RealEstateSale", Private, "OFF_PLAN_HOME")),
+        ["TR-CONS-INSTALMENTS"] = (new("Sale", Consumer, "INSTALMENT_SALE"), new("Sale", Business, "INSTALMENT_SALE")),
+
+        ["TR-EMP-SEVERANCE"] = (new("Employment", Employment, "SEVERANCE_WAIVED"), new("Services", Business, "SEVERANCE_WAIVED")),
+        ["TR-EMP-REMOTE"] = (new("Employment", Employment, "REMOTE_WORK"), new("Services", Business, "REMOTE_WORK")),
+        ["TR-EMP-DISMISSAL"] = (new("Employment", Employment, "DISMISSAL_WITHOUT_REASON"), new("Services", Business, "DISMISSAL_WITHOUT_REASON")),
+        ["TR-EMP-HOLIDAY"] = (new("Employment", Employment, "HOLIDAY_WORK_UNPAID"), new("Services", Business, "HOLIDAY_WORK_UNPAID")),
+        ["TR-EMP-REST"] = (new("Employment", Employment, "NO_WEEKLY_REST"), new("Services", Business, "NO_WEEKLY_REST")),
+        ["TR-EMP-EQUAL"] = (new("Employment", Employment, "UNEQUAL_TREATMENT"), new("Services", Business, "UNEQUAL_TREATMENT")),
+        ["TR-EMP-INVENTION"] = (new("Employment", Employment, "EMPLOYEE_INVENTION"), new("Services", Business, "EMPLOYEE_INVENTION")),
+        ["TR-EMP-NIGHT"] = (new("Employment", Employment, "NIGHT_HOURS", 9, "hours"), new("Employment", Employment, "NIGHT_HOURS", 7.5, "hours")),
+        ["TR-WORK-JOINT"] = (new("Services", Business, "SUBCONTRACTED_WORKERS"), new("Services", Private, "SUBCONTRACTED_WORKERS")),
+
+        ["TR-LEASE-CHANGE"] = (new("Lease", Private, "UNILATERAL_CHANGE"), new("Services", Private, "UNILATERAL_CHANGE")),
+        ["TR-LEASE-REPAIRS"] = (new("Lease", Private, "TENANT_BEARS_REPAIRS"), new("Services", Business, "TENANT_BEARS_REPAIRS")),
+        ["TR-LEASE-SUBLET"] = (new("Lease", Private, "SUBLETTING"), new("Services", Business, "SUBLETTING")),
+        ["TR-LEASE-EXIT"] = (new("Lease", Private, "LANDLORD_EXTRA_EXIT"), new("Services", Business, "LANDLORD_EXTRA_EXIT")),
+        ["TR-LEASE-TOURISM"] = (new("Lease", Private, "SHORT_HOME_RENTAL"), new("Services", Business, "SHORT_HOME_RENTAL")),
+        ["TR-RE-BROKER-FEE"] = (new("Services", Private, "BROKER_SALE_FEE", 5, "percent"), new("Services", Private, "BROKER_SALE_FEE", 4, "percent")),
+        ["TR-RE-BROKER-RENT"] = (new("Services", Private, "BROKER_RENT_FEE", 2, "months"), new("Services", Private, "BROKER_RENT_FEE", 1, "months")),
+        ["TR-RE-BROKER"] = (new("Services", Private, "PROPERTY_BROKERAGE"), new("Services", Private)),
+        ["TR-RE-SPOUSE"] = (new("RealEstateSale", Private), new("RealEstateSale", Business)),
+
+        ["TR-LOAN-ASSET"] = (new("Loan", Business, "LENDER_TAKES_ASSET"), new("Loan", Business)),
+        ["TR-LOAN-CURRENCY"] = (new("Loan", Private, "FOREIGN_CURRENCY"), new("Supply", Business, "FOREIGN_CURRENCY")),
+        ["TR-TRADE-NONCOMPETE-LONG"] = (new("Distribution", Business, "NON_COMPETE", 6, "years"), new("Distribution", Business, "NON_COMPETE", 5, "years")),
+        ["TR-TRADE-TERRITORY"] = (new("Distribution", Business, "TERRITORY_RESTRICTION"), new("Distribution", Private, "TERRITORY_RESTRICTION")),
+        ["TR-TRADE-COMMISSION"] = (new("Distribution", Business, "COMMISSION_PERIOD", 6, "months"), new("Distribution", Business, "COMMISSION_PERIOD", 90, "days")),
+        ["TR-TRADE-CARRIER"] = (new("Services", Business, "CARRIER_LIABILITY_LIMITED"), new("Services", Business, "LIABILITY_LIMITED")),
+        ["TR-SALE-INSTALMENTS"] = (new("Sale", Private, "INSTALMENT_SALE"), new("Sale", Consumer, "INSTALMENT_SALE")),
+        ["TR-SALE-RISK"] = (new("Sale", Business, "RISK_BEFORE_DELIVERY"), new("Sale", Consumer, "RISK_BEFORE_DELIVERY")),
+        ["TR-SALE-CURRENCY"] = (new("Supply", Business, "FOREIGN_CURRENCY"), new("Services", Business, "FOREIGN_CURRENCY")),
+        ["TR-COM-INVOICE"] = (new("Supply", Business, "INVOICE_ACCEPTANCE"), new("Supply", Private, "INVOICE_ACCEPTANCE")),
+        ["TR-COM-RATE"] = (new("Loan", Business, "INTEREST_RATE"), new("Loan", Private, "INTEREST_RATE")),
+
+        ["TR-GEN-RATE"] = (new("Loan", Private, "INTEREST_RATE"), new("Loan", Business, "INTEREST_RATE")),
+        ["TR-GEN-EVIDENCE"] = (new("Services", Business, "EVIDENCE_AGREEMENT"), new("Services", Business)),
+        ["TR-GEN-HELPERS"] = (new("Services", Business, "HELPERS_LIABILITY_EXCLUDED"), new("Employment", Employment, "HELPERS_LIABILITY_EXCLUDED")),
+        ["TR-GEN-TERMS"] = (new("Services", Business, "HIDDEN_TERMS"), new("Services", Business)),
+        ["TR-GEN-OTHER-GUARANTEE"] = (new("Loan", Business, "OTHER_GUARANTEE"), new("Loan", Business, "PERSONAL_GUARANTEE")),
+        ["TR-GEN-ARBITRATION-LAND"] = (new("RealEstateSale", Private, "ARBITRATION"), new("Services", Business, "ARBITRATION")),
+        ["TR-GEN-ARBITRATION"] = (new("Services", Business, "ARBITRATION"), new("Services", Consumer, "ARBITRATION")),
+        ["TR-GEN-TRADEMARK"] = (new("Distribution", Business, "INDUSTRIAL_RIGHT_TRANSFER"), new("Software", Business, "COPYRIGHT_TRANSFER")),
+        ["TR-GEN-DATA-PROCESSOR"] = (new("Software", Business, "DATA_PROCESSING"), new("Software", Business, "DATA_MISUSE")),
+        ["TR-WORK-FIXED"] = (new("Construction", Business, "FIXED_PRICE_WORK"), new("Services", Business, "FIXED_PRICE_WORK")),
+
+        ["TR-GAP-MEDIATION-WORK"] = (new("Employment", Employment), new("Employment", Employment, Topic: ClauseCategory.DisputeResolution)),
+        ["TR-GAP-MEDIATION-TRADE"] = (new("Services", Business), new("Services", Business, Topic: ClauseCategory.DisputeResolution)),
+        ["TR-GAP-MEDIATION-CONS"] = (new("Services", Consumer), new("Services", Private)),
+        ["TR-GAP-LOAN"] = (new("Loan", Private), new("Loan", Private, Topic: ClauseCategory.PaymentTerms)),
+        ["TR-GAP-WORK-DEFECTS"] = (new("Construction", Private), new("Services", Private)),
+
         ["TR-GAP-NOTICE"] = (new("Employment", Employment), new("Employment", Employment, Topic: ClauseCategory.Termination)),
         ["TR-GAP-PAYMENT"] = (new("Services", Business), new("Services", Business, Topic: ClauseCategory.PaymentTerms)),
         ["TR-GAP-DEFECTS"] = (new("Supply", Business), new("Supply", Private)),
@@ -206,14 +267,35 @@ public class TurkishLawTests
         Assert.That(codes, Does.Not.Contain("PROBATION"));
     }
 
-    private static List<LegalFinding> Audit(Case c, string clause = Clause, params string[] moreFacts) => Review(c, clause, moreFacts).Findings;
+    [TestCase("2018-12-31", true)]
+    [TestCase("2019-01-01", false)]
+    [TestCase(null, false)]
+    public void ContractSignedBeforeTheWording_SaysThatAnOlderTextMayApply(string? signedOn, bool earlier)
+    {
+        var review = Review(new("Lease", Private, "RENT_INCREASE"), signedOn: signedOn == null ? null : DateOnly.Parse(signedOn));
 
-    private static LegalReview Review(Case c, string clause = Clause, params string[] moreFacts)
+        var citation = review.Findings.Single(f => f.Code == "TR-LEASE-INCREASE").Citations.Single(c => c.Article == "344");
+        Assert.That((citation.Since, citation.SignedEarlier), Is.EqualTo((new DateOnly(2019, 1, 1), earlier)));
+    }
+
+    /// <summary>The cap on renewals holds for old leases too, so no older text can apply.</summary>
+    [Test]
+    public void RuleThatReachesOlderContracts_DoesNotSayThatAnOlderTextMayApply()
+    {
+        var review = Review(new("Lease", Private, "RENT_INCREASE"), signedOn: new DateOnly(2015, 1, 1));
+
+        var citation = review.Findings.Single(f => f.Code == "TR-LEASE-INCREASE").Citations.Single(c => c.Article == "Geçici 2");
+        Assert.That((citation.Since, citation.SignedEarlier), Is.EqualTo(((DateOnly?)null, false)));
+    }
+
+    private static List<LegalFinding> Audit(Case c, string clause = Clause, params string[] moreFacts) => Review(c, clause, null, moreFacts).Findings;
+
+    private static LegalReview Review(Case c, string clause = Clause, DateOnly? signedOn = null, params string[] moreFacts)
     {
         var facts = moreFacts.Select(code => new ClauseFact("C001", code, c.Harms, clause, null, "none", false)).ToList();
         if (c.Fact != null) facts.Add(new ClauseFact("C001", c.Fact, c.Harms, clause, c.Value, c.Unit, c.Unlimited));
         var reading = new ClauseReading(new Dictionary<string, ClauseCategory> { ["C001"] = c.Topic }, facts);
         var overview = new ContractOverview { IsContract = true, ContractType = c.Type, ContractLanguage = c.Language };
-        return new LegalAuditor(LawLibrary.Turkey).Audit([new Clause("C001", 1, clause)], reading, overview, c.Role, c.Relation, "en");
+        return new LegalAuditor(LawLibrary.Turkey).Audit([new Clause("C001", 1, clause)], reading, overview, c.Role, c.Relation, "en", signedOn);
     }
 }

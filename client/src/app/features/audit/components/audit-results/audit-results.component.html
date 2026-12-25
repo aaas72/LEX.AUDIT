@@ -143,6 +143,8 @@
           <blockquote lang="tr" dir="ltr" class="text-brandYellowMuted leading-relaxed text-start">
             <p *ngFor="let passage of citation.text" class="mb-2">{{ passage }}</p>
           </blockquote>
+          <p *ngIf="citation.signedEarlier" class="mt-3 p-3 rounded-lg border border-brandYellow font-bold text-brandYellow">{{ 'AUDIT.LEGAL.SIGNED_EARLIER' | translate:{ date: citation.since } }}</p>
+          <a routerLink="/law" [queryParams]="{ q: citation.lawNumber + ' ' + citation.article }" target="_blank" class="mt-3 inline-block text-sm font-bold text-brandYellow underline underline-offset-4 hover:text-white transition-colors">{{ 'AUDIT.LEGAL.FULL_ARTICLE' | translate }}</a>
         </figure>
       </article>
 

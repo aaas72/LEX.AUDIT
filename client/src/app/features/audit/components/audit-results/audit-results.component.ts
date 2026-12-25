@@ -1,5 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { NgIconComponent, provideIcons } from '@ng-icons/core';
 import { lucideDownload, lucideShieldAlert } from '@ng-icons/lucide';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -8,7 +9,7 @@ import { AuditReport, ContractDetail } from '../../../../core/models/contract.mo
 @Component({
   selector: 'app-audit-results',
   standalone: true,
-  imports: [CommonModule, NgIconComponent, TranslatePipe],
+  imports: [CommonModule, RouterLink, NgIconComponent, TranslatePipe],
   providers: [provideIcons({ lucideDownload, lucideShieldAlert })],
   templateUrl: './audit-results.component.html',
   styles: ``

@@ -171,6 +171,9 @@ namespace LexAudit.Infrastructure.Migrations
                     b.Property<int>("PartyRelation")
                         .HasColumnType("INTEGER");
 
+                    b.Property<DateOnly?>("SignedOn")
+                        .HasColumnType("TEXT");
+
                     b.Property<DateTime>("UploadedAt")
                         .HasColumnType("TEXT");
 

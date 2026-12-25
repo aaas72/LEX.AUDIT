@@ -38,6 +38,8 @@ export class UploadZoneComponent {
   selectedRole: UserRole | null = null;
   selectedLaw: GoverningLaw | null = null;
   selectedRelation: PartyRelation | null = null;
+  signedOn = ''; // empty when the contract is not signed or the date is unknown
+  readonly today = new Date().toLocaleDateString('en-CA'); // the format of a date input
   isDragging = false;
 
   selectRole(role: UserRole) {
@@ -108,7 +110,8 @@ export class UploadZoneComponent {
       file,
       role: this.selectedRole!,
       law: this.selectedLaw!,
-      relation: this.needsRelation ? this.selectedRelation : null
+      relation: this.needsRelation ? this.selectedRelation : null,
+      signedOn: this.selectedLaw === GoverningLaw.Turkey && this.signedOn ? this.signedOn : null
     });
   }
 

@@ -36,6 +36,13 @@
     </div>
   </fieldset>
 
+  <div *ngIf="selectedLaw === GoverningLaw.Turkey" class="w-full max-w-4xl mb-8">
+    <label for="signedOn" class="block text-lg font-bold text-brandYellow mb-2">{{ 'AUDIT.SIGNED_ON.QUESTION' | translate }}</label>
+    <p class="mb-4 text-brandYellowMuted">{{ 'AUDIT.SIGNED_ON.NOTE' | translate }}</p>
+    <input #date id="signedOn" type="date" [max]="today" [value]="signedOn" (change)="signedOn = date.value"
+      class="px-5 py-2 rounded-full border border-brandYellowMuted bg-black text-brandYellow font-bold [color-scheme:dark] focus:border-brandYellow" />
+  </div>
+
   <div 
     class="w-full max-w-4xl p-16 rounded-3xl border-2 border-dashed transition-all duration-500 flex flex-col items-center text-center cursor-pointer relative z-0 overflow-hidden group"
     [ngClass]="isDragging ? 'border-brandYellow bg-brandYellow/10' : 'border-brandYellow/20 hover:border-brandYellow'"

@@ -27,6 +27,7 @@ public class ContractDetailDto
     public string UserPartyRole { get; set; } = string.Empty;
     public string GoverningLaw { get; set; } = string.Empty;
     public string PartyRelation { get; set; } = string.Empty;
+    public DateOnly? SignedOn { get; set; }
     public AuditReportDto? Report { get; set; }
 }
 

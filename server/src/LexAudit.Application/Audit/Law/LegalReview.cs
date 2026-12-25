@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json;
 
@@ -12,6 +13,9 @@ public sealed class LegalReview
     public required string Country { get; init; }
     public required string LibraryVersion { get; init; }
     public required string CheckedOn { get; init; }
+
+    /// <summary>Null when the user left it out or has not signed yet.</summary>
+    public DateOnly? SignedOn { get; init; }
 
     /// <summary>The field of law, or null when only the general rules cover this type of contract.</summary>
     public string? Field { get; init; }
@@ -46,4 +50,7 @@ public sealed class LegalFinding
 }
 
 /// <param name="Text">The official wording, in the language of the law.</param>
-public sealed record LegalCitation(string Law, string LawNumber, string Article, List<string> Text, string Url);
+/// <param name="Since">The day from which this wording applies. Null in reports from before it was recorded.</param>
+/// <param name="SignedEarlier">The contract was signed before that day, so an older text may apply to it.</param>
+public sealed record LegalCitation(
+    string Law, string LawNumber, string Article, List<string> Text, string Url, DateOnly? Since = null, bool SignedEarlier = false);

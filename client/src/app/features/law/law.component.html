@@ -1,0 +1,44 @@
+<div class="min-h-screen bg-black font-outfit text-brandYellow">
+  <app-navbar theme="dark"></app-navbar>
+
+  <main *ngIf="state$ | async as state" class="max-w-4xl mx-auto pt-12 pb-12 px-4 sm:px-6 lg:px-8">
+    <h1 class="text-4xl md:text-5xl font-black tracking-tight">{{ 'LAW_PAGE.TITLE' | translate }}</h1>
+    <p class="mt-2 text-lg text-brandYellowMuted">{{ 'LAW_PAGE.SUBTITLE' | translate }}</p>
+
+    <form role="search" class="mt-8" (submit)="submit($event, box.value)">
+      <label for="law-query" class="block font-bold mb-2">{{ 'LAW_PAGE.LABEL' | translate }}</label>
+      <div class="flex flex-wrap gap-3">
+        <input #box id="law-query" type="search" dir="auto" maxlength="200" [value]="state.query" [placeholder]="'LAW_PAGE.PLACEHOLDER' | translate"
+          class="flex-1 min-w-0 px-5 py-3 rounded-full border border-brandYellowMuted bg-black text-white placeholder:text-brandYellowMuted focus:border-brandYellow" />
+        <button type="submit" class="px-8 py-3 rounded-full bg-brandYellow text-black font-bold hover:bg-white transition-colors">{{ 'LAW_PAGE.SEARCH' | translate }}</button>
+      </div>
+      <p class="mt-3 text-brandYellowMuted">{{ 'LAW_PAGE.HINT' | translate }}</p>
+    </form>
+
+    <div role="status" class="mt-8">
+      <div *ngIf="state.loading" class="w-8 h-8 border-4 border-brandYellow border-t-transparent rounded-full animate-spin"></div>
+      <p *ngIf="state.error" class="font-bold text-red-500">{{ state.error | translate }}</p>
+      <p *ngIf="state.articles?.length === 0" class="text-lg">{{ 'LAW_PAGE.EMPTY' | translate }}</p>
+      <p *ngIf="state.articles?.length" class="text-brandYellowMuted">{{ 'LAW_PAGE.NOTE' | translate }}</p>
+    </div>
+
+    <article *ngFor="let article of state.articles; first as first" class="py-6 border-b border-brandYellowMuted/30">
+      <details [open]="first">
+        <summary class="cursor-pointer">
+          <h2 class="inline text-xl font-bold">{{ 'LAW_PAGE.CITATION' | translate:{ law: article.law, number: article.lawNumber, article: article.article } }}</h2>
+          <p *ngIf="article.heading" lang="tr" dir="ltr" class="mt-1 text-start text-brandYellowMuted">{{ article.heading }}</p>
+        </summary>
+        <div lang="tr" dir="ltr" class="mt-4 text-start text-white leading-relaxed">
+          <p *ngFor="let paragraph of article.text" class="mb-3">{{ paragraph }}</p>
+        </div>
+        <ng-container *ngIf="article.rules.length">
+          <h3 class="mt-4 font-bold">{{ 'LAW_PAGE.RULES' | translate }}</h3>
+          <ul class="mt-2 list-disc ps-6 text-brandYellowMuted">
+            <li *ngFor="let rule of article.rules" dir="auto">{{ rule }}</li>
+          </ul>
+        </ng-container>
+        <a [href]="article.url" target="_blank" rel="noopener" class="mt-4 inline-block font-bold underline underline-offset-4 hover:text-white transition-colors">{{ 'LAW_PAGE.OFFICIAL' | translate }}</a>
+      </details>
+    </article>
+  </main>
+</div>

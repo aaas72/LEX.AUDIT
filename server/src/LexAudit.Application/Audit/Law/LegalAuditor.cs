@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using LexAudit.Application.Audit.Pipeline;
@@ -13,7 +14,8 @@ namespace LexAudit.Application.Audit.Law;
 public class LegalAuditor(LawLibrary library)
 {
     public LegalReview Audit(
-        IReadOnlyList<Clause> clauses, ClauseReading reading, ContractOverview overview, UserRole role, PartyRelation relation, string language)
+        IReadOnlyList<Clause> clauses, ClauseReading reading, ContractOverview overview, UserRole role, PartyRelation relation, string language,
+        DateOnly? signedOn = null)
     {
         var rules = library.Rules.Where(r => r.AppliesTo(overview.ContractType, relation)).ToList();
         var byId = clauses.ToDictionary(c => c.Id);
@@ -35,8 +37,8 @@ public class LegalAuditor(LawLibrary library)
             .Where(h => !replaced.Contains((h.Fact.ClauseId, h.Fact.Code)))
             .GroupBy(h => (h.Fact.ClauseId, h.Rule.Code))
             .Select(g => g.OrderBy(h => h.NeedsReview).First())
-            .Select(h => Finding(h.Rule, language, h.Fact, h.NeedsReview))
-            .Concat(rules.Where(r => AppliesToTheWhole(r, clauses, reading, overview)).Select(r => Finding(r, language)))
+            .Select(h => Finding(h.Rule, language, signedOn, h.Fact, h.NeedsReview))
+            .Concat(rules.Where(r => AppliesToTheWhole(r, clauses, reading, overview)).Select(r => Finding(r, language, signedOn)))
             .OrderBy(f => f.Effect)
             .ThenBy(f => f.NeedsReview)
             .ToList();
@@ -47,6 +49,7 @@ public class LegalAuditor(LawLibrary library)
             Country = library.Country,
             LibraryVersion = library.Version,
             CheckedOn = library.CheckedOn,
+            SignedOn = signedOn,
             Field = field?.Name[language],
             Coverage = field?.Coverage,
             Findings = findings
@@ -80,7 +83,7 @@ public class LegalAuditor(LawLibrary library)
             && !reading.Topics.Values.Contains(rule.MissingTopic.Value);
     }
 
-    private LegalFinding Finding(LegalRule rule, string language, ClauseFact? fact = null, bool needsReview = false) => new()
+    private LegalFinding Finding(LegalRule rule, string language, DateOnly? signedOn, ClauseFact? fact = null, bool needsReview = false) => new()
     {
         Code = rule.Code,
         Effect = rule.Effect,
@@ -96,7 +99,7 @@ public class LegalAuditor(LawLibrary library)
         {
             var article = library.Articles[key];
             var source = library.Sources[article.Source];
-            return new LegalCitation(source.Name[language], source.Number, article.Article, article.Text, source.Url);
+            return new LegalCitation(source.Name[language], source.Number, article.Article, article.Text, source.Url, article.Since, signedOn < article.Since);
         }).ToList()
     };
 }
