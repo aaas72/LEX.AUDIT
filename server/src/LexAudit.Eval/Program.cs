@@ -29,7 +29,7 @@ foreach (var group in samples.GroupBy(s => (s.Language, s.Role)))
 {
     var clauses = group.Select((s, i) => new Clause($"C{i + 1:D3}", 1, s.Text)).ToList();
     var role = Enum.Parse<UserRole>(group.Key.Role);
-    var reading = await new ClauseReader(playbook).ReadAsync(model, clauses, role, "Services", CancellationToken.None);
+    var reading = await new ClauseReader(playbook.Facts.ToList()).ReadAsync(model, clauses, role, "Services", CancellationToken.None);
     var found = new PlaybookAuditor(playbook)
         .Audit(clauses, reading, new ContractOverview { IsContract = true }, role, group.Key.Language)
         .Where(f => f.RuleCode != PlaybookAuditor.MissingTopicCode)

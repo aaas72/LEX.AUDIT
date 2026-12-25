@@ -32,6 +32,10 @@ public class AuditReport
     public RiskLevel RiskClassification { get; set; } = RiskLevel.Low;
     
     public string ExecutiveSummary { get; set; } = string.Empty;
+    
+    /// <summary>What the law of the chosen country says, as it stood on the day of the audit. Null when there was no legal review.</summary>
+    public string? LegalReviewJson { get; set; }
+    
     public DateTime CompletedAt { get; set; }
     
     // Navigation

@@ -21,6 +21,8 @@ public sealed class Playbook
     public required List<Rule> Rules { get; init; }
     public required List<ExpectedTopic> ExpectedTopics { get; init; }
 
+    public IEnumerable<FactDefinition> Facts => Rules.Select(r => new FactDefinition(r.Code, r.Meaning));
+
     public Rule? Find(string code) => Rules.FirstOrDefault(r => r.Code == code);
 
     private static Playbook Load()
@@ -72,7 +74,7 @@ public sealed class Rule
 
 public sealed class Step
 {
-    /// <summary>"days" or "percent". Months and years in a contract are converted to days.</summary>
+    /// <summary>"days" or "percent". Weeks, months and years in a contract are converted to days.</summary>
     public required string Unit { get; init; }
 
     /// <summary>"atLeast" or "atMost".</summary>
@@ -83,14 +85,7 @@ public sealed class Step
 
     public bool Matches(ClauseFact fact)
     {
-        var amount = (Unit, fact.Unit) switch
-        {
-            ("days", "days") => fact.Value,
-            ("days", "months") => fact.Value * 365 / 12,
-            ("days", "years") => fact.Value * 365,
-            ("percent", "percent") => fact.Value,
-            _ => null
-        };
+        var amount = fact.In(Unit);
         return amount != null && (Compare == "atLeast" ? amount >= Value : amount <= Value);
     }
 }
@@ -115,4 +110,20 @@ public enum Harm
 
 /// <summary>One thing that a clause says, as reported by the model and checked against the contract text.</summary>
 public sealed record ClauseFact(
-    string ClauseId, string Code, Harm Harms, string Quote, double? Value, string? Unit, bool Unlimited, bool NeedsReview = false);
+    string ClauseId, string Code, Harm Harms, string Quote, double? Value, string? Unit, bool Unlimited, bool NeedsReview = false)
+{
+    /// <summary>The value in the given unit, or null when it is of another kind. Periods can be asked for in days.</summary>
+    public double? In(string unit) => unit == Unit ? Value : unit == "days" ? ToDays(Value, Unit) : null;
+
+    public static double? ToDays(double? value, string? unit) => unit switch
+    {
+        "days" => value,
+        "weeks" => value * 7,
+        "months" => value * 365 / 12,
+        "years" => value * 365,
+        _ => null
+    };
+}
+
+/// <summary>A fact that the model looks for. The meaning tells it when to report the fact.</summary>
+public sealed record FactDefinition(string Code, string Meaning);

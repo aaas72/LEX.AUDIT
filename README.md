@@ -69,6 +69,22 @@ Run the tests:
 cd server && dotnet test
 ```
 
+## Turkish law library
+
+The library has two layers, both in `server/src/LexAudit.Application/Audit/Law`:
+
+- **`Turkey/*.json`: the laws themselves**, for search and citation. Obligations, Commerce, Labour, Consumer, Data Protection, Industrial Property and Copyright are complete, except the maritime articles of the Commercial Code (931 to 1400). Other laws hold only the articles that matter for contracts. The search ranks articles by words and runs in the app, without an outside service. The texts are Turkish, so Arabic and English words only find articles that a rule rests on.
+- **`turkey.json`: the rules**, with the passages that they quote. Only a rule judges a clause. A search result never does, because an article about the same subject may not apply.
+
+Each quoted article has a `since` day. If the contract was signed before it, the report says that an older text may apply.
+
+A rule says which facts it needs, in which contracts it applies, and what the law does with the clause. To add one:
+
+1. Copy the article from [mevzuat.gov.tr](https://www.mevzuat.gov.tr) into `articles`, with the day from which its wording applies in `since`. Use null if it also reaches contracts signed before it.
+2. Add the rule in English, Arabic and Turkish, and name the article in it. Put specific rules before general ones: the first that fits decides.
+3. Add a contract that it fits and one that it does not to `TurkishLawTests`. The tests fail without them.
+4. Change `version`, and set `approvedBy` only after a licensed lawyer has approved the rule.
+
 ## Author
 
 **Abdellah Sheikh** — [abdellahsheikh.dev](https://abdellahsheikh.dev) · [LinkedIn](https://www.linkedin.com/in/abdellahsheikh)

@@ -11,6 +11,38 @@
     </div>
   </fieldset>
 
+  <fieldset class="w-full max-w-4xl mb-8">
+    <legend class="text-lg font-bold text-brandYellow mb-4">{{ 'AUDIT.LAWS.QUESTION' | translate }}</legend>
+    <div class="flex flex-wrap gap-3">
+      <button *ngFor="let option of laws" type="button" (click)="selectLaw(option.value)"
+        [attr.aria-pressed]="selectedLaw === option.value"
+        class="px-5 py-2 rounded-full border font-bold transition-colors"
+        [ngClass]="selectedLaw === option.value ? 'bg-brandYellow text-black border-brandYellow' : 'text-brandYellow border-brandYellowMuted hover:border-brandYellow'">
+        {{ option.labelKey | translate }}
+      </button>
+    </div>
+    <p *ngIf="selectedLaw === GoverningLaw.Other" class="mt-3 text-brandYellowMuted">{{ 'AUDIT.LAWS.OTHER_NOTE' | translate }}</p>
+  </fieldset>
+
+  <fieldset *ngIf="needsRelation" class="w-full max-w-4xl mb-8">
+    <legend class="text-lg font-bold text-brandYellow mb-4">{{ 'AUDIT.RELATIONS.QUESTION' | translate }}</legend>
+    <div class="flex flex-wrap gap-3">
+      <button *ngFor="let option of relations" type="button" (click)="selectRelation(option.value)"
+        [attr.aria-pressed]="selectedRelation === option.value"
+        class="px-5 py-2 rounded-full border font-bold transition-colors"
+        [ngClass]="selectedRelation === option.value ? 'bg-brandYellow text-black border-brandYellow' : 'text-brandYellow border-brandYellowMuted hover:border-brandYellow'">
+        {{ option.labelKey | translate }}
+      </button>
+    </div>
+  </fieldset>
+
+  <div *ngIf="selectedLaw === GoverningLaw.Turkey" class="w-full max-w-4xl mb-8">
+    <label for="signedOn" class="block text-lg font-bold text-brandYellow mb-2">{{ 'AUDIT.SIGNED_ON.QUESTION' | translate }}</label>
+    <p class="mb-4 text-brandYellowMuted">{{ 'AUDIT.SIGNED_ON.NOTE' | translate }}</p>
+    <input #date id="signedOn" type="date" [max]="today" [value]="signedOn" (change)="signedOn = date.value"
+      class="px-5 py-2 rounded-full border border-brandYellowMuted bg-black text-brandYellow font-bold [color-scheme:dark] focus:border-brandYellow" />
+  </div>
+
   <div 
     class="w-full max-w-4xl p-16 rounded-3xl border-2 border-dashed transition-all duration-500 flex flex-col items-center text-center cursor-pointer relative z-0 overflow-hidden group"
     [ngClass]="isDragging ? 'border-brandYellow bg-brandYellow/10' : 'border-brandYellow/20 hover:border-brandYellow'"

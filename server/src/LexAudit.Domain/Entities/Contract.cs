@@ -14,6 +14,11 @@ public class Contract
     public int PageCount { get; set; } = 0;
     
     public UserRole UserPartyRole { get; set; } = UserRole.Other; // Mandatory Input
+    public GoverningLaw GoverningLaw { get; set; } = GoverningLaw.Unknown;
+    public PartyRelation PartyRelation { get; set; } = PartyRelation.Unknown;
+
+    /// <summary>Null when the contract is not signed yet or the user does not know the date.</summary>
+    public DateOnly? SignedOn { get; set; }
     
     public DateTime UploadedAt { get; set; } = DateTime.UtcNow;
     

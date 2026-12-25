@@ -2,13 +2,13 @@ import { Component, DestroyRef, inject, OnInit } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
-import { UploadRequest, UploadZoneComponent } from '../components/upload-zone/upload-zone.component';
+import { UploadZoneComponent } from '../components/upload-zone/upload-zone.component';
 import { ScanningProgressComponent } from '../components/scanning-progress/scanning-progress.component';
 import { AuditResultsComponent } from '../components/audit-results/audit-results.component';
 import { LanguageSelectorComponent } from '../../../shared/components/ui/language-selector/language-selector.component';
 import { TranslatePipe } from '@ngx-translate/core';
 import { LanguageService } from '../../../core/services/language.service';
-import { ContractService } from '../../../core/services/contract.service';
+import { ContractService, UploadRequest } from '../../../core/services/contract.service';
 import { ContractDetail } from '../../../core/models/contract.models';
 import { UserService } from '../../../core/services/user.service';
 import { NgIconComponent, provideIcons } from '@ng-icons/core';
@@ -57,8 +57,8 @@ export class AuditWorkspaceComponent implements OnInit {
     });
   }
 
-  onUpload({ file, role }: UploadRequest) {
-    this.uploadedFile = file;
+  onUpload(request: UploadRequest) {
+    this.uploadedFile = request.file;
     this.currentState = 'processing';
     this.errorMessage = '';
     
@@ -71,14 +71,14 @@ export class AuditWorkspaceComponent implements OnInit {
         }
         
         // Key is valid, proceed with upload
-        this.processUpload(file, role);
+        this.processUpload(request);
       },
       error: () => this.showUploadError('AUDIT.UPLOAD.ERROR_API_KEY_CHECK')
     });
   }
 
-  private processUpload(file: File, role: UploadRequest['role']) {
-    this.contractService.uploadContract(file, role, this.langService.currentLang()).subscribe({
+  private processUpload(request: UploadRequest) {
+    this.contractService.uploadContract(request, this.langService.currentLang()).subscribe({
       next: ({ contractId }) => this.router.navigate(['/audit', contractId]),
       error: (err) => this.showUploadError(this.uploadErrorMessage(err))
     });

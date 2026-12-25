@@ -105,6 +105,53 @@
     </article>
   </section>
 
+  <section class="w-full max-w-7xl mt-12">
+    <h2 class="text-2xl font-black text-brandYellow mb-4">{{ (report.legalReview ? 'AUDIT.LEGAL.TITLE' : 'AUDIT.LEGAL.NONE_TITLE') | translate }}</h2>
+    <p *ngIf="!report.legalReview" class="text-lg text-brandYellowMuted">{{ 'AUDIT.LEGAL.NONE' | translate }}</p>
+
+    <ng-container *ngIf="report.legalReview as legal">
+      <p class="text-lg text-brandYellowMuted">
+        <ng-container *ngIf="legal.field; else generalOnly">{{ 'AUDIT.LEGAL.FIELD' | translate }}: <strong class="text-brandYellow">{{ legal.field }}</strong>. {{ ('AUDIT.LEGAL.COVERAGE.' + legal.coverage) | translate }}</ng-container>
+        <ng-template #generalOnly>{{ 'AUDIT.LEGAL.GENERAL_ONLY' | translate }}</ng-template>
+      </p>
+      <p *ngIf="hasUnapprovedRules" class="mt-4 p-4 rounded-xl border border-brandYellow font-bold text-brandYellow">{{ 'AUDIT.LEGAL.NOT_APPROVED' | translate }}</p>
+      <p *ngIf="legal.findings.length === 0" class="mt-4 text-lg text-brandYellowMuted">{{ 'AUDIT.LEGAL.NO_FINDINGS' | translate }}</p>
+
+      <article *ngFor="let finding of legal.findings" class="py-8 mt-8 border-t border-brandYellowMuted/30">
+        <div class="flex flex-wrap items-center gap-3 mb-4">
+          <h3 class="text-xl font-bold text-brandYellow" dir="auto">{{ finding.title }}</h3>
+          <span class="px-3 py-1 rounded-full border border-brandYellow text-xs font-bold text-brandYellow">{{ ('AUDIT.LEGAL.EFFECTS.' + finding.effect) | translate }}</span>
+          <span *ngIf="finding.needsReview" class="px-3 py-1 rounded-full border border-dashed border-brandYellowMuted text-xs font-bold text-brandYellowMuted">{{ 'AUDIT.LEGAL.NOT_CONFIRMED' | translate }}</span>
+        </div>
+        <p class="text-brandYellowMuted leading-relaxed mb-6" dir="auto">{{ finding.reason }}</p>
+
+        <ng-container *ngIf="finding.condition">
+          <h4 class="font-bold text-brandYellow mb-2">{{ 'AUDIT.LEGAL.CHECK' | translate }}</h4>
+          <p class="text-brandYellowMuted leading-relaxed mb-6" dir="auto">{{ finding.condition }}</p>
+        </ng-container>
+
+        <ng-container *ngIf="finding.quote">
+          <h4 class="font-bold text-brandYellow mb-2">{{ 'AUDIT.RESULTS.CONTRACT_TEXT' | translate }}</h4>
+          <blockquote class="p-4 rounded-xl bg-blackMuted text-brandYellow leading-relaxed mb-6 whitespace-pre-line" dir="auto">{{ finding.quote }}</blockquote>
+        </ng-container>
+
+        <h4 class="font-bold text-brandYellow mb-2">{{ 'AUDIT.LEGAL.LAW_TEXT' | translate }}</h4>
+        <figure *ngFor="let citation of finding.citations" class="mb-4 p-4 rounded-xl border border-brandYellowMuted/30">
+          <figcaption class="mb-2">
+            <a [href]="citation.url" target="_blank" rel="noopener" class="font-bold text-brandYellow underline underline-offset-4 hover:text-white transition-colors">{{ 'AUDIT.LEGAL.CITATION' | translate:{ law: citation.law, number: citation.lawNumber, article: citation.article } }}</a>
+          </figcaption>
+          <blockquote lang="tr" dir="ltr" class="text-brandYellowMuted leading-relaxed text-start">
+            <p *ngFor="let passage of citation.text" class="mb-2">{{ passage }}</p>
+          </blockquote>
+          <p *ngIf="citation.signedEarlier" class="mt-3 p-3 rounded-lg border border-brandYellow font-bold text-brandYellow">{{ 'AUDIT.LEGAL.SIGNED_EARLIER' | translate:{ date: citation.since } }}</p>
+          <a routerLink="/law" [queryParams]="{ q: citation.lawNumber + ' ' + citation.article }" target="_blank" class="mt-3 inline-block text-sm font-bold text-brandYellow underline underline-offset-4 hover:text-white transition-colors">{{ 'AUDIT.LEGAL.FULL_ARTICLE' | translate }}</a>
+        </figure>
+      </article>
+
+      <p class="mt-6 text-sm text-brandYellowMuted">{{ 'AUDIT.LEGAL.VERSION' | translate:{ version: legal.libraryVersion, date: legal.checkedOn } }}</p>
+    </ng-container>
+  </section>
+
   <p class="w-full max-w-7xl mt-8 pt-6 border-t border-brandYellowMuted/30 text-sm text-brandYellowMuted">{{ 'AUDIT.RESULTS.DISCLAIMER' | translate }}</p>
   <p *ngIf="report.playbookVersion" class="w-full max-w-7xl mt-2 text-sm text-brandYellowMuted">{{ 'AUDIT.RESULTS.METHOD' | translate:{ version: report.playbookVersion, model: report.model } }}</p>
 </div>

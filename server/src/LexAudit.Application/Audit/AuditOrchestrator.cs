@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using LexAudit.Application.Audit.Law;
 using LexAudit.Application.Audit.Pipeline;
 using LexAudit.Application.Audit.Rules;
 using LexAudit.Application.Interfaces;
@@ -14,7 +15,7 @@ namespace LexAudit.Application.Audit;
 
 /// <summary>
 /// Runs an audit: the model reads the clauses, code checks its quotes and numbers against the contract,
-/// and the playbook decides the risk. Any step that fails, fails the audit, so a gap never looks like low risk.
+/// the playbook decides the risk, and the law library says what the law makes of it. Any step that fails, fails the audit, so a gap never looks like low risk.
 /// </summary>
 public class AuditOrchestrator
 {
@@ -104,11 +105,16 @@ public class AuditOrchestrator
             return string.IsNullOrWhiteSpace(overview.RejectionReason) ? "AUDIT.UPLOAD.ERROR_NOT_CONTRACT" : overview.RejectionReason;
         }
 
+        // The user knows better than the model whether this is an employment contract
+        if (role is UserRole.Employer or UserRole.Employee) overview.ContractType = "Employment";
+        var relation = overview.ContractType == "Employment" ? PartyRelation.Employment : contract.PartyRelation;
         report.InferredContractType = overview.ContractType;
 
         report.Status = AuditStatus.Classifying;
         await Notify("Reading each clause", 30);
-        var reading = await new ClauseReader(_playbook).ReadAsync(model, clauses, role, overview.ContractType, ct);
+        var law = LawLibrary.For(contract.GoverningLaw);
+        var facts = _playbook.Facts.Concat(law?.FactsFor(overview.ContractType, relation) ?? []).ToList();
+        var reading = await new ClauseReader(facts).ReadAsync(model, clauses, role, overview.ContractType, ct);
         report.AnalyzedClauses = reading.Topics.Count;
         if (reading.Topics.Count == 0) throw new InvalidOperationException("The model read none of the clauses.");
 
@@ -116,8 +122,12 @@ public class AuditOrchestrator
         await Notify("Applying the playbook", 60);
         var findings = new PlaybookAuditor(_playbook).Audit(clauses, reading, overview, role, language);
 
+        var legal = law == null ? null : new LegalAuditor(law).Audit(clauses, reading, overview, role, relation, language, contract.SignedOn);
+
         await Notify("Reviewing high risks", 65);
         await new FindingReviewer(_playbook).ReviewAsync(model, findings, clauses, role, ct);
+        if (legal != null) await FindingReviewer.ReviewLegalAsync(model, legal, facts, clauses, ct);
+        report.LegalReviewJson = legal?.ToJson();
 
         report.Status = AuditStatus.Finalizing;
         await Notify("Writing alternatives", 80);
@@ -129,7 +139,7 @@ public class AuditOrchestrator
 
         await Notify("Writing the summary", 95);
         report.ExecutiveSummary = await SummaryWriter.WriteAsync(
-            model, overview, findings, report.RiskClassification, role, language, ct);
+            model, overview, findings, legal, report.RiskClassification, role, language, ct);
         return null;
     }
 }

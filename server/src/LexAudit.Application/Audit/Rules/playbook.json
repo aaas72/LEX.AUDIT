@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-25.1",
+  "version": "2026-12-25.2",
   "rules": [
     {
       "code": "LIABILITY_LIMITED",
@@ -426,7 +426,9 @@
       "contractTypes": [
         "Services",
         "Supply",
-        "Software"
+        "Software",
+        "Construction",
+        "Distribution"
       ],
       "roles": [
         "ServiceProvider"
@@ -450,7 +452,12 @@
         "Supply",
         "Software",
         "Employment",
-        "Lease"
+        "Lease",
+        "Construction",
+        "Distribution",
+        "Energy",
+        "Education",
+        "Investment"
       ],
       "roles": [
         "Client",
@@ -478,7 +485,14 @@
         "Supply",
         "Software",
         "Employment",
-        "Lease"
+        "Lease",
+        "Sale",
+        "RealEstateSale",
+        "Construction",
+        "Distribution",
+        "Energy",
+        "Education",
+        "Investment"
       ],
       "roles": [
         "Client",
@@ -507,7 +521,14 @@
         "Software",
         "Employment",
         "Lease",
-        "Confidentiality"
+        "Confidentiality",
+        "Sale",
+        "RealEstateSale",
+        "Construction",
+        "Distribution",
+        "Energy",
+        "Education",
+        "Investment"
       ],
       "roles": [
         "Client",

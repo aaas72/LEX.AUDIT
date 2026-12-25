@@ -35,6 +35,9 @@ public class ContractsController : ControllerBase
     public async Task<IActionResult> UploadContract(
         IFormFile file, 
         [FromForm] UserRole userRole,
+        [FromForm] GoverningLaw governingLaw,
+        [FromForm] PartyRelation partyRelation,
+        [FromForm] DateOnly? signedOn,
         CancellationToken ct)
     {
         if (file == null || file.Length == 0)
@@ -45,6 +48,30 @@ public class ContractsController : ControllerBase
         if (!Enum.IsDefined(userRole))
         {
             return BadRequest(new { error = "AUDIT.UPLOAD.ERROR_ROLE" });
+        }
+
+        if (governingLaw == GoverningLaw.Unknown || !Enum.IsDefined(governingLaw))
+        {
+            return BadRequest(new { error = "AUDIT.UPLOAD.ERROR_LAW" });
+        }
+
+        if (userRole is UserRole.Employer or UserRole.Employee)
+        {
+            partyRelation = PartyRelation.Employment;
+        }
+        else if (governingLaw != GoverningLaw.Turkey)
+        {
+            partyRelation = PartyRelation.Unknown; // Only a legal review needs it
+        }
+        else if (partyRelation is not (PartyRelation.Business or PartyRelation.Consumer or PartyRelation.Private))
+        {
+            return BadRequest(new { error = "AUDIT.UPLOAD.ERROR_RELATION" });
+        }
+
+        // One day of slack, because the user can be in a time zone ahead of UTC
+        if (signedOn > DateOnly.FromDateTime(DateTime.UtcNow).AddDays(1))
+        {
+            return BadRequest(new { error = "AUDIT.UPLOAD.ERROR_DATE" });
         }
 
         if (file.ContentType != "application/pdf")
@@ -77,6 +104,9 @@ public class ContractsController : ControllerBase
             User = dbUser,
             FileName = file.FileName,
             UserPartyRole = userRole,
+            GoverningLaw = governingLaw,
+            PartyRelation = partyRelation,
+            SignedOn = signedOn,
             PageCount = 0 
         };
 
@@ -163,6 +193,9 @@ public class ContractsController : ControllerBase
             FileName = contract.FileName,
             UploadedAt = contract.UploadedAt,
             UserPartyRole = contract.UserPartyRole.ToString(),
+            GoverningLaw = contract.GoverningLaw.ToString(),
+            PartyRelation = contract.PartyRelation.ToString(),
+            SignedOn = contract.SignedOn,
             Report = contract.AuditReport == null ? null : AuditReportDto.From(contract.AuditReport)
         };
 
