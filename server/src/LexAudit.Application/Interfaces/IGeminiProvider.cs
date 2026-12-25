@@ -5,16 +5,11 @@ namespace LexAudit.Application.Interfaces;
 
 public interface IGeminiProvider
 {
-    /// <summary>
-    /// Sends a prompt to Gemini 2.5 Pro/Flash and returns the response as a string.
-    /// Used for complex legal reasoning and redlining.
-    /// </summary>
-    Task<string> GenerateContentAsync(string systemInstruction, string userPrompt, string apiKey, CancellationToken ct);
-    
-    /// <summary>
-    /// Analyzes the entire document graph via Gemini 2.5 Pro for holistic inconsistencies.
-    /// </summary>
-    Task<string> AnalyzeHolisticRiskAsync(string contractText, string userRole, string language, string apiKey, CancellationToken ct);
+    /// <summary>The model that answers, recorded with every report.</summary>
+    string Model { get; }
+
+    /// <summary>Sends a prompt and returns JSON text that follows the given JSON Schema.</summary>
+    Task<string> GenerateJsonAsync(string systemInstruction, string userPrompt, object jsonSchema, string apiKey, CancellationToken ct);
 
     /// <summary>
     /// Validates the provided Gemini API key by making a lightweight API call.

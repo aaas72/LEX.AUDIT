@@ -32,7 +32,7 @@
               {{ contract.fileName }}
             </h3>
             <div class="px-3 py-1 text-xs font-bold uppercase tracking-widest text-brandYellow border border-brandYellow rounded-full group-hover:border-white group-hover:text-white transition-colors duration-300">
-              {{ contract.status }}
+              {{ ('CONTRACTS_PAGE.STATUS.' + contract.status) | translate }}
             </div>
           </div>
 
@@ -43,7 +43,7 @@
             </div>
             <div class="flex items-center gap-2" *ngIf="contract.riskLevel">
               <ng-icon name="lucideShieldAlert" size="16"></ng-icon>
-              <span>{{ contract.riskLevel }} {{ 'CONTRACTS_PAGE.RISK' | translate }}</span>
+              <span>{{ ('AUDIT.RESULTS.LEVELS.' + contract.riskLevel) | translate }} ({{ contract.overallRiskScore }}/100)</span>
             </div>
           </div>
         </a>

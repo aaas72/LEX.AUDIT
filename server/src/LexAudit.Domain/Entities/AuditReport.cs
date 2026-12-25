@@ -15,6 +15,10 @@ public class AuditReport
     public string InferredContractType { get; set; } = string.Empty; // Inferred by AI
     public string InferredIndustry { get; set; } = string.Empty; // Inferred by AI
     
+    // What produced this report, so that a result can be traced later
+    public string PlaybookVersion { get; set; } = string.Empty;
+    public string Model { get; set; } = string.Empty;
+    
     public AuditStatus Status { get; set; } = AuditStatus.Pending;
     public string ErrorMessage { get; set; } = string.Empty;
     

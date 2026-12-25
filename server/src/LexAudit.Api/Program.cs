@@ -61,13 +61,10 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         };
     });
 
-// Register Configuration
-builder.Services.Configure<LexAudit.Application.Configuration.AuditPromptsOptions>(
-    builder.Configuration.GetSection(LexAudit.Application.Configuration.AuditPromptsOptions.SectionName));
-
 // Register Application Services
-builder.Services.AddHttpClient();
-builder.Services.AddScoped<LexAudit.Application.Interfaces.IGeminiProvider, LexAudit.Infrastructure.Services.GeminiProvider>();
+// Reading a long contract can take the model longer than the default 100 seconds
+builder.Services.AddHttpClient<LexAudit.Application.Interfaces.IGeminiProvider, LexAudit.Infrastructure.Services.GeminiProvider>(
+    client => client.Timeout = TimeSpan.FromMinutes(5));
 builder.Services.AddScoped<LexAudit.Application.Interfaces.IPdfExtractor, LexAudit.Infrastructure.Services.PdfExtractorService>();
 builder.Services.AddScoped<LexAudit.Application.Interfaces.IAuditProgressNotifier, LexAudit.Api.Services.SignalRAuditProgressNotifier>();
 builder.Services.AddScoped<LexAudit.Application.Audit.AuditOrchestrator>();
@@ -79,6 +76,14 @@ builder.Services.AddScoped<LexAudit.Application.Interfaces.IAuthService, LexAudi
 // Configure SQLite DbContext
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") 
     ?? "Data Source=lexaudit.db";
+
+// SQLite creates the database file but not its folder
+var databaseFile = new Microsoft.Data.Sqlite.SqliteConnectionStringBuilder(connectionString).DataSource;
+var databaseFolder = Path.GetDirectoryName(databaseFile);
+if (!string.IsNullOrEmpty(databaseFolder))
+{
+    Directory.CreateDirectory(databaseFolder);
+}
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlite(connectionString));

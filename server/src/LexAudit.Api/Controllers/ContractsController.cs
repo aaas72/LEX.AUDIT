@@ -42,6 +42,11 @@ public class ContractsController : ControllerBase
             return BadRequest(new { error = "AUDIT.UPLOAD.ERROR_NO_FILE" });
         }
 
+        if (!Enum.IsDefined(userRole))
+        {
+            return BadRequest(new { error = "AUDIT.UPLOAD.ERROR_ROLE" });
+        }
+
         if (file.ContentType != "application/pdf")
         {
             return BadRequest(new { error = "AUDIT.UPLOAD.ERROR_PDF_ONLY_API" });
@@ -80,20 +85,22 @@ public class ContractsController : ControllerBase
         await _dbContext.SaveChangesAsync(ct);
 
         // Get language from header (ar, en, tr)
-        var language = Request.Headers.AcceptLanguage.ToString().Split(',')[0] ?? "en";
+        var language = AuditLanguage.Normalize(Request.Headers.AcceptLanguage.ToString());
 
         // Run Audit Pipeline
         using var stream = file.OpenReadStream();
         var report = await _orchestrator.RunAuditAsync(contract, stream, language, ct);
 
+        // Record the outcome even if the client has disconnected, failed audits included
+        _dbContext.AuditReports.Add(report);
+        await _dbContext.SaveChangesAsync(CancellationToken.None);
+
         if (report.Status == AuditStatus.Failed)
         {
-            // Optional: you can update the DB state here if desired
             return BadRequest(new { error = report.ErrorMessage });
         }
 
         return Ok(new { 
-            message = "تم استلام الملف بنجاح وبدأ التدقيق.", 
             contractId = contract.Id,
             auditReportId = report.Id 
         });
@@ -116,9 +123,14 @@ public class ContractsController : ControllerBase
                 Id = c.Id,
                 FileName = c.FileName,
                 UploadedAt = c.UploadedAt,
-                Status = "Completed", // TODO: Read from actual Report once linked properly in DB
-                RiskLevel = "Unknown",
-                OverallRiskScore = 0
+                // Contracts audited before reports were stored have none
+                Status = c.AuditReport == null ? "NoReport" : c.AuditReport.Status.ToString(),
+                RiskLevel = c.AuditReport != null && c.AuditReport.Status == AuditStatus.Completed
+                    ? c.AuditReport.RiskClassification.ToString()
+                    : null,
+                OverallRiskScore = c.AuditReport != null && c.AuditReport.Status == AuditStatus.Completed
+                    ? c.AuditReport.OverallRiskScore
+                    : null
             })
             .ToListAsync(ct);
 
@@ -135,6 +147,9 @@ public class ContractsController : ControllerBase
         }
 
         var contract = await _dbContext.Contracts
+            .AsNoTracking()
+            .Include(c => c.AuditReport!)
+            .ThenInclude(r => r.Findings)
             .FirstOrDefaultAsync(c => c.Id == id && c.UserId == userId, ct);
 
         if (contract == null)
@@ -147,8 +162,8 @@ public class ContractsController : ControllerBase
             Id = contract.Id,
             FileName = contract.FileName,
             UploadedAt = contract.UploadedAt,
-            UserPartyRole = contract.UserPartyRole,
-            Report = null // TODO: Fetch from actual AuditReport table when implemented fully in DB
+            UserPartyRole = contract.UserPartyRole.ToString(),
+            Report = contract.AuditReport == null ? null : AuditReportDto.From(contract.AuditReport)
         };
 
         return Ok(dto);

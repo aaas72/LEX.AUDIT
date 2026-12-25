@@ -3,109 +3,133 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using LexAudit.Application.Audit.Pipeline;
+using LexAudit.Application.Audit.Rules;
+using LexAudit.Application.Interfaces;
 using LexAudit.Domain.Entities;
 using LexAudit.Domain.Enums;
-using Microsoft.Extensions.Options;
-using LexAudit.Application.Audit.Pipeline;
-using LexAudit.Application.Interfaces;
-using LexAudit.Application.Configuration;
+using Microsoft.Extensions.Logging;
 
 namespace LexAudit.Application.Audit;
 
+/// <summary>
+/// Runs an audit: the model reads the clauses, code checks its quotes and numbers against the contract,
+/// and the playbook decides the risk. Any step that fails, fails the audit, so a gap never looks like low risk.
+/// </summary>
 public class AuditOrchestrator
 {
-    private readonly Stage0_GatekeeperValidator _gatekeeper;
-    private readonly Stage1_StructuralExtractor _extractor;
-    private readonly Stage2_DocumentGraphBuilder _graphBuilder;
-    private readonly Stage3_ClauseClassifier _classifier;
-    private readonly Stage4_RiskTaxonomyAuditor _auditor;
-    private readonly Stage5_DeepLegalReasoner _reasoner;
-    private readonly Stage6_RemediationAgent _remediation;
-    private readonly Stage7_GroundingVerifier _verifier;
-    private readonly Stage8_ReportAssembler _assembler;
-    private readonly IAuditProgressNotifier _notifier;
+    // Fewer letters than this per page means a scan with little or no text behind it
+    private const int MinimumLettersPerPage = 50;
 
-    public AuditOrchestrator(IPdfExtractor pdfExtractor, IGeminiProvider geminiProvider, IAuditProgressNotifier notifier, IOptions<AuditPromptsOptions> options)
+    private readonly IPdfExtractor _pdfExtractor;
+    private readonly IGeminiProvider _geminiProvider;
+    private readonly IAuditProgressNotifier _notifier;
+    private readonly ILogger<AuditOrchestrator> _logger;
+    private readonly Playbook _playbook = Playbook.Default;
+
+    public AuditOrchestrator(
+        IPdfExtractor pdfExtractor, IGeminiProvider geminiProvider, IAuditProgressNotifier notifier, ILogger<AuditOrchestrator> logger)
     {
-        _gatekeeper = new Stage0_GatekeeperValidator(pdfExtractor, geminiProvider);
-        _extractor = new Stage1_StructuralExtractor(pdfExtractor);
-        _graphBuilder = new Stage2_DocumentGraphBuilder();
-        _classifier = new Stage3_ClauseClassifier();
-        _auditor = new Stage4_RiskTaxonomyAuditor();
-        _reasoner = new Stage5_DeepLegalReasoner(geminiProvider, options);
-        _remediation = new Stage6_RemediationAgent(geminiProvider, options);
-        _verifier = new Stage7_GroundingVerifier();
-        _assembler = new Stage8_ReportAssembler(geminiProvider);
+        _pdfExtractor = pdfExtractor;
+        _geminiProvider = geminiProvider;
         _notifier = notifier;
+        _logger = logger;
     }
 
     public async Task<AuditReport> RunAuditAsync(Contract contract, Stream fileStream, string targetLanguage, CancellationToken ct)
     {
-        var contractIdStr = contract.Id.ToString();
-        var report = new AuditReport 
-        { 
-            ContractId = contract.Id, 
+        var report = new AuditReport
+        {
+            ContractId = contract.Id,
             Language = targetLanguage,
-            Status = AuditStatus.Extracting
+            Status = AuditStatus.Extracting,
+            PlaybookVersion = _playbook.Version,
+            Model = _geminiProvider.Model
         };
 
         try
         {
-            await _notifier.NotifyStageCompleteAsync(contractIdStr, "Starting Stage 0: Gatekeeper", 5, ct);
-            var (isValid, errorMsg) = await _gatekeeper.ValidateAsync(contract, fileStream, ct);
-            if (!isValid)
+            var rejection = await RunAsync(contract, fileStream, report, ct);
+            if (rejection != null)
             {
                 report.Status = AuditStatus.Failed;
-                report.ErrorMessage = errorMsg;
-                await _notifier.NotifyErrorAsync(contractIdStr, errorMsg, ct);
+                report.ErrorMessage = rejection;
+                await _notifier.NotifyErrorAsync(contract.Id.ToString(), rejection, ct);
                 return report;
             }
 
-            await _notifier.NotifyStageCompleteAsync(contractIdStr, "Stage 1: Structural Extraction", 15, ct);
-            var paragraphs = await _extractor.ExtractParagraphsAsync(contract, fileStream, ct);
-            report.TotalClauses = paragraphs.Count;
-            
-            await _notifier.NotifyStageCompleteAsync(contractIdStr, "Stage 2: Graph Builder", 25, ct);
-            var findings = await _graphBuilder.BuildGraphAsync(contract, paragraphs, ct);
-            
-            report.Status = AuditStatus.Classifying;
-            await _notifier.NotifyStageCompleteAsync(contractIdStr, "Stage 3: Classifier", 40, ct);
-            await _classifier.ClassifyClausesAsync(findings, targetLanguage, ct);
-            
-            report.Status = AuditStatus.Analyzing;
-            await _notifier.NotifyStageCompleteAsync(contractIdStr, "Stage 4: Risk Auditor", 55, ct);
-            await _auditor.AuditRisksAsync(findings, contract.UserPartyRole, ct);
-            
-            var apiKey = contract.User?.GeminiApiKey ?? string.Empty;
-
-            report.Status = AuditStatus.Finalizing;
-            await _notifier.NotifyStageCompleteAsync(contractIdStr, "Stage 5: Deep Legal Reasoner", 70, ct);
-            await _reasoner.ReasonOverFindingsAsync(findings, contract.UserPartyRole, targetLanguage, apiKey, ct);
-            
-            await _notifier.NotifyStageCompleteAsync(contractIdStr, "Stage 6: Remediation Agent", 85, ct);
-            await _remediation.GenerateAlternativesAsync(findings, contract.UserPartyRole, targetLanguage, apiKey, ct);
-            
-            await _notifier.NotifyStageCompleteAsync(contractIdStr, "Stage 7: Grounding Verifier", 90, ct);
-            await _verifier.VerifyGroundingAsync(findings, ct);
-            
-            report.Findings = findings;
-            
-            await _notifier.NotifyStageCompleteAsync(contractIdStr, "Stage 8: Report Assembler", 95, ct);
-            var fullText = string.Join("\n\n", paragraphs);
-            await _assembler.AssembleReportAsync(report, fullText, contract.UserPartyRole, apiKey, ct);
-            
             report.Status = AuditStatus.Completed;
             report.CompletedAt = DateTime.UtcNow;
-
-            await _notifier.NotifyStageCompleteAsync(contractIdStr, "Audit Completed", 100, ct);
+            await NotifyAsync("Audit Completed", 100);
         }
         catch (Exception ex)
         {
             report.Status = AuditStatus.Failed;
-            report.ErrorMessage = ex.Message;
-            await _notifier.NotifyErrorAsync(contractIdStr, "Unexpected Error: " + ex.Message, ct);
+            report.ErrorMessage = "AUDIT.UPLOAD.ERROR_ANALYSIS";
+            _logger.LogError(ex, "Audit of contract {ContractId} failed", contract.Id);
+            await _notifier.NotifyErrorAsync(contract.Id.ToString(), report.ErrorMessage, CancellationToken.None);
         }
 
         return report;
+
+        Task NotifyAsync(string stage, int percentage) =>
+            _notifier.NotifyStageCompleteAsync(contract.Id.ToString(), stage, percentage, ct);
+    }
+
+    /// <returns>The reason why the file cannot be audited, or null when the report is filled in.</returns>
+    private async Task<string?> RunAsync(Contract contract, Stream fileStream, AuditReport report, CancellationToken ct)
+    {
+        var role = contract.UserPartyRole;
+        var language = report.Language;
+        var model = new ModelClient(_geminiProvider, contract.User?.GeminiApiKey ?? string.Empty);
+        Task Notify(string stage, int percentage) =>
+            _notifier.NotifyStageCompleteAsync(contract.Id.ToString(), stage, percentage, ct);
+
+        await Notify("Extracting text", 5);
+        var document = _pdfExtractor.Extract(fileStream);
+        contract.PageCount = document.PageCount;
+        if (document.PageCount == 0) return "AUDIT.UPLOAD.ERROR_UNREADABLE";
+        if (document.Lines.Sum(l => l.Text.Count(char.IsLetter)) < MinimumLettersPerPage * document.PageCount)
+        {
+            return "AUDIT.UPLOAD.ERROR_SCANNED";
+        }
+
+        var clauses = ClauseSegmenter.Split(document);
+        report.TotalClauses = clauses.Count;
+
+        await Notify("Reading the contract", 15);
+        var overview = await ContractReader.ReadAsync(model, clauses, role, language, ct);
+        if (!overview.IsContract)
+        {
+            return string.IsNullOrWhiteSpace(overview.RejectionReason) ? "AUDIT.UPLOAD.ERROR_NOT_CONTRACT" : overview.RejectionReason;
+        }
+
+        report.InferredContractType = overview.ContractType;
+
+        report.Status = AuditStatus.Classifying;
+        await Notify("Reading each clause", 30);
+        var reading = await new ClauseReader(_playbook).ReadAsync(model, clauses, role, overview.ContractType, ct);
+        report.AnalyzedClauses = reading.Topics.Count;
+        if (reading.Topics.Count == 0) throw new InvalidOperationException("The model read none of the clauses.");
+
+        report.Status = AuditStatus.Analyzing;
+        await Notify("Applying the playbook", 60);
+        var findings = new PlaybookAuditor(_playbook).Audit(clauses, reading, overview, role, language);
+
+        await Notify("Reviewing high risks", 65);
+        await new FindingReviewer(_playbook).ReviewAsync(model, findings, clauses, role, ct);
+
+        report.Status = AuditStatus.Finalizing;
+        await Notify("Writing alternatives", 80);
+        await new AdviceWriter(_playbook).WriteAsync(model, findings, clauses, role, language, ct);
+
+        report.Findings = findings.OrderByDescending(f => f.RiskLevel).ThenBy(f => f.NeedsReview).ToList();
+        report.FlaggedFindings = report.Findings.Count;
+        (report.OverallRiskScore, report.RiskClassification) = RiskScorer.Score(findings);
+
+        await Notify("Writing the summary", 95);
+        report.ExecutiveSummary = await SummaryWriter.WriteAsync(
+            model, overview, findings, report.RiskClassification, role, language, ct);
+        return null;
     }
 }

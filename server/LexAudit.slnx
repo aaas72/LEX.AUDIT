@@ -3,6 +3,8 @@
     <Project Path="src/LexAudit.Api/LexAudit.Api.csproj" />
     <Project Path="src/LexAudit.Application/LexAudit.Application.csproj" />
     <Project Path="src/LexAudit.Domain/LexAudit.Domain.csproj" />
+    <Project Path="src/LexAudit.Eval/LexAudit.Eval.csproj" />
     <Project Path="src/LexAudit.Infrastructure/LexAudit.Infrastructure.csproj" />
+    <Project Path="src/LexAudit.Tests/LexAudit.Tests.csproj" />
   </Folder>
 </Solution>

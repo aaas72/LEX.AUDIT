@@ -27,12 +27,12 @@
     "TITLE": "Nasıl çalışır.",
     "SUBTITLE": "Güvenli, şeffaf ve dengeli sözleşmeler için üç basit adım.",
     "STEPS": {
-      "S1_TITLE": "Yükle ve Yapılandır",
-      "S1_DESC": "Sözleşmenizi güvenli bir şekilde yükleyin. Karşı taraf türünü seçin ve risk toleransınızı belirleyin (Saldırgan, Standart veya Esnek).",
-      "S2_TITLE": "Yapay Zeka Analizi ve Yeniden Yazım",
-      "S2_DESC": "Özel yapay zekamız belgeyi tarar, riskli maddeleri işaretler ve otomatik olarak dengeli, piyasa standardı düzeltmeler önerir.",
+      "S1_TITLE": "Yükle",
+      "S1_DESC": "Sözleşmedeki rolünüzü seçin ve PDF dosyasını yükleyin. Aynı madde bir tarafı korurken diğerine zarar verebilir.",
+      "S2_TITLE": "Yapay Zeka Analizi",
+      "S2_DESC": "Yapay zeka sözleşmeyi okur, riskli maddeleri işaretler ve alternatif ifadeler önerir.",
       "S3_TITLE": "İncele ve Dışa Aktar",
-      "S3_DESC": "Yapay zeka önerilerini kabul veya reddedin. Memnun kaldığınızda, temiz bir PDF veya tam izlemeli bir Microsoft Word belgesi dışa aktarın."
+      "S3_DESC": "Her bulguyu dayandığı sözleşme metniyle birlikte okuyun, ardından raporu PDF olarak dışa aktarın."
     }
   },
   "USE_CASES": {
@@ -47,43 +47,31 @@
       "C3_DESC": "Binlerce tedarikçi anlaşması genelinde risk değerlendirmesini standartlaştırın. Satın alma sürecini yavaşlatmadan kurumsal uyumu sağlayın."
     }
   },
-  "SOCIAL_PROOF": {
-    "TITLE": "En iyiler tarafından güveniliyor.",
-    "SUBTITLE": "Önde gelen yasal ekipler ve bağımsız profesyoneller riskleri azaltmak ve güvenle müzakere etmek için LEX.AUDIT'e güveniyor.",
-    "METRICS": {
-      "M1_LABEL": "Denetlenen Sözleşmeler",
-      "M1_VALUE": "10.000+",
-      "M2_LABEL": "Tespit Edilen Gizli Riskler",
-      "M2_VALUE": "2,5M+",
-      "M3_LABEL": "Ortalama Zaman Tasarrufu",
-      "M3_VALUE": "%85"
-    }
-  },
   "CTA": {
     "TITLE": "Denetime hazır mısınız?",
     "SUBTITLE": "Sözleşmelerinizi şansa bırakmayın. İlk sözleşmenizi bugün yükleyin ve yapay zeka motorumuzun satır aralarında gizlenenleri ortaya çıkarmasına izin verin.",
-    "BUTTON": "Ücretsiz denemenizi başlatın"
+    "BUTTON": "Şimdi başlayın"
   },
   "FEATURES_PAGE": {
     "HERO_TITLE": "KEŞFEDİLMEMİŞ HASSASIYET.",
     "HERO_SUBTITLE": "LEX.AUDIT'i güçlendiren son teknoloji yetenekleri keşfedin; sözleşmeleri analiz etme ve müzakere etme şeklinizi dönüştürmek için tasarlandı.",
-    "HERO_BUTTON": "Ücretsiz Denemeyi Başlat",
+    "HERO_BUTTON": "Şimdi Başlayın",
     "CARDS": {
       "F1_TITLE": "Yapay Zeka Destekli Risk Tespiti",
-      "F1_DESC": "Özel modellerimiz gizli maddeleri, çarpık sorumlulukları ve düzenleyici riskleri belirlemek için sözleşmeleri anında tarar.",
-      "F2_TITLE": "Otomatik Madde Yeniden Yazımı",
-      "F2_DESC": "Sadece sorunu bulmakla kalmayın. Yapay zekamızın standart yasal emsallere dayalı daha adil, dengeli alternatifler önermesine izin verin.",
-      "F3_TITLE": "Uyumluluk ve Yönetişim",
-      "F3_DESC": "Her sözleşmenin dahili oyun kitaplarınıza ve harici uyumluluk standartlarına otomatik olarak uymasını sağlayın.",
-      "F4_TITLE": "Gerçek Zamanlı İşbirliği",
-      "F4_DESC": "Yasal ve satış ekiplerinizle sorunsuz çalışın. Yorum bırakın, değişiklikleri onaylayın ve sürüm geçmişini tek bir yerden takip edin.",
-      "F5_TITLE": "Özel Oyun Kitabı Entegrasyonu",
-      "F5_DESC": "Denetimlerin risk toleransınıza tam olarak uygun olmasını sağlamak için yapay zekamızı şirketinize özel oyun kitaplarınızla eğitin.",
-      "F6_TITLE": "Anında Yürütme",
-      "F6_DESC": "Haftalarca süren manuel incelemeyi dakikalara dönüştürün. Anlaşma döngülerinizi hızlandırın ve sözleşmeleri her zamankinden daha hızlı kapatın."
+      "F1_DESC": "Yapay zeka sözleşmeyi okur; tek taraflı maddeleri, dengesiz sorumlulukları ve diğer riskleri gösterir.",
+      "F2_TITLE": "Önerilen Yeni İfadeler",
+      "F2_DESC": "Yüksek riskli maddeler için müzakerede kullanabileceğiniz alternatif ifadeler alın.",
+      "F3_TITLE": "Sözleşmeden Kanıt",
+      "F3_DESC": "Her bulgu dayandığı sözleşme metnini gösterir; böylece kendiniz kontrol edebilirsiniz.",
+      "F4_TITLE": "Sizin Açınızdan",
+      "F4_DESC": "Risk, rolünüze göre değerlendirilir: müşteri, hizmet sağlayıcı, işveren veya çalışan.",
+      "F5_TITLE": "Kendi Gemini Anahtarınız",
+      "F5_DESC": "Denetimler kendi Google Gemini anahtarınızla çalışır; Google hesabınızın koşulları geçerlidir.",
+      "F6_TITLE": "Üç Dil",
+      "F6_DESC": "Raporu Arapça, İngilizce veya Türkçe alın."
     },
     "CTA_TITLE": "SÖZLEŞMELERİNİZİ YÜKSELTMEYE HAZIR MISINIZ?",
-    "CTA_SUBTITLE": "Yapay zeka hassasiyetiyle anlaşmalarını güvence altına alan yüzlerce ileri görüşlü yasal ekibe katılın.",
+    "CTA_SUBTITLE": "Bir sözleşme yükleyin ve imzalamadan önce nelere dikkat etmeniz gerektiğini görün.",
     "CTA_BUTTON": "Demo Rezervasyonu Yap"
   },
   "CONTACT": {
@@ -112,10 +100,13 @@
       "ERROR_SERVER": "Belge analiz edilirken dahili bir sunucu hatası oluştu.",
       "ERROR_NO_FILE": "Herhangi bir dosya eklenmedi.",
       "ERROR_PDF_ONLY_API": "Dosya PDF formatında olmalıdır.",
-      "STATUS_VERIFYING": "Dosya bütünlüğü doğrulanıyor...",
-      "STATUS_PREPARING": "Belge analiz için hazırlanıyor...",
-      "STATUS_ROUTING": "İşlem motoruna yönlendiriliyor...",
-      "STATUS_SECURE": "Güvenli sıralama başlatıldı..."
+      "ERROR_ROLE": "Önce sözleşmedeki rolünüzü seçin.",
+      "ERROR_API_KEY": "Gemini API anahtarınız eksik veya geçersiz. Ayarlar'dan güncelleyin.",
+      "ERROR_API_KEY_CHECK": "API anahtarınız doğrulanamadı. Lütfen tekrar deneyin.",
+      "ERROR_UNREADABLE": "Dosya boş veya bozuk.",
+      "ERROR_SCANNED": "Okunabilir metin bulunamadı; belge taranmış olabilir. Metni seçilebilen bir PDF yükleyin.",
+      "ERROR_NOT_CONTRACT": "Bu belge bir sözleşmeye benzemiyor.",
+      "ERROR_ANALYSIS": "Analiz tamamlanamadı, bu nedenle bu sözleşme için sonuç yok. Lütfen tekrar deneyin."
     },
     "SCANNING": {
       "WATERMARK": "DENETİME GÜVEN"
@@ -123,28 +114,54 @@
     "RESULTS": {
       "CLASSIFICATION": "Sınıflandırma",
       "LEVELS": {
-        "HIGH_RISK": "YÜKSEK RİSK",
-        "MEDIUM_RISK": "ORTA RİSK",
-        "LOW_RISK": "DÜŞÜK RİSK"
+        "Low": "DÜŞÜK RİSK",
+        "Medium": "ORTA RİSK",
+        "High": "YÜKSEK RİSK",
+        "Critical": "KRİTİK RİSK"
       },
       "CLASSIFICATION_NOTE": "İşaretlenen maddelerin derhal gözden geçirilmesi gerekir.",
       "ANALYZED": "Analiz Edilen",
       "FLAGGED": "İşaretlenen",
       "OVERALL_RISK_SCORE": "Genel Risk Puanı",
       "EXPORT_PDF": "PDF Olarak İndir",
-      "DETAILED_REPORT": "Detaylı Rapor"
+      "DETAILED_REPORT": "Detaylı Rapor",
+      "YOUR_ROLE": "Rolünüz",
+      "SUMMARY": "Özet",
+      "FINDINGS": "Bulgular",
+      "NO_FINDINGS": "Kontroller hiçbir maddeyi işaretlemedi.",
+      "CONTRACT_TEXT": "Sözleşme metni",
+      "WORST_CASE": "En kötü senaryo",
+      "ALTERNATIVES": "Önerilen ifadeler",
+      "DISCLAIMER": "Bu otomatik analiz bazı riskleri gözden kaçırabilir ve hukuki tavsiye değildir. İmzalamadan önce sözleşmeyi bir avukata inceletin.",
+      "NO_REPORT": "Bu sözleşme için kayıtlı rapor yok. Denetlemek için yeniden yükleyin.",
+      "NOT_FOUND": "Bu sözleşme hesabınızda bulunamadı.",
+      "LOAD_FAILED": "Rapor yüklenemedi. Lütfen tekrar deneyin.",
+      "LOADING": "Rapor yükleniyor",
+      "NEEDS_REVIEW": "Avukat incelemesi gerekli",
+      "NEEDS_REVIEW_NOTE": "Otomatik kontrol bu bulguyu doğrulayamadı; bu nedenle puana bir seviye düşük yansır.",
+      "MISSING_FROM_CONTRACT": "Sözleşmede bu konuda bir madde bulunamadı.",
+      "UNREAD": "Okunamayan madde sayısı: {{count}}. Bu sonuç onları kapsamıyor. Bu maddeleri kendiniz inceleyin veya denetimi yeniden çalıştırın.",
+      "METHOD": "Kural sürümü {{version}} · Model {{model}}"
+    },
+    "ROLES": {
+      "QUESTION": "Bu sözleşmedeki rolünüz nedir?",
+      "Client": "Müşteri",
+      "ServiceProvider": "Hizmet sağlayıcı",
+      "Employer": "İşveren",
+      "Employee": "Çalışan",
+      "Other": "Diğer"
     }
   },
   "PRIVACY_PAGE": {
     "TITLE": "GİZLİLİK POLİTİKASI",
     "SEC1_TITLE": "1. VERİ TOPLAMA",
-    "SEC1_DESC": "Yalnızca yapay zeka destekli sözleşme analizi hizmetlerimizi sağlamak için gerekli olan temel verileri topluyoruz. Yüklenen tüm belgeler geçici bellekte saklanır ve analiz sonrasında kalıcı olarak silinir.",
+    "SEC1_DESC": "Yalnızca sözleşmelerinizi analiz etmek için gereken verileri topluyoruz. Yüklenen dosyayı analizden sonra saklamıyoruz. İşaretlenen maddelerden alıntı içeren raporu ise hesabınızda saklıyoruz.",
     "SEC2_TITLE": "2. GİZLİLİK",
-    "SEC2_DESC": "Yasal belgeleriniz kesinlikle gizlidir. Kurumsal yönetici tarafından açıkça izin verilmedikçe sözleşmelerinizi modellerimizi eğitmek için kullanmayız.",
+    "SEC2_DESC": "Sözleşmelerinizi yapay zeka modellerini eğitmek için kullanmıyoruz.",
     "SEC3_TITLE": "3. ÜÇÜNCÜ TARAFLARLA PAYLAŞIM",
-    "SEC3_DESC": "Kişisel veya kurumsal verilerinizi üçüncü taraflara satmaz, kiralamaz veya ticaretini yapmayız. Altyapımız güvenli, izole edilmiş bulut örneklerinde çalışır.",
-    "SEC4_TITLE": "4. UYUMLULUK",
-    "SEC4_DESC": "Platformumuz, maksimum güvenlik ve gizlilik sağlamak için GDPR, CCPA ve SOC 2 Type II standartlarına uygundur."
+    "SEC3_DESC": "Verilerinizi satmıyor, kiralamıyor veya ticaretini yapmıyoruz. Bir sözleşmeyi analiz etmek için metnini, sağladığınız API anahtarıyla Google Gemini'ye gönderiyoruz.",
+    "SEC4_TITLE": "4. GEMINI HESABINIZ",
+    "SEC4_DESC": "Google'ın metni nasıl işleyeceğini Gemini anahtarınızın koşulları belirler. Google, ücretsiz hizmetlerine gizli bilgi gönderilmemesini ister; gizli sözleşmeler için ücretli bir anahtar kullanın."
   },
   "TERMS_PAGE": {
     "TITLE": "HİZMET ŞARTLARI",
@@ -324,6 +341,10 @@
     "NEW_AUDIT": "Yeni Denetim",
     "EMPTY_TITLE": "Sözleşme Bulunamadı",
     "EMPTY_DESC": "Henüz herhangi bir sözleşmeyi denetlemediniz.",
-    "RISK": "Riski"
+    "STATUS": {
+      "Completed": "Tamamlandı",
+      "Failed": "Tamamlanamadı",
+      "NoReport": "Rapor yok"
+    }
   }
 }
