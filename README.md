@@ -45,6 +45,15 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for the full design document.
 
 **Requirements:** .NET SDK, Node.js 20+, a Google Gemini API key
 
+The API needs a private key for signing login tokens and does not start without one. Generate your own and never commit it:
+
+```bash
+openssl rand -base64 48
+```
+
+- **Local run:** put `Jwt__SecretKey=<your key>` in `server/src/LexAudit.Api/.env`
+- **Docker:** put `JWT_SECRET_KEY=<your key>` in a `.env` file next to `docker-compose.yml`
+
 ```bash
 # API
 cd server

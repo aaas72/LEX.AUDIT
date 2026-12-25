@@ -28,7 +28,12 @@ builder.Services.AddCors(options =>
 });
 
 // Configure JWT Authentication
-var jwtSecret = builder.Configuration["Jwt:SecretKey"] ?? throw new InvalidOperationException("JWT Secret is missing");
+var jwtSecret = builder.Configuration["Jwt:SecretKey"];
+if (string.IsNullOrWhiteSpace(jwtSecret) || jwtSecret.Length < 32)
+{
+    throw new InvalidOperationException(
+        "Jwt:SecretKey must be at least 32 characters. Set the Jwt__SecretKey environment variable (see .env.example).");
+}
 var jwtIssuer = builder.Configuration["Jwt:Issuer"] ?? "LexAudit";
 var jwtAudience = builder.Configuration["Jwt:Audience"] ?? "LexAuditClient";
 
