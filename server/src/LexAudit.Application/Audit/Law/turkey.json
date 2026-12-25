@@ -1,0 +1,3075 @@
+{
+  "country": "TR",
+  "version": "2026-12-25.1",
+  "checkedOn": "2026-12-25",
+  "sources": {
+    "TBK": {
+      "number": "6098",
+      "name": {
+        "en": "Turkish Code of Obligations",
+        "ar": "قانون الالتزامات التركي",
+        "tr": "Türk Borçlar Kanunu"
+      },
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6098&MevzuatTur=1&MevzuatTertip=5"
+    },
+    "TTK": {
+      "number": "6102",
+      "name": {
+        "en": "Turkish Commercial Code",
+        "ar": "قانون التجارة التركي",
+        "tr": "Türk Ticaret Kanunu"
+      },
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6102&MevzuatTur=1&MevzuatTertip=5"
+    },
+    "TMK": {
+      "number": "4721",
+      "name": {
+        "en": "Turkish Civil Code",
+        "ar": "القانون المدني التركي",
+        "tr": "Türk Medeni Kanunu"
+      },
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4721&MevzuatTur=1&MevzuatTertip=5"
+    },
+    "IsK": {
+      "number": "4857",
+      "name": {
+        "en": "Turkish Labour Act",
+        "ar": "قانون العمل التركي",
+        "tr": "İş Kanunu"
+      },
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4857&MevzuatTur=1&MevzuatTertip=5"
+    },
+    "TKHK": {
+      "number": "6502",
+      "name": {
+        "en": "Turkish Consumer Protection Act",
+        "ar": "قانون حماية المستهلك التركي",
+        "tr": "Tüketicinin Korunması Hakkında Kanun"
+      },
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6502&MevzuatTur=1&MevzuatTertip=5"
+    },
+    "HMK": {
+      "number": "6100",
+      "name": {
+        "en": "Turkish Code of Civil Procedure",
+        "ar": "قانون أصول المحاكمات المدنية التركي",
+        "tr": "Hukuk Muhakemeleri Kanunu"
+      },
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5"
+    },
+    "MOHUK": {
+      "number": "5718",
+      "name": {
+        "en": "Turkish Private International Law Act",
+        "ar": "قانون القانون الدولي الخاص التركي",
+        "tr": "Milletlerarası Özel Hukuk ve Usul Hukuku Hakkında Kanun"
+      },
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5718&MevzuatTur=1&MevzuatTertip=5"
+    },
+    "FSEK": {
+      "number": "5846",
+      "name": {
+        "en": "Turkish Copyright Act",
+        "ar": "قانون المصنفات الفكرية والفنية التركي",
+        "tr": "Fikir ve Sanat Eserleri Kanunu"
+      },
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5846&MevzuatTur=1&MevzuatTertip=3"
+    },
+    "KVKK": {
+      "number": "6698",
+      "name": {
+        "en": "Turkish Personal Data Protection Act",
+        "ar": "قانون حماية البيانات الشخصية التركي",
+        "tr": "Kişisel Verilerin Korunması Kanunu"
+      },
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6698&MevzuatTur=1&MevzuatTertip=5"
+    },
+    "K805": {
+      "number": "805",
+      "name": {
+        "en": "Act on the Mandatory Use of Turkish in Commercial Enterprises",
+        "ar": "قانون إلزامية اللغة التركية في المنشآت الاقتصادية",
+        "tr": "İktisadi Müesseselerde Mecburi Türkçe Kullanılması Hakkında Kanun"
+      },
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=805&MevzuatTur=1&MevzuatTertip=3"
+    },
+    "TapuK": {
+      "number": "2644",
+      "name": {
+        "en": "Turkish Land Registry Act",
+        "ar": "قانون السجل العقاري التركي",
+        "tr": "Tapu Kanunu"
+      },
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2644&MevzuatTur=1&MevzuatTertip=3"
+    },
+    "RKHK": {
+      "number": "4054",
+      "name": {
+        "en": "Turkish Competition Act",
+        "ar": "قانون حماية المنافسة التركي",
+        "tr": "Rekabetin Korunması Hakkında Kanun"
+      },
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4054&MevzuatTur=1&MevzuatTertip=5"
+    },
+    "DYYK": {
+      "number": "4875",
+      "name": {
+        "en": "Turkish Foreign Direct Investment Act",
+        "ar": "قانون الاستثمار الأجنبي المباشر التركي",
+        "tr": "Doğrudan Yabancı Yatırımlar Kanunu"
+      },
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4875&MevzuatTur=1&MevzuatTertip=5"
+    },
+    "EPK": {
+      "number": "6446",
+      "name": {
+        "en": "Turkish Electricity Market Act",
+        "ar": "قانون سوق الكهرباء التركي",
+        "tr": "Elektrik Piyasası Kanunu"
+      },
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6446&MevzuatTur=1&MevzuatTertip=5"
+    },
+    "OOKK": {
+      "number": "5580",
+      "name": {
+        "en": "Turkish Private Education Institutions Act",
+        "ar": "قانون مؤسسات التعليم الخاص التركي",
+        "tr": "Özel Öğretim Kurumları Kanunu"
+      },
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5580&MevzuatTur=1&MevzuatTertip=5"
+    },
+    "OOKY": {
+      "number": "15970",
+      "name": {
+        "en": "Turkish Private Education Institutions Regulation",
+        "ar": "لائحة مؤسسات التعليم الخاص التركية",
+        "tr": "MEB Özel Öğretim Kurumları Yönetmeliği"
+      },
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15970&MevzuatTur=7&MevzuatTertip=5"
+    },
+    "FX": {
+      "number": "2008-32/34",
+      "name": {
+        "en": "Communiqué on the Protection of the Value of the Turkish Currency",
+        "ar": "تبليغ حماية قيمة الليرة التركية",
+        "tr": "Türk Parası Kıymetini Koruma Hakkında 32 Sayılı Karara İlişkin Tebliğ"
+      },
+      "url": "https://ms.hmb.gov.tr/uploads/2025/07/Turk-Parasi-Kiymetini-Koruma-Hakkinda-32-Sayili-Karara-Iliskin-Teblig-d2e065a8155e81ed.pdf"
+    }
+  },
+  "articles": {
+    "TBK-20": {
+      "source": "TBK",
+      "article": "20",
+      "text": [
+        "Genel işlem koşulları, bir sözleşme yapılırken düzenleyenin, ileride çok sayıdaki benzer sözleşmede kullanmak amacıyla, önceden, tek başına hazırlayarak karşı tarafa sunduğu sözleşme hükümleridir."
+      ]
+    },
+    "TBK-24": {
+      "source": "TBK",
+      "article": "24",
+      "text": [
+        "Genel işlem koşullarının bulunduğu bir sözleşmede veya ayrı bir sözleşmede yer alan ve düzenleyene tek yanlı olarak karşı taraf aleyhine genel işlem koşulları içeren sözleşmenin bir hükmünü değiştirme ya da yeni düzenleme getirme yetkisi veren kayıtlar yazılmamış sayılır."
+      ]
+    },
+    "TBK-115": {
+      "source": "TBK",
+      "article": "115",
+      "text": [
+        "Borçlunun ağır kusurundan sorumlu olmayacağına ilişkin önceden yapılan anlaşma kesin olarak hükümsüzdür.",
+        "Borçlunun alacaklı ile hizmet sözleşmesinden kaynaklanan herhangi bir borç sebebiyle sorumlu olmayacağına ilişkin olarak önceden yaptığı her türlü anlaşma kesin olarak hükümsüzdür.",
+        "Uzmanlığı gerektiren bir hizmet, meslek veya sanat, ancak kanun ya da yetkili makamlar tarafından verilen izinle yürütülebiliyorsa, borçlunun hafif kusurundan sorumlu olmayacağına ilişkin önceden yapılan anlaşma kesin olarak hükümsüzdür."
+      ]
+    },
+    "TBK-136": {
+      "source": "TBK",
+      "article": "136",
+      "text": [
+        "Borcun ifası borçlunun sorumlu tutulamayacağı sebeplerle imkânsızlaşırsa, borç sona erer."
+      ]
+    },
+    "TBK-138": {
+      "source": "TBK",
+      "article": "138",
+      "text": [
+        "Sözleşmenin yapıldığı sırada taraflarca öngörülmeyen ve öngörülmesi de beklenmeyen olağanüstü bir durum, borçludan kaynaklanmayan bir sebeple ortaya çıkar ve sözleşmenin yapıldığı sırada mevcut olguları, kendisinden ifanın istenmesini dürüstlük kurallarına aykırı düşecek derecede borçlu aleyhine değiştirir ve borçlu da borcunu henüz ifa etmemiş veya ifanın aşırı ölçüde güçleşmesinden doğan haklarını saklı tutarak ifa etmiş olursa borçlu, hâkimden sözleşmenin yeni koşullara uyarlanmasını isteme, bu mümkün olmadığı takdirde sözleşmeden dönme hakkına sahiptir."
+      ]
+    },
+    "TBK-148": {
+      "source": "TBK",
+      "article": "148",
+      "text": [
+        "Bu ayırımda belirlenen zamanaşımı süreleri, sözleşmeyle değiştirilemez."
+      ]
+    },
+    "TBK-180": {
+      "source": "TBK",
+      "article": "180",
+      "text": [
+        "Alacaklı hiçbir zarara uğramamış olsa bile, kararlaştırılan cezanın ifası gerekir."
+      ]
+    },
+    "TBK-182": {
+      "source": "TBK",
+      "article": "182",
+      "text": [
+        "Hâkim, aşırı gördüğü ceza koşulunu kendiliğinden indirir."
+      ]
+    },
+    "TBK-221": {
+      "source": "TBK",
+      "article": "221",
+      "text": [
+        "Satıcı satılanı ayıplı olarak devretmekte ağır kusurlu ise, ayıptan sorumluluğunu kaldıran veya sınırlayan her anlaşma kesin olarak hükümsüzdür."
+      ]
+    },
+    "TBK-237": {
+      "source": "TBK",
+      "article": "237",
+      "text": [
+        "Taşınmaz satışının geçerli olabilmesi için, sözleşmenin resmî şekilde düzenlenmesi şarttır.",
+        "Taşınmaz satışı vaadi, geri alım ve alım sözleşmeleri, resmî şekilde düzenlenmedikçe geçerli olmaz."
+      ]
+    },
+    "TBK-342": {
+      "source": "TBK",
+      "article": "342",
+      "text": [
+        "Konut ve çatılı işyeri kiralarında sözleşmeyle kiracıya güvence verme borcu getirilmişse, bu güvence üç aylık kira bedelini aşamaz."
+      ]
+    },
+    "TBK-344": {
+      "source": "TBK",
+      "article": "344",
+      "text": [
+        "Tarafların yenilenen kira dönemlerinde uygulanacak kira bedeline ilişkin anlaşmaları, bir önceki kira yılında tüketici fiyat endeksindeki oniki aylık ortalamalara göre değişim oranını geçmemek koşuluyla geçerlidir."
+      ]
+    },
+    "TBK-346": {
+      "source": "TBK",
+      "article": "346",
+      "text": [
+        "Kiracıya, kira bedeli ve yan giderler dışında başka bir ödeme yükümlülüğü getirilemez. Özellikle, kira bedelinin zamanında ödenmemesi hâlinde ceza koşulu ödeneceğine veya sonraki kira bedellerinin muaccel olacağına ilişkin anlaşmalar geçersizdir."
+      ]
+    },
+    "TBK-347": {
+      "source": "TBK",
+      "article": "347",
+      "text": [
+        "Konut ve çatılı işyeri kiralarında kiracı, belirli süreli sözleşmelerin süresinin bitiminden en az onbeş gün önce bildirimde bulunmadıkça, sözleşme aynı koşullarla bir yıl için uzatılmış sayılır. Kiraya veren, sözleşme süresinin bitimine dayanarak sözleşmeyi sona erdiremez."
+      ]
+    },
+    "TBK-352": {
+      "source": "TBK",
+      "article": "352",
+      "text": [
+        "Kiracı, kiralananın teslim edilmesinden sonra, kiraya verene karşı, kiralananı belli bir tarihte boşaltmayı yazılı olarak üstlendiği hâlde boşaltmamışsa kiraya veren, kira sözleşmesini bu tarihten başlayarak bir ay içinde icraya başvurmak veya dava açmak suretiyle sona erdirebilir."
+      ]
+    },
+    "TBK-407": {
+      "source": "TBK",
+      "article": "407",
+      "text": [
+        "İşveren, işçiden olan alacağı ile ücret borcunu işçinin rızası olmadıkça takas edemez."
+      ]
+    },
+    "TBK-420": {
+      "source": "TBK",
+      "article": "420",
+      "text": [
+        "Hizmet sözleşmelerine sadece işçi aleyhine konulan ceza koşulu geçersizdir.",
+        "İşçinin işverenden alacağına ilişkin ibra sözleşmesinin yazılı olması, ibra tarihi itibarıyla sözleşmenin sona ermesinden başlayarak en az bir aylık sürenin geçmiş bulunması, ibra konusu alacağın türünün ve miktarının açıkça belirtilmesi, ödemenin hak tutarına nazaran noksansız ve banka aracılığıyla yapılması şarttır. Bu unsurları taşımayan ibra sözleşmeleri veya ibraname kesin olarak hükümsüzdür."
+      ]
+    },
+    "TBK-444": {
+      "source": "TBK",
+      "article": "444",
+      "text": [
+        "Rekabet yasağı kaydı, ancak hizmet ilişkisi işçiye müşteri çevresi veya üretim sırları ya da işverenin yaptığı işler hakkında bilgi edinme imkânı sağlıyorsa ve aynı zamanda bu bilgilerin kullanılması, işverenin önemli bir zararına sebep olacak nitelikteyse geçerlidir."
+      ]
+    },
+    "TBK-445": {
+      "source": "TBK",
+      "article": "445",
+      "text": [
+        "Rekabet yasağı, işçinin ekonomik geleceğini hakkaniyete aykırı olarak tehlikeye düşürecek biçimde yer, zaman ve işlerin türü bakımından uygun olmayan sınırlamalar içeremez ve süresi, özel durum ve koşullar dışında iki yılı aşamaz.",
+        "Hâkim, aşırı nitelikteki rekabet yasağını, bütün durum ve koşulları serbestçe değerlendirmek ve işverenin üstlenmiş olabileceği karşı edimi de hakkaniyete uygun biçimde göz önünde tutmak suretiyle, kapsamı veya süresi bakımından sınırlayabilir."
+      ]
+    },
+    "TBK-484": {
+      "source": "TBK",
+      "article": "484",
+      "text": [
+        "İşsahibi, eserin tamamlanmasından önce yapılmış olan kısmın karşılığını ödemek ve yüklenicinin bütün zararlarını gidermek koşuluyla sözleşmeyi feshedebilir."
+      ]
+    },
+    "TBK-502": {
+      "source": "TBK",
+      "article": "502",
+      "text": [
+        "Vekâlete ilişkin hükümler, niteliklerine uygun düştükleri ölçüde, bu Kanunda düzenlenmemiş olan işgörme sözleşmelerine de uygulanır."
+      ]
+    },
+    "TBK-512": {
+      "source": "TBK",
+      "article": "512",
+      "text": [
+        "Vekâlet veren ve vekil, her zaman sözleşmeyi tek taraflı olarak sona erdirebilir. Ancak, uygun olmayan zamanda sözleşmeyi sona erdiren taraf, diğerinin bundan doğan zararını gidermekle yükümlüdür."
+      ]
+    },
+    "TBK-583": {
+      "source": "TBK",
+      "article": "583",
+      "text": [
+        "Kefalet sözleşmesi, yazılı şekilde yapılmadıkça ve kefilin sorumlu olacağı azamî miktar ile kefalet tarihi belirtilmedikçe geçerli olmaz. Kefilin, sorumlu olduğu azamî miktarı, kefalet tarihini ve müteselsil kefil olması durumunda, bu sıfatla veya bu anlama gelen herhangi bir ifadeyle yükümlülük altına girdiğini kefalet sözleşmesinde kendi el yazısıyla belirtmesi şarttır."
+      ]
+    },
+    "TBK-584": {
+      "source": "TBK",
+      "article": "584",
+      "text": [
+        "Eşlerden biri mahkemece verilmiş bir ayrılık kararı olmadıkça veya yasal olarak ayrı yaşama hakkı doğmadıkça, ancak diğerinin yazılı rızasıyla kefil olabilir; bu rızanın sözleşmenin kurulmasından önce ya da en geç kurulması anında verilmiş olması şarttır."
+      ]
+    },
+    "TBK-623": {
+      "source": "TBK",
+      "article": "623",
+      "text": [
+        "Bir ortağın zarara katılmaksızın yalnız kazanca katılacağına ilişkin anlaşma, ancak katılma payı olarak yalnızca emeğini koymuş olan ortak için geçerlidir."
+      ]
+    },
+    "TMK-706": {
+      "source": "TMK",
+      "article": "706",
+      "text": [
+        "Taşınmaz mülkiyetinin devrini amaçlayan sözleşmelerin geçerli olması, resmî şekilde düzenlenmiş bulunmalarına bağlıdır."
+      ]
+    },
+    "TMK-764": {
+      "source": "TMK",
+      "article": "764",
+      "text": [
+        "Başkasına devredilen bir malın mülkiyetinin saklı tutulması kaydı, ancak resmî şekilde yapılacak sözleşmenin devralanın yerleşim yeri noterliğinde özel siciline kaydedilmesiyle geçerli olur."
+      ]
+    },
+    "TTK-8": {
+      "source": "TTK",
+      "article": "8",
+      "text": [
+        "Üç aydan aşağı olmamak üzere, faizin anaparaya eklenerek birlikte tekrar faiz yürütülmesi şartı, yalnız cari hesaplarla her iki taraf bakımından da ticari iş niteliğinde olan ödünç sözleşmelerinde geçerlidir."
+      ]
+    },
+    "TTK-18": {
+      "source": "TTK",
+      "article": "18",
+      "text": [
+        "Tacirler arasında, diğer tarafı temerrüde düşürmeye, sözleşmeyi feshe, sözleşmeden dönmeye ilişkin ihbarlar veya ihtarlar noter aracılığıyla, taahhütlü mektupla, telgrafla veya güvenli elektronik imza kullanılarak kayıtlı elektronik posta sistemi ile yapılır."
+      ]
+    },
+    "TTK-22": {
+      "source": "TTK",
+      "article": "22",
+      "text": [
+        "Tacir sıfatını haiz borçlu, Türk Borçlar Kanununun 121 inci maddesinin ikinci fıkrasıyla 182 nci maddesinin üçüncü fıkrasında ve 525 inci maddesinde yazılı hâllerde, aşırı ücret veya ceza kararlaştırılmış olduğu iddiasıyla ücret veya sözleşme cezasının indirilmesini mahkemeden isteyemez."
+      ]
+    },
+    "TTK-23": {
+      "source": "TTK",
+      "article": "23",
+      "text": [
+        "Malın ayıplı olduğu teslim sırasında açıkça belli ise alıcı iki gün içinde durumu satıcıya ihbar etmelidir. Açıkça belli değilse alıcı malı teslim aldıktan sonra sekiz gün içinde incelemek veya incelettirmekle ve bu inceleme sonucunda malın ayıplı olduğu ortaya çıkarsa, haklarını korumak için durumu bu süre içinde satıcıya ihbarla yükümlüdür."
+      ]
+    },
+    "TTK-121": {
+      "source": "TTK",
+      "article": "121",
+      "text": [
+        "Belirsiz bir süre için yapılmış olan acentelik sözleşmesini, taraflardan her biri üç ay önceden ihbarda bulunmak şartıyla feshedebilir."
+      ]
+    },
+    "TTK-122": {
+      "source": "TTK",
+      "article": "122",
+      "text": [
+        "Denkleştirme isteminden önceden vazgeçilemez.",
+        "Bu hüküm, hakkaniyete aykırı düşmedikçe, tek satıcılık ile benzeri diğer tekel hakkı veren sürekli sözleşme ilişkilerinin sona ermesi hâlinde de uygulanır."
+      ]
+    },
+    "TTK-123": {
+      "source": "TTK",
+      "article": "123",
+      "text": [
+        "Anlaşma en çok, ilişkinin bitiminden itibaren iki yıllık süre için yapılabilir ve yalnızca acenteye bırakılmış olan bölgeye veya müşteri çevresine ve kurulmasına aracılık ettiği sözleşmelerin taalluk ettiği konulara ilişkin olabilir. Müvekkilin, rekabet sınırlaması dolayısıyla, acenteye uygun bir tazminat ödemesi şarttır."
+      ]
+    },
+    "TTK-595": {
+      "source": "TTK",
+      "article": "595",
+      "text": [
+        "Esas sermaye payının devri ve devir borcunu doğuran işlemler yazılı şekilde yapılır ve tarafların imzaları noterce onanır."
+      ]
+    },
+    "TTK-1530/6": {
+      "source": "TTK",
+      "article": "1530/6",
+      "text": [
+        "Gecikme faizi ödenmeyeceğini veya ağır derecede haksız sayılabilecek kadar az faiz ödeneceğini, alacaklının geç ödeme dolayısıyla uğrayacağı zarardan borçlunun sorumlu olmayacağını veya sınırlı bir şekilde sorumlu tutulabileceğini öngören sözleşme hükümleri geçerizdir."
+      ]
+    },
+    "TTK-1530/4": {
+      "source": "TTK",
+      "article": "1530/4",
+      "text": [
+        "Sözleşmede ödeme günü veya süresi belirtilmemişse veya belirtilen süre beşinci fıkraya aykırı ise, borçlu aşağıdaki sürelerin sonunda ihtara gerek kalmaksızın mütemerrit sayılır ve alacaklı faize hak kazanır: a) Faturanın veya eş değer ödeme talebinin borçlu tarafından alınmasını takip eden otuz günlük sürenin sonunda."
+      ]
+    },
+    "TTK-1530/5": {
+      "source": "TTK",
+      "article": "1530/5",
+      "text": [
+        "Sözleşmede öngörülen ödeme süresi, faturanın veya eş değer ödeme talebinin veya mal veya hizmetin alındığı veya mal veya hizmetin gözden geçirme ve kabul usulünün tamamlandığı tarihten itibaren en fazla altmış gün olabilir. Şu kadar ki, alacaklı aleyhine ağır bir haksız durum yaratmamak koşuluyla ve açıkça anlaşmak suretiyle taraflar daha uzun bir süre öngörebilirler. Ancak alacaklının küçük yahut orta ölçekli işletme (KOBİ) veya tarımsal ya da hayvansal üretici olduğu veya borçlunun büyük ölçekli işletme sıfatını taşıdığı hâllerde, ödeme süresi, altmış günü aşamaz."
+      ]
+    },
+    "IsK-11": {
+      "source": "IsK",
+      "article": "11",
+      "text": [
+        "Belirli süreli işlerde veya belli bir işin tamamlanması veya belirli bir olgunun ortaya çıkması gibi objektif koşullara bağlı olarak işveren ile işçi arasında yazılı şekilde yapılan iş sözleşmesi belirli süreli iş sözleşmesidir. Belirli süreli iş sözleşmesi, esaslı bir neden olmadıkça, birden fazla üst üste (zincirleme) yapılamaz. Aksi halde iş sözleşmesi başlangıçtan itibaren belirsiz süreli kabul edilir."
+      ]
+    },
+    "IsK-15": {
+      "source": "IsK",
+      "article": "15",
+      "text": [
+        "Taraflarca iş sözleşmesine bir deneme kaydı konulduğunda, bunun süresi en çok iki ay olabilir. Ancak deneme süresi toplu iş sözleşmeleriyle dört aya kadar uzatılabilir."
+      ]
+    },
+    "IsK-17": {
+      "source": "IsK",
+      "article": "17",
+      "text": [
+        "İş sözleşmeleri; a) İşi altı aydan az sürmüş olan işçi için, bildirimin diğer tarafa yapılmasından başlayarak iki hafta sonra, b) İşi altı aydan birbuçuk yıla kadar sürmüş olan işçi için, bildirimin diğer tarafa yapılmasından başlayarak dört hafta sonra, c) İşi birbuçuk yıldan üç yıla kadar sürmüş olan işçi için, bildirimin diğer tarafa yapılmasından başlayarak altı hafta sonra, d) İşi üç yıldan fazla sürmüş işçi için, bildirim yapılmasından başlayarak sekiz hafta sonra, feshedilmiş sayılır. Bu süreler asgari olup sözleşmeler ile artırılabilir."
+      ]
+    },
+    "IsK-21": {
+      "source": "IsK",
+      "article": "21",
+      "text": [
+        "Bu maddenin birinci, ikinci ve üçüncü fıkra hükümleri sözleşmeler ile hiçbir suretle değiştirilemez; aksi yönde sözleşme hükümleri geçersizdir."
+      ]
+    },
+    "IsK-22": {
+      "source": "IsK",
+      "article": "22",
+      "text": [
+        "Bu şekle uygun olarak yapılmayan ve işçi tarafından altı işgünü içinde yazılı olarak kabul edilmeyen değişiklikler işçiyi bağlamaz."
+      ]
+    },
+    "IsK-32": {
+      "source": "IsK",
+      "article": "32",
+      "text": [
+        "Ücret en geç ayda bir ödenir."
+      ]
+    },
+    "IsK-38": {
+      "source": "IsK",
+      "article": "38",
+      "text": [
+        "İşçi ücretlerinden bu yolda yapılacak kesintiler bir ayda iki gündelikten veya parça başına yahut yapılan iş miktarına göre verilen ücretlerde işçinin iki günlük kazancından fazla olamaz."
+      ]
+    },
+    "IsK-41": {
+      "source": "IsK",
+      "article": "41",
+      "text": [
+        "Her bir saat fazla çalışma için verilecek ücret normal çalışma ücretinin saat başına düşen miktarının yüzde elli yükseltilmesi suretiyle ödenir.",
+        "Fazla çalışma süresinin toplamı bir yılda ikiyüzyetmiş saatten fazla olamaz."
+      ]
+    },
+    "IsK-53": {
+      "source": "IsK",
+      "article": "53",
+      "text": [
+        "Yıllık ücretli izin hakkından vazgeçilemez.",
+        "İşçilere verilecek yıllık ücretli izin süresi, hizmet süresi; a) Bir yıldan beş yıla kadar (beş yıl dahil) olanlara ondört günden, b) Beş yıldan fazla onbeş yıldan az olanlara yirmi günden, c) Onbeş yıl (dahil) ve daha fazla olanlara yirmialtı günden, Az olamaz."
+      ]
+    },
+    "IsK-63": {
+      "source": "IsK",
+      "article": "63",
+      "text": [
+        "Genel bakımdan çalışma süresi haftada en çok kırkbeş saattir."
+      ]
+    },
+    "TKHK-4": {
+      "source": "TKHK",
+      "article": "4",
+      "text": [
+        "Sözleşmede öngörülen koşullar, sözleşme süresi içinde tüketici aleyhine değiştirilemez."
+      ]
+    },
+    "TKHK-5": {
+      "source": "TKHK",
+      "article": "5",
+      "text": [
+        "Haksız şart; tüketiciyle müzakere edilmeden sözleşmeye dâhil edilen ve tarafların sözleşmeden doğan hak ve yükümlülüklerinde dürüstlük kuralına aykırı düşecek biçimde tüketici aleyhine dengesizliğe neden olan sözleşme şartlarıdır.",
+        "Tüketiciyle akdedilen sözleşmelerde yer alan haksız şartlar kesin olarak hükümsüzdür."
+      ]
+    },
+    "TKHK-12": {
+      "source": "TKHK",
+      "article": "12",
+      "text": [
+        "Kanunlarda veya taraflar arasındaki sözleşmede daha uzun bir süre belirlenmediği takdirde, ayıplı maldan sorumluluk, ayıp daha sonra ortaya çıkmış olsa bile, malın tüketiciye teslim tarihinden itibaren iki yıllık zamanaşımına tabidir. Bu süre konut veya tatil amaçlı taşınmaz mallarda taşınmazın teslim tarihinden itibaren beş yıldır."
+      ]
+    },
+    "TKHK-48": {
+      "source": "TKHK",
+      "article": "48",
+      "text": [
+        "Tüketici, on dört gün içinde herhangi bir gerekçe göstermeksizin ve cezai şart ödemeksizin sözleşmeden cayma hakkına sahiptir."
+      ]
+    },
+    "TKHK-73": {
+      "source": "TKHK",
+      "article": "73",
+      "text": [
+        "Tüketici davaları, tüketicinin yerleşim yerinin bulunduğu yerdeki tüketici mahkemesinde de açılabilir."
+      ]
+    },
+    "HMK-17": {
+      "source": "HMK",
+      "article": "17",
+      "text": [
+        "Tacirler veya kamu tüzel kişileri, aralarında doğmuş veya doğabilecek bir uyuşmazlık hakkında, bir veya birden fazla mahkemeyi sözleşmeyle yetkili kılabilirler."
+      ]
+    },
+    "MOHUK-6": {
+      "source": "MOHUK",
+      "article": "6",
+      "text": [
+        "Yetkili yabancı hukukun uygulandığı durumlarda, düzenleme amacı ve uygulama alanı bakımından Türk hukukunun doğrudan uygulanan kurallarının kapsamına giren hâllerde o kural uygulanır."
+      ]
+    },
+    "MOHUK-24": {
+      "source": "MOHUK",
+      "article": "24",
+      "text": [
+        "Sözleşmeden doğan borç ilişkileri tarafların açık olarak seçtikleri hukuka tâbidir."
+      ]
+    },
+    "MOHUK-26": {
+      "source": "MOHUK",
+      "article": "26",
+      "text": [
+        "Meslekî veya ticarî olmayan amaçla mal veya hizmet ya da kredi sağlanmasına yönelik tüketici sözleşmeleri, tüketicinin mutad meskeni hukukunun emredici hükümleri uyarınca sahip olacağı asgarî koruma saklı kalmak kaydıyla, tarafların seçtikleri hukuka tâbidir."
+      ]
+    },
+    "MOHUK-27": {
+      "source": "MOHUK",
+      "article": "27",
+      "text": [
+        "İş sözleşmeleri, işçinin mutad işyeri hukukunun emredici hükümleri uyarınca sahip olacağı asgarî koruma saklı kalmak üzere, tarafların sözleşmeyle belirledikleri hukuka tâbidir."
+      ]
+    },
+    "MOHUK-47": {
+      "source": "MOHUK",
+      "article": "47",
+      "text": [
+        "Yer itibariyle yetkinin münhasır yetki esasına göre tayin edilmediği hâllerde, taraflar, aralarındaki yabancılık unsuru taşıyan ve borç ilişkilerinden doğan uyuşmazlığın yabancı bir devletin mahkemesinde görülmesi konusunda anlaşabilirler.",
+        "44, 45 ve 46 ncı maddelerde belirlenen mahkemelerin yetkisi tarafların anlaşmasıyla bertaraf edilemez."
+      ]
+    },
+    "FSEK-18": {
+      "source": "FSEK",
+      "article": "18",
+      "text": [
+        "Aralarındaki özel sözleşmeden veya işin mahiyetinden aksi anlaşılmadıkça; memur, hizmetli ve işçilerin işlerini görürken meydana getirdikleri eserler üzerindeki haklar bunları çalıştıran veya tayin edenlerce kullanılır."
+      ]
+    },
+    "FSEK-48": {
+      "source": "FSEK",
+      "article": "48",
+      "text": [
+        "Yukardaki fıkralarda sayılan tasarruf muameleleri henüz vücuda getirilmemiş veya tamamlanacak olan bir esere taallük etmekte ise batıldır."
+      ]
+    },
+    "FSEK-50": {
+      "source": "FSEK",
+      "article": "50",
+      "text": [
+        "48 ve 49 uncu maddelerde sayılan tasarruf muamelelerine dair taahhütler, eser henüz vücuda getirilmeden önce yapılmış olsa dahi muteberdir."
+      ]
+    },
+    "FSEK-52": {
+      "source": "FSEK",
+      "article": "52",
+      "text": [
+        "Mali haklara dair sözleşme ve tasarrufların yazılı olması ve konuları olan hakların ayrı ayrı gösterilmesi şarttır."
+      ]
+    },
+    "KVKK-5": {
+      "source": "KVKK",
+      "article": "5",
+      "text": [
+        "Kişisel veriler ilgili kişinin açık rızası olmaksızın işlenemez."
+      ]
+    },
+    "KVKK-9": {
+      "source": "KVKK",
+      "article": "9",
+      "text": [
+        "Kişisel veriler, 5 inci ve 6 ncı maddelerde belirtilen şartlardan birinin varlığı ve aktarımın yapılacağı ülke, ülke içerisindeki sektörler veya uluslararası kuruluşlar hakkında yeterlilik kararı bulunması halinde, veri sorumluları ve veri işleyenler tarafından yurt dışına aktarılabilir."
+      ]
+    },
+    "KVKK-12": {
+      "source": "KVKK",
+      "article": "12",
+      "text": [
+        "Veri sorumluları ile veri işleyen kişiler, öğrendikleri kişisel verileri bu Kanun hükümlerine aykırı olarak başkasına açıklayamaz ve işleme amacı dışında kullanamazlar."
+      ]
+    },
+    "K805-1": {
+      "source": "K805",
+      "article": "1",
+      "text": [
+        "Türk tabiiyetindeki her nevi şirket ve müesseseler, Türkiye dahilindeki her nevi muamele, mukavele, muhabere, hesap ve defterlerini Türkçe tutmağa mecburdurlar."
+      ]
+    },
+    "K805-4": {
+      "source": "K805",
+      "article": "4",
+      "text": [
+        "Bu kanunun mevkii meriyete vaz'ından sonra birinci ve ikinci maddeler ahkamına muhalif olarak tanzim kılınmış olan evrak ve vesaik şirket ve müesseseler lehine nazarı itibara alınmaz."
+      ]
+    },
+    "TapuK-35": {
+      "source": "TapuK",
+      "article": "35",
+      "text": [
+        "Kanuni sınırlamalara uyulmak kaydıyla, uluslararası ikili ilişkiler yönünden ve ülke menfaatlerinin gerektirdiği hallerde Cumhurbaşkanı tarafından belirlenen ülkelerin vatandaşı olan yabancı uyruklu gerçek kişiler Türkiye’de taşınmaz ve sınırlı ayni hak edinebilirler."
+      ]
+    },
+    "RKHK-4": {
+      "source": "RKHK",
+      "article": "4",
+      "text": [
+        "Mal veya hizmetlerin alım ya da satım fiyatının, fiyatı oluşturan maliyet, kar gibi unsurlar ile her türlü alım yahut satım şartlarının tesbit edilmesi"
+      ]
+    },
+    "RKHK-56": {
+      "source": "RKHK",
+      "article": "56",
+      "text": [
+        "Bu Kanunun 4 üncü maddesine aykırı olan her türlü anlaşma ile teşebbüs birlikleri kararı geçersizdir."
+      ]
+    },
+    "DYYK-3": {
+      "source": "DYYK",
+      "article": "3",
+      "text": [
+        "Özel hukuka tabi olan yatırım sözleşmelerinden kaynaklanan uyuşmazlıkların çözümü ile yabancı yatırımcıların idare ile yaptıkları kamu hizmeti imtiyaz şartlaşma ve sözleşmelerinden kaynaklanan yatırım uyuşmazlıklarının çözümlenmesi için; görevli ve yetkili mahkemelerin yanı sıra, ilgili mevzuatta yer alan koşulların oluşması ve tarafların anlaşması kaydıyla, milli veya milletlerarası tahkim ya da diğer uyuşmazlık çözüm yollarına başvurulabilinir."
+      ]
+    },
+    "EPK-5": {
+      "source": "EPK",
+      "article": "5",
+      "text": [
+        "Bu Kanundaki istisnalar hariç piyasa faaliyetleri ile iştigal edecek tüzel kişiler, faaliyetlerine başlamadan önce, her faaliyet için ve söz konusu faaliyetlerin birden fazla tesiste yürütülecek olması hâlinde, her tesis için ayrı lisans almak zorundadır."
+      ]
+    },
+    "EPK-17": {
+      "source": "EPK",
+      "article": "17",
+      "text": [
+        "İlgili faaliyete ilişkin tüm maliyet ve hizmet bedellerini içeren Kurul onaylı tarifelerin hüküm ve şartları, bu tarifelere tabi olan tüm gerçek ve tüzel kişileri bağlar."
+      ]
+    },
+    "OOKK-9": {
+      "source": "OOKK",
+      "article": "9",
+      "text": [
+        "Kurumlarda çalışan yönetici, öğretmen, uzman öğretici ve usta öğreticiler ile kurucu veya kurucu temsilcisi arasında yapılacak iş sözleşmesi, en az bir takvim yılı süreli olmak üzere yönetmelikle belirtilen esaslara göre yazılı olarak yapılır."
+      ]
+    },
+    "OOKY-56": {
+      "source": "OOKY",
+      "article": "56",
+      "text": [
+        "Öğrenim ücretini yıllık olarak belirleyen okul öncesi eğitim kurumu, ilkokul, ortaokul, özel eğitim okulu, ortaöğretim okullarında öğretim yılı başlamadan okuldan ayrılanlara öğrenci kayıt sözleşmesinde belirlenen yıllık ücretin yüzde onu dışındaki kısmı iade edilir. Öğretim yılı başladıktan sonra ayrılanlara öğrenci kayıt sözleşmesinde belirlenen yıllık ücretin yüzde onu ile öğrenim gördüğü günlere göre hesaplanan miktarın dışındaki kısmı iade edilir."
+      ]
+    },
+    "FX-8/1": {
+      "source": "FX",
+      "article": "8/1",
+      "text": [
+        "Türkiye’de yerleşik kişiler kendi aralarında akdedecekleri; konusu yurt içinde yer alan gayrimenkuller olan, konut ve çatılı iş yeri dâhil gayrimenkul satış sözleşmelerinde sözleşme bedelini ve bu sözleşmelerden kaynaklanan diğer ödeme yükümlülüklerini döviz cinsinden veya dövize endeksli olarak kararlaştıramazlar."
+      ]
+    },
+    "FX-8/2": {
+      "source": "FX",
+      "article": "8/2",
+      "text": [
+        "Türkiye’de yerleşik kişiler kendi aralarında akdedecekleri; konusu yurt içinde yer alan gayrimenkuller olan, konut ve çatılı iş yeri dâhil gayrimenkul kiralama sözleşmelerinde sözleşme bedelini ve bu sözleşmelerden kaynaklanan diğer ödeme yükümlülüklerini döviz cinsinden veya dövize endeksli olarak kararlaştıramazlar."
+      ]
+    },
+    "FX-8/6": {
+      "source": "FX",
+      "article": "8/6",
+      "text": [
+        "Türkiye’de yerleşik kişiler kendi aralarında akdedecekleri; yurt dışında ifa edilecekler ile gemi adamlarının taraf oldukları dışında kalan iş sözleşmelerinde sözleşme bedelini ve bu sözleşmelerden kaynaklanan diğer ödeme yükümlülüklerini döviz cinsinden veya dövize endeksli olarak kararlaştıramazlar."
+      ]
+    },
+    "FX-8/7": {
+      "source": "FX",
+      "article": "8/7",
+      "text": [
+        "Türkiye’de yerleşik kişiler kendi aralarında akdedecekleri; aşağıda belirtilenler dışında kalan danışmanlık, aracılık ve taşımacılık dâhil hizmet sözleşmelerinde, sözleşme bedelini ve bu sözleşmelerden kaynaklanan diğer ödeme yükümlülüklerini döviz cinsinden veya dövize endeksli olarak kararlaştıramazlar."
+      ]
+    }
+  },
+  "fields": [
+    {
+      "code": "Employment",
+      "contractTypes": [
+        "Employment"
+      ],
+      "coverage": "Core",
+      "name": {
+        "en": "Employment",
+        "ar": "العمل",
+        "tr": "İş hukuku"
+      }
+    },
+    {
+      "code": "RealEstate",
+      "contractTypes": [
+        "Lease",
+        "RealEstateSale"
+      ],
+      "coverage": "Core",
+      "name": {
+        "en": "Real estate and leases",
+        "ar": "العقار والإيجار",
+        "tr": "Taşınmaz ve kira"
+      }
+    },
+    {
+      "code": "Sale",
+      "contractTypes": [
+        "Sale",
+        "Supply"
+      ],
+      "coverage": "Core",
+      "name": {
+        "en": "Sale and supply",
+        "ar": "البيع والتوريد",
+        "tr": "Satış ve tedarik"
+      }
+    },
+    {
+      "code": "Services",
+      "contractTypes": [
+        "Services",
+        "Construction",
+        "Software"
+      ],
+      "coverage": "Core",
+      "name": {
+        "en": "Services, works and software",
+        "ar": "الخدمات والمقاولات والبرمجيات",
+        "tr": "Hizmet, eser ve yazılım"
+      }
+    },
+    {
+      "code": "Trade",
+      "contractTypes": [
+        "Distribution"
+      ],
+      "coverage": "Core",
+      "name": {
+        "en": "Agency and distribution",
+        "ar": "الوكالة والتوزيع",
+        "tr": "Acentelik ve dağıtım"
+      }
+    },
+    {
+      "code": "Investment",
+      "contractTypes": [
+        "Partnership",
+        "Investment"
+      ],
+      "coverage": "Initial",
+      "name": {
+        "en": "Investment and partnerships",
+        "ar": "الاستثمار والشراكات",
+        "tr": "Yatırım ve ortaklık"
+      }
+    },
+    {
+      "code": "Finance",
+      "contractTypes": [
+        "Loan"
+      ],
+      "coverage": "Initial",
+      "name": {
+        "en": "Loans and finance",
+        "ar": "القروض والتمويل",
+        "tr": "Kredi ve finansman"
+      }
+    },
+    {
+      "code": "Energy",
+      "contractTypes": [
+        "Energy"
+      ],
+      "coverage": "Initial",
+      "name": {
+        "en": "Energy (electricity)",
+        "ar": "الطاقة (الكهرباء)",
+        "tr": "Enerji (elektrik)"
+      }
+    },
+    {
+      "code": "Education",
+      "contractTypes": [
+        "Education"
+      ],
+      "coverage": "Initial",
+      "name": {
+        "en": "Private education",
+        "ar": "التعليم الخاص",
+        "tr": "Özel öğretim"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "code": "LIMITATION_CHANGED",
+      "meaning": "The clause shortens, extends or waives the legal time limit for bringing a claim."
+    },
+    {
+      "code": "FOREIGN_LAW",
+      "meaning": "Any choice of the law of a country other than Türkiye."
+    },
+    {
+      "code": "FOREIGN_COURT",
+      "meaning": "Any choice of the courts of a country other than Türkiye."
+    },
+    {
+      "code": "COURT_CHOICE",
+      "meaning": "Any clause that names the city or court in Türkiye that will hear disputes."
+    },
+    {
+      "code": "FOREIGN_CURRENCY",
+      "meaning": "Any price, rent, fee or wage that is set in a foreign currency or tied to one."
+    },
+    {
+      "code": "REAL_ESTATE_TRANSFER_PROMISE",
+      "meaning": "Any promise to sell or transfer ownership of land, a building or a flat, including a share of land in return for construction."
+    },
+    {
+      "code": "PERSONAL_GUARANTEE",
+      "meaning": "Any person guarantees another's debt as a surety (kefil)."
+    },
+    {
+      "code": "TITLE_RETENTION",
+      "meaning": "The seller stays the owner of delivered movable goods until the price is paid."
+    },
+    {
+      "code": "SHARE_TRANSFER",
+      "meaning": "Any transfer of shares of a limited company (limited şirket), or a promise to transfer them."
+    },
+    {
+      "code": "COPYRIGHT_TRANSFER",
+      "meaning": "Any transfer of copyright, software rights or economic rights in a work."
+    },
+    {
+      "code": "FUTURE_WORKS_TRANSFER",
+      "meaning": "The clause transfers rights in works that do not exist yet or are not finished."
+    },
+    {
+      "code": "DATA_ABROAD",
+      "meaning": "Any transfer of personal data to another country, or its storage there."
+    },
+    {
+      "code": "COMPOUND_INTEREST",
+      "meaning": "Interest is added to the principal and bears interest itself."
+    },
+    {
+      "code": "LATE_INTEREST_WAIVED",
+      "meaning": "The clause excludes or nearly removes interest or liability for late payment."
+    },
+    {
+      "code": "INFORMAL_NOTICE",
+      "meaning": "A notice of default or termination may be given by ordinary e-mail, message or orally."
+    },
+    {
+      "code": "PROBATION",
+      "meaning": "Any trial period of an employee. Put its length in value and unit."
+    },
+    {
+      "code": "EMPLOYMENT_NOTICE",
+      "meaning": "Any notice period for ending an employment contract. Put it in value and unit, or 0 days for none."
+    },
+    {
+      "code": "EMPLOYEE_PENALTY",
+      "meaning": "Only the employee, not the employer, must pay a penalty."
+    },
+    {
+      "code": "EMPLOYEE_RELEASE",
+      "meaning": "The employee releases the employer from claims, or confirms in advance that everything is paid."
+    },
+    {
+      "code": "WAGE_SET_OFF",
+      "meaning": "The employer may deduct damage, debts or costs from the wage."
+    },
+    {
+      "code": "WAGE_FINE",
+      "meaning": "The employer may cut the wage as a disciplinary fine."
+    },
+    {
+      "code": "WORKING_HOURS",
+      "meaning": "Any weekly working time. Put the hours per week in value with unit hours."
+    },
+    {
+      "code": "OVERTIME_UNPAID",
+      "meaning": "Overtime is not paid separately, or is said to be included in the wage."
+    },
+    {
+      "code": "ANNUAL_LEAVE",
+      "meaning": "Any length of paid annual leave. Put the days per year in value with unit days."
+    },
+    {
+      "code": "LEAVE_WAIVED",
+      "meaning": "The employee gives up paid annual leave."
+    },
+    {
+      "code": "WAGE_PERIOD",
+      "meaning": "Any interval at which wages are paid. Put it in value and unit."
+    },
+    {
+      "code": "DISMISSAL_PROTECTION_WAIVED",
+      "meaning": "The employee gives up reinstatement, or the compensation for an invalid dismissal."
+    },
+    {
+      "code": "FIXED_TERM_EMPLOYMENT",
+      "meaning": "Any employment for a fixed term, or its renewal for a fixed term."
+    },
+    {
+      "code": "PRIVATE_SCHOOL_STAFF_TERM",
+      "meaning": "Any contract term of a teacher, trainer or administrator at a private school or course. Put it in value and unit."
+    },
+    {
+      "code": "RENT_INCREASE",
+      "meaning": "Any rule on how much the rent rises in a renewed rental year."
+    },
+    {
+      "code": "RENT_DEPOSIT",
+      "meaning": "Any security deposit of a tenant. If it is stated as a number of monthly rents, put that number in value with unit months."
+    },
+    {
+      "code": "TENANT_PENALTY",
+      "meaning": "The tenant owes a penalty, or all later rents fall due, when rent is late, or the tenant must pay anything besides rent and running costs."
+    },
+    {
+      "code": "LANDLORD_ENDS_AT_TERM",
+      "meaning": "The landlord can end the lease, or the tenant must leave, because the lease term has expired."
+    },
+    {
+      "code": "EVICTION_UNDERTAKING",
+      "meaning": "The tenant promises to vacate on a certain date."
+    },
+    {
+      "code": "FOREIGN_BUYER",
+      "meaning": "Any buyer of real estate that is a foreign person or a foreign company."
+    },
+    {
+      "code": "DEFECT_PERIOD",
+      "meaning": "Any period for the seller's liability for defects. Put it in value and unit."
+    },
+    {
+      "code": "NO_WITHDRAWAL",
+      "meaning": "The buyer has no right to withdraw from a sale made online or at a distance, or has less than 14 days."
+    },
+    {
+      "code": "AGENCY_NOTICE",
+      "meaning": "Any notice period for ending an agency contract. Put it in value and unit."
+    },
+    {
+      "code": "GOODWILL_COMPENSATION_WAIVED",
+      "meaning": "An agent or exclusive distributor gives up compensation for customers when the contract ends."
+    },
+    {
+      "code": "RESALE_PRICE_FIXED",
+      "meaning": "A supplier sets the price, or the lowest price, at which a buyer resells."
+    },
+    {
+      "code": "PROFIT_WITHOUT_LOSS",
+      "meaning": "A partner shares the profit but not the loss."
+    },
+    {
+      "code": "ARBITRATION",
+      "meaning": "Any clause that sends disputes to arbitration."
+    },
+    {
+      "code": "ELECTRICITY_ACTIVITY",
+      "meaning": "Any duty to generate, distribute, trade or supply electricity."
+    },
+    {
+      "code": "ELECTRICITY_PRICE",
+      "meaning": "Any price or tariff for electricity."
+    },
+    {
+      "code": "SCHOOL_FEE_NOT_REFUNDED",
+      "meaning": "A private school or course keeps the fee, or a large part of it, when the student leaves."
+    }
+  ],
+  "rules": [
+    {
+      "code": "TR-CONS-CHANGE",
+      "effect": "Void",
+      "facts": [
+        "UNILATERAL_CHANGE",
+        "UNILATERAL_PRICE_CHANGE"
+      ],
+      "relations": [
+        "Consumer"
+      ],
+      "againstConsumer": true,
+      "articles": [
+        "TKHK-4",
+        "TKHK-5"
+      ],
+      "title": {
+        "en": "Terms cannot change against the consumer",
+        "ar": "لا يجوز تعديل الشروط ضد المستهلك",
+        "tr": "Şartlar tüketici aleyhine değiştirilemez"
+      },
+      "reason": {
+        "en": "The terms may not be changed against the consumer during the contract.",
+        "ar": "لا يجوز تغيير شروط العقد خلال مدته على حساب المستهلك.",
+        "tr": "Sözleşme süresi içinde şartlar tüketici aleyhine değiştirilemez."
+      }
+    },
+    {
+      "code": "TR-CONS-UNFAIR",
+      "effect": "Void",
+      "facts": [
+        "LIABILITY_LIMITED",
+        "RIGHTS_WAIVER",
+        "ONE_SIDED_TERMINATION",
+        "ONE_SIDED_INDEMNITY",
+        "INDEMNITY_FOR_OTHERS_FAULT",
+        "NO_WARRANTY",
+        "LOCK_IN",
+        "PENALTY"
+      ],
+      "relations": [
+        "Consumer"
+      ],
+      "againstConsumer": true,
+      "articles": [
+        "TKHK-5"
+      ],
+      "title": {
+        "en": "May be an unfair term and void",
+        "ar": "شرط قد يكون تعسفيًا وباطلًا",
+        "tr": "Haksız şart olarak hükümsüz olabilir"
+      },
+      "reason": {
+        "en": "A term that was not negotiated and upsets the balance against the consumer is void. The rest of the contract stays valid.",
+        "ar": "الشرط غير المتفاوض عليه الذي يخل بالتوازن ضد المستهلك باطل، ويبقى باقي العقد ساريًا.",
+        "tr": "Müzakere edilmeden konulan ve dengeyi tüketici aleyhine bozan şart hükümsüzdür; sözleşmenin kalanı geçerli kalır."
+      },
+      "condition": {
+        "en": "Was this term negotiated with the consumer? Is the imbalance contrary to good faith?",
+        "ar": "هل تفاوض المستهلك على هذا الشرط؟ وهل الإخلال بالتوازن مخالف لحسن النية؟",
+        "tr": "Bu şart tüketiciyle müzakere edildi mi? Dengesizlik dürüstlük kuralına aykırı mı?"
+      }
+    },
+    {
+      "code": "TR-CONS-COURT",
+      "effect": "LegalLimit",
+      "facts": [
+        "COURT_CHOICE"
+      ],
+      "relations": [
+        "Consumer"
+      ],
+      "articles": [
+        "HMK-17",
+        "TKHK-73"
+      ],
+      "title": {
+        "en": "The choice of court does not bind the consumer",
+        "ar": "اختيار المحكمة لا يقيد المستهلك",
+        "tr": "Yetki şartı tüketiciyi bağlamaz"
+      },
+      "reason": {
+        "en": "Only merchants and public bodies can agree on a court. The consumer can also sue where they live.",
+        "ar": "اتفاق اختيار المحكمة متاح للتجار والجهات العامة. ويستطيع المستهلك رفع دعواه في مكان إقامته.",
+        "tr": "Yetki sözleşmesini tacirler ve kamu tüzel kişileri yapabilir. Tüketici kendi yerleşim yerinde de dava açabilir."
+      }
+    },
+    {
+      "code": "TR-CONS-DEFECT",
+      "effect": "LegalLimit",
+      "facts": [
+        "DEFECT_PERIOD"
+      ],
+      "relations": [
+        "Consumer"
+      ],
+      "below": {
+        "value": 2,
+        "unit": "years"
+      },
+      "articles": [
+        "TKHK-12"
+      ],
+      "title": {
+        "en": "Defect period below the legal minimum",
+        "ar": "مدة العيب أقصر من الحد القانوني",
+        "tr": "Ayıp süresi yasal sürenin altında"
+      },
+      "reason": {
+        "en": "Liability for defects in new goods lasts two years from delivery, and five years for a home.",
+        "ar": "المسؤولية عن عيوب السلعة الجديدة سنتان من التسليم، وخمس سنوات للمسكن.",
+        "tr": "Yeni malda ayıp sorumluluğu teslimden itibaren iki yıl, konutta beş yıldır."
+      },
+      "condition": {
+        "en": "Are the goods second-hand? A shorter minimum applies to them.",
+        "ar": "هل المبيع مستعمل؟ لهذه الحالة حد أدنى أقصر.",
+        "tr": "Satılan ikinci el mi? İkinci el için daha kısa bir asgari süre vardır."
+      }
+    },
+    {
+      "code": "TR-CONS-WITHDRAWAL",
+      "effect": "LegalLimit",
+      "facts": [
+        "NO_WITHDRAWAL"
+      ],
+      "relations": [
+        "Consumer"
+      ],
+      "articles": [
+        "TKHK-48"
+      ],
+      "title": {
+        "en": "The consumer has 14 days to withdraw",
+        "ar": "للمستهلك حق الرجوع خلال 14 يومًا",
+        "tr": "Tüketicinin 14 gün cayma hakkı var"
+      },
+      "reason": {
+        "en": "In a distance sale the consumer can withdraw within 14 days without a reason or penalty.",
+        "ar": "في البيع عن بعد يستطيع المستهلك الرجوع خلال 14 يومًا دون سبب ودون غرامة.",
+        "tr": "Mesafeli sözleşmede tüketici 14 gün içinde gerekçesiz ve cezasız cayabilir."
+      },
+      "condition": {
+        "en": "Is the product one of the exceptions in the regulation?",
+        "ar": "هل تدخل السلعة في الاستثناءات التي تحددها اللائحة؟",
+        "tr": "Ürün yönetmelikteki istisnalara giriyor mu?"
+      }
+    },
+    {
+      "code": "TR-CONS-LAW",
+      "effect": "LegalLimit",
+      "facts": [
+        "FOREIGN_LAW"
+      ],
+      "relations": [
+        "Consumer"
+      ],
+      "articles": [
+        "MOHUK-26"
+      ],
+      "title": {
+        "en": "Foreign law does not remove consumer protection",
+        "ar": "القانون الأجنبي لا يسقط حماية المستهلك",
+        "tr": "Yabancı hukuk tüketicinin korumasını kaldırmaz"
+      },
+      "reason": {
+        "en": "Whatever law is chosen, the consumer keeps the minimum mandatory protection of the country where they live.",
+        "ar": "يبقى للمستهلك الحد الأدنى من الحماية الآمرة في بلد إقامته رغم اختيار قانون آخر.",
+        "tr": "Başka hukuk seçilse de tüketici, mutad meskeni hukukunun emredici asgari korumasını korur."
+      }
+    },
+    {
+      "code": "TR-EMP-LIABILITY",
+      "effect": "Void",
+      "facts": [
+        "LIABILITY_LIMITED",
+        "GROSS_FAULT_EXCLUDED"
+      ],
+      "contractTypes": [
+        "Employment"
+      ],
+      "articles": [
+        "TBK-115"
+      ],
+      "title": {
+        "en": "No exemption from debts of an employment contract",
+        "ar": "الإعفاء من ديون عقد العمل باطل",
+        "tr": "Hizmet sözleşmesinde sorumsuzluk anlaşması hükümsüz"
+      },
+      "reason": {
+        "en": "Any advance agreement that exempts a debtor from debts under an employment contract is void, even for slight fault.",
+        "ar": "أي اتفاق مسبق يعفي المدين من ديون ناشئة عن عقد العمل باطل، حتى عن الخطأ البسيط.",
+        "tr": "Hizmet sözleşmesinden doğan borçlar için önceden yapılan her sorumsuzluk anlaşması, hafif kusurda bile hükümsüzdür."
+      }
+    },
+    {
+      "code": "TR-EMP-NONCOMPETE-LONG",
+      "effect": "Adjustable",
+      "facts": [
+        "NON_COMPETE"
+      ],
+      "contractTypes": [
+        "Employment"
+      ],
+      "above": {
+        "value": 2,
+        "unit": "years"
+      },
+      "articles": [
+        "TBK-445",
+        "TBK-444"
+      ],
+      "title": {
+        "en": "Non-compete longer than two years",
+        "ar": "حظر المنافسة يتجاوز سنتين",
+        "tr": "Rekabet yasağı iki yılı aşıyor"
+      },
+      "reason": {
+        "en": "The limit is two years except in special circumstances. A judge can cut an excessive duration or scope.",
+        "ar": "الحد سنتان إلا في ظروف خاصة. يستطيع القاضي تقليص المدة أو النطاق المبالغ فيه.",
+        "tr": "Süre, özel durumlar dışında iki yılı aşamaz. Hâkim aşırı süreyi veya kapsamı sınırlayabilir."
+      },
+      "condition": {
+        "en": "Do special circumstances justify a longer period?",
+        "ar": "هل توجد ظروف خاصة تبرر مدة أطول؟",
+        "tr": "Daha uzun süreyi haklı kılan özel durum var mı?"
+      }
+    },
+    {
+      "code": "TR-EMP-NONCOMPETE",
+      "effect": "LegalLimit",
+      "facts": [
+        "NON_COMPETE"
+      ],
+      "contractTypes": [
+        "Employment"
+      ],
+      "articles": [
+        "TBK-444",
+        "TBK-445"
+      ],
+      "title": {
+        "en": "Conditions for a valid non-compete",
+        "ar": "شروط صحة حظر المنافسة",
+        "tr": "Rekabet yasağının geçerlilik koşulları"
+      },
+      "reason": {
+        "en": "It is valid only if the job gives access to customers or secrets whose use could seriously harm the employer. Place, time and type of work need fair limits.",
+        "ar": "لا يصح إلا إذا أتاح العمل معرفة العملاء أو الأسرار وكان استعمالها يضر صاحب العمل ضررًا كبيرًا. ويلزم حد معقول للمكان والزمان ونوع العمل.",
+        "tr": "Ancak iş, müşteri çevresi veya sırlar hakkında bilgi sağlıyorsa ve bunların kullanılması önemli zarar doğuracaksa geçerlidir. Yer, süre ve iş türü makul biçimde sınırlı olmalıdır."
+      },
+      "condition": {
+        "en": "Does the employee really know customers or business secrets?",
+        "ar": "هل يطلع العامل فعلًا على العملاء أو أسرار العمل؟",
+        "tr": "İşçi gerçekten müşteri çevresini veya iş sırlarını biliyor mu?"
+      }
+    },
+    {
+      "code": "TR-EMP-PENALTY",
+      "effect": "Void",
+      "facts": [
+        "EMPLOYEE_PENALTY"
+      ],
+      "contractTypes": [
+        "Employment"
+      ],
+      "replaces": [
+        "PENALTY"
+      ],
+      "articles": [
+        "TBK-420"
+      ],
+      "title": {
+        "en": "Penalty on the employee only",
+        "ar": "شرط جزائي على العامل وحده",
+        "tr": "Yalnız işçi aleyhine ceza koşulu"
+      },
+      "reason": {
+        "en": "A penalty that binds only the employee is invalid.",
+        "ar": "الشرط الجزائي الموضوع ضد العامل وحده باطل.",
+        "tr": "Sadece işçi aleyhine konulan ceza koşulu geçersizdir."
+      }
+    },
+    {
+      "code": "TR-EMP-RELEASE",
+      "effect": "Void",
+      "facts": [
+        "EMPLOYEE_RELEASE"
+      ],
+      "contractTypes": [
+        "Employment"
+      ],
+      "articles": [
+        "TBK-420"
+      ],
+      "title": {
+        "en": "An advance release by the employee is invalid",
+        "ar": "إبراء العامل المسبق لا يصح",
+        "tr": "İşçinin önceden verdiği ibra geçersiz"
+      },
+      "reason": {
+        "en": "A release must be written, given at least one month after the contract ends, state the amount, and be paid in full through a bank.",
+        "ar": "يلزم أن يكون الإبراء مكتوبًا، بعد شهر على الأقل من انتهاء العقد، مع تحديد المبلغ ودفعه كاملًا عبر البنك.",
+        "tr": "İbra yazılı olmalı, sözleşmenin bitiminden en az bir ay sonra verilmeli, tutarı göstermeli ve banka yoluyla eksiksiz ödenmelidir."
+      }
+    },
+    {
+      "code": "TR-EMP-PROBATION",
+      "effect": "LegalLimit",
+      "facts": [
+        "PROBATION"
+      ],
+      "contractTypes": [
+        "Employment"
+      ],
+      "above": {
+        "value": 2,
+        "unit": "months"
+      },
+      "articles": [
+        "IsK-15"
+      ],
+      "title": {
+        "en": "Trial period longer than two months",
+        "ar": "فترة التجربة تتجاوز شهرين",
+        "tr": "Deneme süresi iki ayı aşıyor"
+      },
+      "reason": {
+        "en": "The maximum is two months, or four under a collective agreement.",
+        "ar": "الحد الأقصى شهران، أو أربعة أشهر باتفاق عمل جماعي.",
+        "tr": "En çok iki ay olabilir; toplu iş sözleşmesiyle dört aya kadar uzatılabilir."
+      },
+      "condition": {
+        "en": "Is there a collective agreement?",
+        "ar": "هل يوجد اتفاق عمل جماعي؟",
+        "tr": "Toplu iş sözleşmesi var mı?"
+      }
+    },
+    {
+      "code": "TR-EMP-NOTICE",
+      "effect": "LegalLimit",
+      "facts": [
+        "EMPLOYMENT_NOTICE"
+      ],
+      "contractTypes": [
+        "Employment"
+      ],
+      "below": {
+        "value": 8,
+        "unit": "weeks"
+      },
+      "articles": [
+        "IsK-17"
+      ],
+      "title": {
+        "en": "Notice may be below the legal minimum",
+        "ar": "مهلة الإنهاء قد تقل عن الحد القانوني",
+        "tr": "Bildirim süresi yasal asgarinin altında kalabilir"
+      },
+      "reason": {
+        "en": "The minimum is 2, 4, 6 or 8 weeks, depending on length of service. It can be raised, not lowered.",
+        "ar": "الحد الأدنى أسبوعان أو 4 أو 6 أو 8 أسابيع حسب مدة الخدمة. يجوز زيادته لا إنقاصه.",
+        "tr": "Asgari süre kıdeme göre 2, 4, 6 veya 8 haftadır. Artırılabilir, azaltılamaz."
+      },
+      "condition": {
+        "en": "Is the contract open-ended? How long has the employee worked?",
+        "ar": "هل العقد غير محدد المدة؟ وكم مدة خدمة العامل؟",
+        "tr": "Sözleşme belirsiz süreli mi? İşçinin kıdemi ne kadar?"
+      }
+    },
+    {
+      "code": "TR-EMP-HOURS",
+      "effect": "LegalLimit",
+      "facts": [
+        "WORKING_HOURS"
+      ],
+      "contractTypes": [
+        "Employment"
+      ],
+      "above": {
+        "value": 45,
+        "unit": "hours"
+      },
+      "articles": [
+        "IsK-63",
+        "IsK-41"
+      ],
+      "title": {
+        "en": "More than 45 working hours a week",
+        "ar": "ساعات العمل تتجاوز 45 أسبوعيًا",
+        "tr": "Haftalık çalışma 45 saati aşıyor"
+      },
+      "reason": {
+        "en": "Work beyond 45 hours a week is overtime, paid 50% more.",
+        "ar": "ما يزيد على 45 ساعة أسبوعيًا عمل إضافي يستحق أجرًا أعلى بنسبة 50%.",
+        "tr": "Haftada 45 saati aşan çalışma fazla çalışmadır ve %50 zamlı ödenir."
+      },
+      "condition": {
+        "en": "Is there an agreement to balance hours across weeks?",
+        "ar": "هل يوجد اتفاق على موازنة ساعات العمل بين الأسابيع؟",
+        "tr": "Denkleştirme anlaşması var mı?"
+      }
+    },
+    {
+      "code": "TR-EMP-OVERTIME",
+      "effect": "LegalLimit",
+      "facts": [
+        "OVERTIME_UNPAID"
+      ],
+      "contractTypes": [
+        "Employment"
+      ],
+      "articles": [
+        "IsK-41"
+      ],
+      "title": {
+        "en": "Overtime must be paid at a higher rate",
+        "ar": "العمل الإضافي يستحق أجرًا أعلى",
+        "tr": "Fazla çalışma zamlı ödenir"
+      },
+      "reason": {
+        "en": "Each hour of overtime is paid 50% more, up to 270 hours a year.",
+        "ar": "كل ساعة إضافية تُدفع بزيادة 50%، ولا يتجاوز العمل الإضافي 270 ساعة سنويًا.",
+        "tr": "Her fazla saat %50 zamlı ödenir ve yılda 270 saati geçemez."
+      },
+      "condition": {
+        "en": "How far do the courts accept overtime as part of the salary?",
+        "ar": "إلى أي حد يقبل القضاء إدخال أجر العمل الإضافي ضمن الراتب؟",
+        "tr": "Yargı, fazla çalışmanın ücrete dâhil edilmesini hangi sınırda kabul ediyor?"
+      }
+    },
+    {
+      "code": "TR-EMP-LEAVE",
+      "effect": "LegalLimit",
+      "facts": [
+        "ANNUAL_LEAVE"
+      ],
+      "contractTypes": [
+        "Employment"
+      ],
+      "below": {
+        "value": 14,
+        "unit": "days"
+      },
+      "articles": [
+        "IsK-53"
+      ],
+      "title": {
+        "en": "Less than 14 days of annual leave",
+        "ar": "الإجازة السنوية أقل من 14 يومًا",
+        "tr": "Yıllık izin 14 günün altında"
+      },
+      "reason": {
+        "en": "After one year of work, paid leave is at least 14 days, rising to 20 and 26 with service.",
+        "ar": "بعد سنة عمل لا تقل الإجازة المدفوعة عن 14 يومًا، وترتفع إلى 20 ثم 26 مع طول الخدمة.",
+        "tr": "Bir yıllık çalışmadan sonra ücretli izin en az 14 gündür; kıdemle 20 ve 26 güne çıkar."
+      }
+    },
+    {
+      "code": "TR-EMP-LEAVE-WAIVED",
+      "effect": "Void",
+      "facts": [
+        "LEAVE_WAIVED"
+      ],
+      "contractTypes": [
+        "Employment"
+      ],
+      "articles": [
+        "IsK-53"
+      ],
+      "title": {
+        "en": "Annual leave cannot be waived",
+        "ar": "لا يجوز التنازل عن الإجازة السنوية",
+        "tr": "Yıllık izinden vazgeçilemez"
+      },
+      "reason": {
+        "en": "The right to paid annual leave cannot be given up.",
+        "ar": "حق الإجازة السنوية المدفوعة لا يقبل التنازل.",
+        "tr": "Yıllık ücretli izin hakkından vazgeçilemez."
+      }
+    },
+    {
+      "code": "TR-EMP-WAGE-PERIOD",
+      "effect": "LegalLimit",
+      "facts": [
+        "WAGE_PERIOD"
+      ],
+      "contractTypes": [
+        "Employment"
+      ],
+      "above": {
+        "value": 1,
+        "unit": "months"
+      },
+      "articles": [
+        "IsK-32"
+      ],
+      "title": {
+        "en": "Wages are due at least monthly",
+        "ar": "الأجر يُدفع شهريًا على الأكثر",
+        "tr": "Ücret en geç ayda bir ödenir"
+      },
+      "reason": {
+        "en": "The time between wage payments may not exceed one month.",
+        "ar": "لا يجوز أن تتجاوز الفترة بين دفعات الأجر شهرًا.",
+        "tr": "Ücret ödemeleri arasındaki süre bir ayı aşamaz."
+      }
+    },
+    {
+      "code": "TR-EMP-SETOFF",
+      "effect": "LegalLimit",
+      "facts": [
+        "WAGE_SET_OFF"
+      ],
+      "contractTypes": [
+        "Employment"
+      ],
+      "articles": [
+        "TBK-407"
+      ],
+      "title": {
+        "en": "Deductions from wages need consent",
+        "ar": "الخصم من الأجر يحتاج إلى موافقة العامل",
+        "tr": "Ücretten kesinti işçinin rızasına bağlı"
+      },
+      "reason": {
+        "en": "The employer cannot set off its claims against wages without the employee's consent.",
+        "ar": "لا يستطيع صاحب العمل مقاصة دينه من الأجر دون رضا العامل.",
+        "tr": "İşveren, alacağını işçinin rızası olmadan ücretle takas edemez."
+      },
+      "condition": {
+        "en": "Is a general advance consent in the contract enough?",
+        "ar": "هل تكفي موافقة عامة مسبقة في العقد؟",
+        "tr": "Sözleşmedeki önceden verilmiş genel rıza yeterli mi?"
+      }
+    },
+    {
+      "code": "TR-EMP-FINE",
+      "effect": "LegalLimit",
+      "facts": [
+        "WAGE_FINE"
+      ],
+      "contractTypes": [
+        "Employment"
+      ],
+      "articles": [
+        "IsK-38"
+      ],
+      "title": {
+        "en": "Disciplinary wage cuts are capped",
+        "ar": "خصم تأديبي من الأجر له حد",
+        "tr": "Ücret kesme cezasının sınırı var"
+      },
+      "reason": {
+        "en": "The cut may not exceed two days' pay a month, and only for reasons stated in the contract.",
+        "ar": "لا يتجاوز الخصم أجر يومين في الشهر، ولا يجوز إلا للأسباب المذكورة في العقد.",
+        "tr": "Kesinti ayda iki gündeliği aşamaz ve yalnız sözleşmede yazılı sebeplerle yapılabilir."
+      }
+    },
+    {
+      "code": "TR-EMP-REINSTATE",
+      "effect": "Void",
+      "facts": [
+        "DISMISSAL_PROTECTION_WAIVED"
+      ],
+      "contractTypes": [
+        "Employment"
+      ],
+      "articles": [
+        "IsK-21"
+      ],
+      "title": {
+        "en": "Dismissal protection cannot be waived",
+        "ar": "لا يجوز التنازل عن الحماية من الفصل",
+        "tr": "İş güvencesinden vazgeçilemez"
+      },
+      "reason": {
+        "en": "The rules on reinstatement and compensation for invalid dismissal cannot be changed by contract.",
+        "ar": "أحكام الإعادة إلى العمل وتعويض الفصل غير الصحيح لا تتغير بالعقد.",
+        "tr": "İşe iade ve geçersiz fesih tazminatı hükümleri sözleşmeyle değiştirilemez."
+      },
+      "condition": {
+        "en": "Does the workplace have 30 or more employees, and has this one worked six months?",
+        "ar": "هل يعمل في المنشأة 30 عاملًا أو أكثر، وللعامل ستة أشهر خدمة؟",
+        "tr": "İşyerinde en az 30 işçi ve işçinin altı aylık kıdemi var mı?"
+      }
+    },
+    {
+      "code": "TR-EMP-CHANGE",
+      "effect": "LegalLimit",
+      "facts": [
+        "UNILATERAL_CHANGE",
+        "UNILATERAL_PRICE_CHANGE"
+      ],
+      "contractTypes": [
+        "Employment"
+      ],
+      "articles": [
+        "IsK-22"
+      ],
+      "title": {
+        "en": "Changes to working conditions need written consent",
+        "ar": "تغيير شروط العمل يحتاج إلى قبول مكتوب",
+        "tr": "Esaslı değişiklik işçinin yazılı kabulüne bağlı"
+      },
+      "reason": {
+        "en": "A material change does not bind the employee unless notified in writing and accepted in writing within six working days.",
+        "ar": "التغيير الجوهري لا يلزم العامل ما لم يُبلَّغ به كتابةً ويقبله كتابةً خلال ستة أيام عمل.",
+        "tr": "Esaslı değişiklik yazılı bildirilmez ve altı işgünü içinde yazılı kabul edilmezse işçiyi bağlamaz."
+      }
+    },
+    {
+      "code": "TR-EDU-STAFF",
+      "effect": "LegalLimit",
+      "facts": [
+        "PRIVATE_SCHOOL_STAFF_TERM"
+      ],
+      "contractTypes": [
+        "Employment",
+        "Education"
+      ],
+      "below": {
+        "value": 1,
+        "unit": "years"
+      },
+      "articles": [
+        "OOKK-9"
+      ],
+      "title": {
+        "en": "Private school staff need a one-year contract",
+        "ar": "عقد كادر المدرسة الخاصة سنة على الأقل",
+        "tr": "Özel okul personeli sözleşmesi en az bir yıl"
+      },
+      "reason": {
+        "en": "The contract must be written and last at least one calendar year, with narrow exceptions such as replacements.",
+        "ar": "يكون العقد مكتوبًا ولمدة سنة تقويمية على الأقل، مع استثناءات محددة مثل البديل.",
+        "tr": "Sözleşme yazılı ve en az bir takvim yılı süreli olur; yerine alınanlar gibi sınırlı istisnalar vardır."
+      }
+    },
+    {
+      "code": "TR-EMP-FIXED",
+      "effect": "LawyerQuestion",
+      "facts": [
+        "FIXED_TERM_EMPLOYMENT"
+      ],
+      "contractTypes": [
+        "Employment"
+      ],
+      "articles": [
+        "IsK-11"
+      ],
+      "title": {
+        "en": "A fixed term needs an objective reason",
+        "ar": "العقد محدد المدة يحتاج إلى سبب موضوعي",
+        "tr": "Belirli süre objektif sebebe bağlı"
+      },
+      "reason": {
+        "en": "Without an essential reason it cannot be renewed in a chain, and counts as open-ended from the start.",
+        "ar": "دون سبب جوهري لا يجوز تكرار العقد، ويُعد غير محدد المدة من بدايته.",
+        "tr": "Esaslı neden olmadan zincirleme yapılamaz; aksi hâlde baştan itibaren belirsiz süreli sayılır."
+      },
+      "condition": {
+        "en": "What objective reason supports the fixed term? Private school staff have their own rule.",
+        "ar": "ما السبب الموضوعي لتحديد المدة؟ لكادر المدارس الخاصة قاعدة مستقلة.",
+        "tr": "Süreyi haklı kılan objektif sebep nedir? Özel okul personeli için ayrı kural vardır."
+      }
+    },
+    {
+      "code": "TR-EMP-COURT",
+      "effect": "LegalLimit",
+      "facts": [
+        "COURT_CHOICE"
+      ],
+      "contractTypes": [
+        "Employment"
+      ],
+      "articles": [
+        "HMK-17"
+      ],
+      "title": {
+        "en": "No choice of court with an employee",
+        "ar": "اختيار المحكمة لا يصح مع العامل",
+        "tr": "İşçiyle yetki sözleşmesi yapılamaz"
+      },
+      "reason": {
+        "en": "Only merchants and public bodies can agree on a court.",
+        "ar": "اتفاق اختيار المحكمة متاح للتجار والجهات العامة فقط.",
+        "tr": "Yetki sözleşmesini yalnız tacirler ve kamu tüzel kişileri yapabilir."
+      }
+    },
+    {
+      "code": "TR-EMP-LAW",
+      "effect": "LegalLimit",
+      "facts": [
+        "FOREIGN_LAW"
+      ],
+      "contractTypes": [
+        "Employment"
+      ],
+      "articles": [
+        "MOHUK-27"
+      ],
+      "title": {
+        "en": "Foreign law does not remove employee protection",
+        "ar": "القانون الأجنبي لا يسقط حماية العامل",
+        "tr": "Yabancı hukuk işçinin korumasını kaldırmaz"
+      },
+      "reason": {
+        "en": "Whatever law is chosen, the employee keeps the minimum mandatory protection of the usual place of work.",
+        "ar": "يبقى للعامل الحد الأدنى من الحماية الآمرة في مكان عمله المعتاد رغم اختيار قانون آخر.",
+        "tr": "Başka hukuk seçilse de işçi, mutad işyeri hukukunun emredici asgari korumasını korur."
+      }
+    },
+    {
+      "code": "TR-EMP-CURRENCY",
+      "effect": "LegalLimit",
+      "facts": [
+        "FOREIGN_CURRENCY"
+      ],
+      "contractTypes": [
+        "Employment"
+      ],
+      "articles": [
+        "FX-8/6"
+      ],
+      "title": {
+        "en": "Wages in foreign currency are generally barred",
+        "ar": "الأجر بالعملة الأجنبية محظور كأصل",
+        "tr": "Dövizle ücret kural olarak yasak"
+      },
+      "reason": {
+        "en": "Residents of Türkiye cannot agree on wages in or tied to a foreign currency, with listed exceptions.",
+        "ar": "لا يجوز للمقيمين في تركيا الاتفاق على أجر بعملة أجنبية أو مرتبط بها، مع استثناءات محددة.",
+        "tr": "Türkiye'de yerleşik kişiler, sayılı istisnalar dışında ücreti döviz cinsinden veya dövize endeksli kararlaştıramaz."
+      },
+      "condition": {
+        "en": "Is the work done abroad, or is a party not a Turkish citizen?",
+        "ar": "هل يُنفذ العمل خارج تركيا، أو أحد الطرفين غير تركي الجنسية؟",
+        "tr": "İş yurt dışında mı ifa ediliyor, taraflardan biri yabancı uyruklu mu?"
+      }
+    },
+    {
+      "code": "TR-RE-FORM",
+      "effect": "FormRequired",
+      "contractTypes": [
+        "RealEstateSale"
+      ],
+      "always": true,
+      "articles": [
+        "TBK-237",
+        "TMK-706"
+      ],
+      "title": {
+        "en": "A sale of real estate needs official form",
+        "ar": "بيع العقار يحتاج إلى شكل رسمي",
+        "tr": "Taşınmaz satışı resmî şekle bağlı"
+      },
+      "reason": {
+        "en": "A private signed contract does not transfer ownership and is not valid as a promise to sell. An official deed before the competent authority is required.",
+        "ar": "العقد الخاص الموقع بين الطرفين لا ينقل الملكية ولا يصح وعدًا بالبيع. يلزم سند رسمي أمام الجهة المختصة.",
+        "tr": "Taraflar arasında imzalanan adi yazılı sözleşme mülkiyeti geçirmez, satış vaadi olarak da geçerli olmaz. Yetkili makam önünde resmî şekil gerekir."
+      },
+      "condition": {
+        "en": "Was this contract drawn up at the land registry or by a notary?",
+        "ar": "هل نُظم هذا العقد لدى السجل العقاري أو كاتب العدل؟",
+        "tr": "Bu sözleşme tapuda veya noterde mi düzenlendi?"
+      }
+    },
+    {
+      "code": "TR-RE-PROMISE",
+      "effect": "FormRequired",
+      "facts": [
+        "REAL_ESTATE_TRANSFER_PROMISE"
+      ],
+      "exceptTypes": [
+        "RealEstateSale"
+      ],
+      "articles": [
+        "TBK-237",
+        "TMK-706"
+      ],
+      "title": {
+        "en": "A promise to transfer real estate needs official form",
+        "ar": "التعهد بنقل عقار يحتاج إلى شكل رسمي",
+        "tr": "Taşınmaz devri vaadi resmî şekle bağlı"
+      },
+      "reason": {
+        "en": "A promise to transfer land or a flat is not valid in an ordinary contract. This includes land shares given for construction.",
+        "ar": "التعهد بنقل ملكية أرض أو شقة لا يصح في عقد عادي، ومنه حصة الأرض مقابل البناء.",
+        "tr": "Arsa veya daire devri taahhüdü adi yazılı sözleşmede geçerli olmaz; arsa payı karşılığı inşaat da buna dâhildir."
+      },
+      "condition": {
+        "en": "Was the promise drawn up by a notary or at the land registry?",
+        "ar": "هل نُظم التعهد لدى كاتب العدل أو السجل العقاري؟",
+        "tr": "Taahhüt noterde veya tapuda mı düzenlendi?"
+      }
+    },
+    {
+      "code": "TR-RE-FOREIGN",
+      "effect": "LegalLimit",
+      "facts": [
+        "FOREIGN_BUYER"
+      ],
+      "articles": [
+        "TapuK-35"
+      ],
+      "title": {
+        "en": "Foreign ownership of real estate is limited",
+        "ar": "تملك الأجنبي للعقار مقيد",
+        "tr": "Yabancının taşınmaz edinimi sınırlı"
+      },
+      "reason": {
+        "en": "Only citizens of designated countries can buy, within limits on area. Conditions for foreign companies are stricter.",
+        "ar": "يتملك الأفراد من دول محددة فقط وضمن حدود للمساحة. وللشركات الأجنبية شروط أضيق.",
+        "tr": "Yalnız belirlenen ülkelerin vatandaşları, yüzölçümü sınırları içinde edinebilir. Yabancı şirketler için koşullar daha dardır."
+      },
+      "condition": {
+        "en": "What is the buyer's nationality, and where is the property?",
+        "ar": "ما جنسية المشتري، وأين يقع العقار؟",
+        "tr": "Alıcının uyruğu ne, taşınmaz nerede?"
+      }
+    },
+    {
+      "code": "TR-RE-CURRENCY",
+      "effect": "LegalLimit",
+      "facts": [
+        "FOREIGN_CURRENCY"
+      ],
+      "contractTypes": [
+        "RealEstateSale"
+      ],
+      "articles": [
+        "FX-8/1"
+      ],
+      "title": {
+        "en": "Real estate prices in foreign currency are generally barred",
+        "ar": "ثمن العقار بالعملة الأجنبية محظور كأصل",
+        "tr": "Taşınmaz bedeli kural olarak dövizle belirlenemez"
+      },
+      "reason": {
+        "en": "Residents of Türkiye cannot set the price of property there in or tied to a foreign currency.",
+        "ar": "لا يجوز للمقيمين في تركيا تحديد ثمن عقار داخلها بعملة أجنبية أو ربطه بها.",
+        "tr": "Türkiye'de yerleşik kişiler yurt içindeki taşınmazın bedelini döviz cinsinden veya dövize endeksli belirleyemez."
+      },
+      "condition": {
+        "en": "Is the buyer a resident without Turkish citizenship? The communiqué exempts them.",
+        "ar": "هل المشتري مقيم في تركيا دون جنسيتها؟ يستثنيه التبليغ.",
+        "tr": "Alıcı Türkiye'de yerleşik ama yabancı uyruklu mu? Tebliğ onu istisna tutar."
+      }
+    },
+    {
+      "code": "TR-LEASE-CURRENCY",
+      "effect": "LegalLimit",
+      "facts": [
+        "FOREIGN_CURRENCY"
+      ],
+      "contractTypes": [
+        "Lease"
+      ],
+      "articles": [
+        "FX-8/2"
+      ],
+      "title": {
+        "en": "Rent in foreign currency is generally barred",
+        "ar": "الإيجار بالعملة الأجنبية محظور كأصل",
+        "tr": "Kira kural olarak dövizle belirlenemez"
+      },
+      "reason": {
+        "en": "Residents of Türkiye cannot set rent for property there in or tied to a foreign currency.",
+        "ar": "لا يجوز للمقيمين في تركيا تحديد أجرة عقار داخلها بعملة أجنبية أو ربطها بها.",
+        "tr": "Türkiye'de yerleşik kişiler yurt içindeki taşınmazın kirasını döviz cinsinden veya dövize endeksli belirleyemez."
+      },
+      "condition": {
+        "en": "Is the tenant a resident without Turkish citizenship? The communiqué exempts them.",
+        "ar": "هل المستأجر مقيم في تركيا دون جنسيتها؟ يستثنيه التبليغ.",
+        "tr": "Kiracı Türkiye'de yerleşik ama yabancı uyruklu mu? Tebliğ onu istisna tutar."
+      }
+    },
+    {
+      "code": "TR-LEASE-INCREASE",
+      "effect": "LegalLimit",
+      "facts": [
+        "RENT_INCREASE"
+      ],
+      "contractTypes": [
+        "Lease"
+      ],
+      "articles": [
+        "TBK-344"
+      ],
+      "title": {
+        "en": "Rent increases have a legal ceiling",
+        "ar": "زيادة الإيجار لها سقف قانوني",
+        "tr": "Kira artışının yasal tavanı var"
+      },
+      "reason": {
+        "en": "The increase cannot exceed the twelve-month average change in the consumer price index, even if the contract says more.",
+        "ar": "لا تتجاوز الزيادة متوسط تغير مؤشر أسعار المستهلك لاثني عشر شهرًا، حتى لو نص العقد على نسبة أعلى.",
+        "tr": "Artış, TÜFE'nin on iki aylık ortalama değişimini aşamaz; sözleşmede daha yüksek oran yazsa da."
+      },
+      "condition": {
+        "en": "Is the property a home or a roofed workplace? Has the lease passed five years? A judge can then set the rent.",
+        "ar": "هل المأجور مسكن أو محل مسقوف؟ وهل مضى على العقد خمس سنوات؟ يستطيع القاضي عندها تحديد الأجرة.",
+        "tr": "Kiralanan konut veya çatılı işyeri mi? Sözleşme beş yılı doldurdu mu? O zaman bedeli hâkim belirleyebilir."
+      }
+    },
+    {
+      "code": "TR-LEASE-DEPOSIT",
+      "effect": "LegalLimit",
+      "facts": [
+        "RENT_DEPOSIT"
+      ],
+      "contractTypes": [
+        "Lease"
+      ],
+      "above": {
+        "value": 3,
+        "unit": "months"
+      },
+      "articles": [
+        "TBK-342"
+      ],
+      "title": {
+        "en": "Deposit above three months' rent",
+        "ar": "التأمين يتجاوز إيجار ثلاثة أشهر",
+        "tr": "Güvence üç aylık kirayı aşıyor"
+      },
+      "reason": {
+        "en": "The deposit may not exceed three months' rent.",
+        "ar": "لا يتجاوز التأمين إيجار ثلاثة أشهر.",
+        "tr": "Güvence üç aylık kira bedelini aşamaz."
+      },
+      "condition": {
+        "en": "Is the property a home or a roofed workplace? Other property follows different rules.",
+        "ar": "هل المأجور مسكن أو محل مسقوف؟ تختلف القواعد لغيرهما.",
+        "tr": "Kiralanan konut veya çatılı işyeri mi? Diğerlerinde kurallar farklıdır."
+      }
+    },
+    {
+      "code": "TR-LEASE-PENALTY",
+      "effect": "Void",
+      "facts": [
+        "TENANT_PENALTY"
+      ],
+      "contractTypes": [
+        "Lease"
+      ],
+      "replaces": [
+        "PENALTY"
+      ],
+      "articles": [
+        "TBK-346"
+      ],
+      "title": {
+        "en": "Penalties on the tenant are invalid",
+        "ar": "غرامة على المستأجر لا تصح",
+        "tr": "Kiracıya ceza koşulu geçersiz"
+      },
+      "reason": {
+        "en": "A penalty for late rent, making all later rents due at once, and any charge beyond rent and running costs are invalid.",
+        "ar": "لا يصح شرط جزائي على تأخر الإيجار، ولا استحقاق باقي الأجور دفعة واحدة، ولا أي عبء غير الأجرة والمصاريف الجانبية.",
+        "tr": "Kira gecikmesi için ceza koşulu, sonraki kiraların muaccel olması ve kira ile yan giderler dışında ödeme yükümlülüğü geçersizdir."
+      },
+      "condition": {
+        "en": "Is the property a home or a roofed workplace? Other property follows different rules.",
+        "ar": "هل المأجور مسكن أو محل مسقوف؟ تختلف القواعد لغيرهما.",
+        "tr": "Kiralanan konut veya çatılı işyeri mi? Diğerlerinde kurallar farklıdır."
+      }
+    },
+    {
+      "code": "TR-LEASE-TERM",
+      "effect": "LegalLimit",
+      "facts": [
+        "LANDLORD_ENDS_AT_TERM"
+      ],
+      "contractTypes": [
+        "Lease"
+      ],
+      "articles": [
+        "TBK-347"
+      ],
+      "title": {
+        "en": "An expired term is not enough to evict",
+        "ar": "انتهاء المدة لا يكفي لإخراج المستأجر",
+        "tr": "Sürenin bitmesi tahliye için yetmez"
+      },
+      "reason": {
+        "en": "The lease extends by a year unless the tenant gives notice. The landlord cannot end it just because the term is over.",
+        "ar": "يُمدد العقد سنة تلقائيًا ما لم يخطر المستأجر. ولا يستطيع المؤجر إنهاءه لمجرد انتهاء المدة.",
+        "tr": "Kiracı bildirmedikçe sözleşme bir yıl uzar. Kiraya veren yalnız sürenin bitimine dayanarak sona erdiremez."
+      },
+      "condition": {
+        "en": "Is the property a home or a roofed workplace? Other property follows different rules.",
+        "ar": "هل المأجور مسكن أو محل مسقوف؟ تختلف القواعد لغيرهما.",
+        "tr": "Kiralanan konut veya çatılı işyeri mi? Diğerlerinde kurallar farklıdır."
+      }
+    },
+    {
+      "code": "TR-LEASE-EVICTION",
+      "effect": "LawyerQuestion",
+      "facts": [
+        "EVICTION_UNDERTAKING"
+      ],
+      "contractTypes": [
+        "Lease"
+      ],
+      "articles": [
+        "TBK-352"
+      ],
+      "title": {
+        "en": "An eviction promise counts only after handover",
+        "ar": "تعهد الإخلاء يصح بعد التسليم فقط",
+        "tr": "Tahliye taahhüdü ancak teslimden sonra geçerli"
+      },
+      "reason": {
+        "en": "The law recognises a written promise given after the tenant has received the property. Putting it in the lease itself weakens it.",
+        "ar": "يعتد القانون بالتعهد المكتوب الذي يقدمه المستأجر بعد تسلم المأجور. إدراجه في عقد الإيجار نفسه يضعفه.",
+        "tr": "Kanun, kiracının teslimden sonra verdiği yazılı taahhüdü esas alır. Kira sözleşmesinin içine yazılması onu zayıflatır."
+      },
+      "condition": {
+        "en": "When was the promise signed, and when was the property handed over?",
+        "ar": "متى وُقع التعهد ومتى سُلم المأجور؟",
+        "tr": "Taahhüt ne zaman imzalandı, kiralanan ne zaman teslim edildi?"
+      }
+    },
+    {
+      "code": "TR-SALE-DEFECT",
+      "effect": "LegalLimit",
+      "facts": [
+        "NO_WARRANTY"
+      ],
+      "contractTypes": [
+        "Sale",
+        "Supply"
+      ],
+      "articles": [
+        "TBK-221"
+      ],
+      "title": {
+        "en": "Excluding liability for defects has a limit",
+        "ar": "استبعاد ضمان العيوب له حد",
+        "tr": "Ayıp sorumluluğunun kaldırılmasının sınırı var"
+      },
+      "reason": {
+        "en": "The clause does not protect a seller who is grossly at fault for delivering defective goods.",
+        "ar": "لا يحمي الشرط البائع إذا سلّم مبيعًا معيبًا بخطأ جسيم.",
+        "tr": "Satıcı malı ayıplı devretmekte ağır kusurluysa bu şart onu korumaz."
+      }
+    },
+    {
+      "code": "TR-SALE-TITLE",
+      "effect": "FormRequired",
+      "facts": [
+        "TITLE_RETENTION"
+      ],
+      "articles": [
+        "TMK-764"
+      ],
+      "title": {
+        "en": "Retention of title needs registration",
+        "ar": "الاحتفاظ بالملكية يحتاج إلى تسجيل",
+        "tr": "Mülkiyeti saklı tutma kaydı sicile bağlı"
+      },
+      "reason": {
+        "en": "It is valid only in an official contract registered with the notary where the buyer is based.",
+        "ar": "لا يصح إلا بعقد رسمي مسجل لدى كاتب العدل في موطن المشتري.",
+        "tr": "Ancak resmî şekilde yapılıp alıcının yerleşim yeri noterliğinde sicile kaydedilirse geçerlidir."
+      }
+    },
+    {
+      "code": "TR-TRADE-NONCOMPETE",
+      "effect": "LegalLimit",
+      "facts": [
+        "NON_COMPETE"
+      ],
+      "contractTypes": [
+        "Distribution"
+      ],
+      "articles": [
+        "TTK-123"
+      ],
+      "title": {
+        "en": "Limits on an agent's non-compete",
+        "ar": "حظر منافسة الوكيل له حدود",
+        "tr": "Acentenin rekabet yasağı sınırlı"
+      },
+      "reason": {
+        "en": "At most two years after the contract, only for the agent's area or customers, and in return for fair compensation.",
+        "ar": "سنتان كحد أقصى بعد انتهاء العقد، وفي منطقة الوكيل أو عملائه فقط، ومقابل تعويض مناسب.",
+        "tr": "Sözleşmeden sonra en çok iki yıl, yalnız acentenin bölgesi veya müşterileri için ve uygun bir tazminat karşılığında."
+      },
+      "condition": {
+        "en": "Is this an agency, or a distribution deal to which the rule applies by analogy?",
+        "ar": "هل العقد وكالة، أم توزيع تنطبق عليه القاعدة قياسًا؟",
+        "tr": "Sözleşme acentelik mi, yoksa kuralın kıyasen uygulanacağı bir dağıtım ilişkisi mi?"
+      }
+    },
+    {
+      "code": "TR-TRADE-NOTICE",
+      "effect": "LawyerQuestion",
+      "facts": [
+        "AGENCY_NOTICE"
+      ],
+      "contractTypes": [
+        "Distribution"
+      ],
+      "below": {
+        "value": 3,
+        "unit": "months"
+      },
+      "articles": [
+        "TTK-121"
+      ],
+      "title": {
+        "en": "Less than three months' notice for an agency",
+        "ar": "مهلة إنهاء الوكالة أقل من ثلاثة أشهر",
+        "tr": "Acentelikte ihbar üç aydan kısa"
+      },
+      "reason": {
+        "en": "The law sets three months' notice for ending an open-ended agency.",
+        "ar": "ينص القانون على مهلة ثلاثة أشهر لإنهاء الوكالة غير محددة المدة.",
+        "tr": "Kanun, belirsiz süreli acentelik için üç aylık ihbar öngörür."
+      },
+      "condition": {
+        "en": "Can the parties agree on a shorter period?",
+        "ar": "هل يجوز الاتفاق على مهلة أقصر؟",
+        "tr": "Daha kısa süre kararlaştırılabilir mi?"
+      }
+    },
+    {
+      "code": "TR-TRADE-GOODWILL",
+      "effect": "Void",
+      "facts": [
+        "GOODWILL_COMPENSATION_WAIVED"
+      ],
+      "contractTypes": [
+        "Distribution"
+      ],
+      "articles": [
+        "TTK-122"
+      ],
+      "title": {
+        "en": "Goodwill compensation cannot be waived in advance",
+        "ar": "لا يصح التنازل المسبق عن تعويض العملاء",
+        "tr": "Denkleştirmeden önceden vazgeçilemez"
+      },
+      "reason": {
+        "en": "An agent's right to compensation for customers cannot be waived in advance. It also covers exclusive distributors where that is fair.",
+        "ar": "حق الوكيل في التعويض عن العملاء عند انتهاء العقد لا يسقط باتفاق مسبق. ويمتد الحكم إلى الموزع الحصري ما لم يخالف العدالة.",
+        "tr": "Acentenin denkleştirme hakkından önceden vazgeçilemez. Hakkaniyete aykırı düşmedikçe tek satıcıya da uygulanır."
+      }
+    },
+    {
+      "code": "TR-TRADE-PRICE",
+      "effect": "Void",
+      "facts": [
+        "RESALE_PRICE_FIXED"
+      ],
+      "articles": [
+        "RKHK-4",
+        "RKHK-56"
+      ],
+      "title": {
+        "en": "Fixing the resale price is prohibited",
+        "ar": "فرض سعر إعادة البيع محظور",
+        "tr": "Yeniden satış fiyatının belirlenmesi yasak"
+      },
+      "reason": {
+        "en": "An agreement between businesses that fixes selling prices breaches competition law and is invalid.",
+        "ar": "الاتفاق على أسعار البيع بين المنشآت يخالف قانون المنافسة، والاتفاق المخالف باطل.",
+        "tr": "Teşebbüsler arasında satış fiyatını tespit eden anlaşma rekabet kanununa aykırı ve geçersizdir."
+      },
+      "condition": {
+        "en": "Is the price binding, or only recommended or a maximum?",
+        "ar": "هل هو سعر ملزم، أم سعر موصى به أو سقف أعلى؟",
+        "tr": "Fiyat bağlayıcı mı, yoksa tavsiye veya azami fiyat mı?"
+      }
+    },
+    {
+      "code": "TR-COM-PAYMENT",
+      "effect": "LegalLimit",
+      "facts": [
+        "LATE_PAYMENT_TERM"
+      ],
+      "relations": [
+        "Business"
+      ],
+      "contractTypes": [
+        "Services",
+        "Supply",
+        "Software",
+        "Sale",
+        "Construction",
+        "Distribution",
+        "Energy"
+      ],
+      "above": {
+        "value": 60,
+        "unit": "days"
+      },
+      "articles": [
+        "TTK-1530/5"
+      ],
+      "title": {
+        "en": "Payment term above 60 days",
+        "ar": "مدة السداد تتجاوز 60 يومًا",
+        "tr": "Ödeme süresi 60 günü aşıyor"
+      },
+      "reason": {
+        "en": "The limit is 60 days. It cannot be exceeded if the creditor is a small or medium business or the debtor is a large one. Otherwise an express agreement that is not grossly unfair is needed.",
+        "ar": "الحد 60 يومًا. لا يجوز تجاوزه إذا كان الدائن منشأة صغيرة أو متوسطة أو كان المدين منشأة كبيرة. وفي غير ذلك يلزم اتفاق صريح غير مجحف.",
+        "tr": "Sınır 60 gündür. Alacaklı KOBİ ise veya borçlu büyük işletme ise aşılamaz. Diğer hâllerde açık ve ağır haksızlık yaratmayan anlaşma gerekir."
+      },
+      "condition": {
+        "en": "How large is each business?",
+        "ar": "ما حجم كل من المنشأتين؟",
+        "tr": "İki işletmenin ölçeği nedir?"
+      }
+    },
+    {
+      "code": "TR-COM-INTEREST",
+      "effect": "Void",
+      "facts": [
+        "LATE_INTEREST_WAIVED"
+      ],
+      "relations": [
+        "Business"
+      ],
+      "contractTypes": [
+        "Services",
+        "Supply",
+        "Software",
+        "Sale",
+        "Construction",
+        "Distribution",
+        "Energy"
+      ],
+      "articles": [
+        "TTK-1530/6"
+      ],
+      "title": {
+        "en": "Waiving late payment interest is void",
+        "ar": "إسقاط فائدة التأخير باطل",
+        "tr": "Gecikme faizinden feragat geçersiz"
+      },
+      "reason": {
+        "en": "In supply between businesses, a term that removes late interest or limits liability for late payment is invalid.",
+        "ar": "في التوريد بين المنشآت لا يصح شرط يلغي فائدة التأخير أو يحد من مسؤولية المدين عنه.",
+        "tr": "İşletmeler arası tedarikte gecikme faizini veya geç ödeme sorumluluğunu kaldıran hüküm geçersizdir."
+      }
+    },
+    {
+      "code": "TR-COM-COMPOUND",
+      "effect": "Void",
+      "facts": [
+        "COMPOUND_INTEREST"
+      ],
+      "articles": [
+        "TTK-8"
+      ],
+      "title": {
+        "en": "Compound interest is allowed only in limited cases",
+        "ar": "الفائدة المركبة محصورة في حالات محددة",
+        "tr": "Bileşik faiz sınırlı hâllerde geçerli"
+      },
+      "reason": {
+        "en": "It is valid only in current accounts and loans that are commercial for both sides, over periods of at least three months.",
+        "ar": "تصح فقط في الحساب الجاري والقرض التجاري للطرفين، ولمدد لا تقل عن ثلاثة أشهر.",
+        "tr": "Yalnız cari hesapta ve iki taraf için ticari olan ödünçte, en az üç aylık dönemlerle geçerlidir."
+      },
+      "condition": {
+        "en": "Is this a current account or a commercial loan between merchants?",
+        "ar": "هل هو حساب جارٍ أو قرض تجاري بين تاجرين؟",
+        "tr": "Tacirler arasında cari hesap veya ticari ödünç mü?"
+      }
+    },
+    {
+      "code": "TR-COM-NOTICE",
+      "effect": "FormRequired",
+      "facts": [
+        "INFORMAL_NOTICE"
+      ],
+      "relations": [
+        "Business"
+      ],
+      "articles": [
+        "TTK-18"
+      ],
+      "title": {
+        "en": "Termination notices between merchants have a set form",
+        "ar": "إخطار الإنهاء بين التجار له شكل محدد",
+        "tr": "Tacirler arası ihtarın şekli belirli"
+      },
+      "reason": {
+        "en": "Notices of default or termination go through a notary, registered mail, telegram or registered electronic mail (KEP).",
+        "ar": "يكون الإخطار بالتأخر أو الفسخ عبر كاتب العدل أو البريد المسجل أو البرقية أو البريد الإلكتروني المسجل KEP.",
+        "tr": "Temerrüt ve fesih ihtarı noter, taahhütlü mektup, telgraf veya KEP ile yapılır."
+      },
+      "condition": {
+        "en": "Is a notice in another form invalid, or only harder to prove? Ask a lawyer how courts treat it.",
+        "ar": "هل يبطل الإخطار بغير هذا الشكل، أم يصعب إثباته فقط؟ اسأل المحامي عن موقف القضاء.",
+        "tr": "Bu şekle uymayan ihtar geçersiz mi, yoksa yalnız ispatı mı zor? Yargı uygulamasını avukata sorun."
+      }
+    },
+    {
+      "code": "TR-COM-PENALTY",
+      "effect": "Enforceable",
+      "facts": [
+        "PENALTY"
+      ],
+      "relations": [
+        "Business"
+      ],
+      "articles": [
+        "TTK-22",
+        "TBK-180"
+      ],
+      "title": {
+        "en": "A merchant cannot ask to reduce the penalty",
+        "ar": "التاجر لا يستطيع طلب تخفيض الجزاء",
+        "tr": "Tacir cezanın indirilmesini isteyemez"
+      },
+      "reason": {
+        "en": "The penalty is due even without loss, and a merchant cannot ask a court to reduce it. Negotiate it before signing.",
+        "ar": "يُستحق الجزاء حتى دون ضرر، ولا يحق للتاجر أن يطلب من المحكمة تخفيضه. فاوض عليه قبل التوقيع.",
+        "tr": "Ceza, zarar olmasa da ödenir ve tacir mahkemeden indirim isteyemez. İmzadan önce müzakere edin."
+      },
+      "condition": {
+        "en": "Does the penalty threaten the debtor's survival? Ask a lawyer how courts treat that.",
+        "ar": "هل يهدد الجزاء بقاء المدين التجاري؟ اسأل المحامي عن موقف القضاء.",
+        "tr": "Ceza, borçlunun ticari varlığını tehdit ediyor mu? Yargı uygulamasını avukata sorun."
+      }
+    },
+    {
+      "code": "TR-SERV-REVOKE",
+      "effect": "LawyerQuestion",
+      "facts": [
+        "LOCK_IN"
+      ],
+      "contractTypes": [
+        "Services"
+      ],
+      "articles": [
+        "TBK-512",
+        "TBK-502"
+      ],
+      "title": {
+        "en": "You may be able to leave despite the commitment",
+        "ar": "قد يحق لك الإنهاء رغم الالتزام",
+        "tr": "Bağlılığa rağmen sona erdirme hakkı olabilir"
+      },
+      "reason": {
+        "en": "In mandates and similar services either side can end the contract at any time, paying for the loss if the timing is unsuitable.",
+        "ar": "في عقود الوكالة والخدمات المشابهة يستطيع كل طرف الإنهاء في أي وقت، مع تعويض الضرر إذا كان التوقيت غير مناسب.",
+        "tr": "Vekâlet ve benzeri iş görme sözleşmelerinde taraflar her zaman sona erdirebilir; uygunsuz zamanda sona erdiren zararı öder."
+      },
+      "condition": {
+        "en": "Is the service a mandate, a contract for work, or something else?",
+        "ar": "هل الخدمة وكالة، أم عقد مقاولة أو نوع آخر؟",
+        "tr": "Hizmet vekâlet mi, eser mi, başka bir tür mü?"
+      }
+    },
+    {
+      "code": "TR-SERV-CURRENCY",
+      "effect": "LegalLimit",
+      "facts": [
+        "FOREIGN_CURRENCY"
+      ],
+      "contractTypes": [
+        "Services"
+      ],
+      "articles": [
+        "FX-8/7"
+      ],
+      "title": {
+        "en": "Service fees in foreign currency are generally barred",
+        "ar": "أجر الخدمة بالعملة الأجنبية محظور كأصل",
+        "tr": "Hizmet bedeli kural olarak dövizle belirlenemez"
+      },
+      "reason": {
+        "en": "Residents of Türkiye cannot set service fees between them in or tied to a foreign currency. Exceptions include exports and parties without Turkish citizenship.",
+        "ar": "لا يجوز للمقيمين في تركيا تحديد أجر الخدمات بينهم بعملة أجنبية أو ربطه بها، مع استثناءات منها التصدير والأطراف غير الأتراك.",
+        "tr": "Türkiye'de yerleşik kişiler aralarındaki hizmet bedelini dövizle veya dövize endeksli belirleyemez; ihracat ve yabancı uyruklu taraf gibi istisnalar vardır."
+      },
+      "condition": {
+        "en": "Are both parties resident in Türkiye? Does an exception apply?",
+        "ar": "هل الطرفان مقيمان في تركيا؟ وهل ينطبق أحد الاستثناءات؟",
+        "tr": "İki taraf da Türkiye'de yerleşik mi? Bir istisna uygulanıyor mu?"
+      }
+    },
+    {
+      "code": "TR-INV-SHARES",
+      "effect": "FormRequired",
+      "facts": [
+        "SHARE_TRANSFER"
+      ],
+      "articles": [
+        "TTK-595"
+      ],
+      "title": {
+        "en": "Transfer of limited company shares needs a notary",
+        "ar": "نقل حصص الشركة المحدودة يحتاج إلى كاتب عدل",
+        "tr": "Limited şirket payı devri notere bağlı"
+      },
+      "reason": {
+        "en": "The transfer, and a promise to transfer, must be written with notarised signatures. The general assembly must approve unless the articles say otherwise.",
+        "ar": "يكون النقل والتعهد به مكتوبًا بتوقيعات مصدقة لدى كاتب العدل. وتلزم موافقة الجمعية العامة ما لم ينص عقد الشركة على غير ذلك.",
+        "tr": "Devir ve devir borcu yazılı olur, imzalar noterce onanır. Şirket sözleşmesi aksini öngörmedikçe genel kurul onayı gerekir."
+      },
+      "condition": {
+        "en": "Is it a limited or a joint-stock company? The rule differs for the latter.",
+        "ar": "هل الشركة محدودة أم مساهمة؟ تختلف القاعدة للمساهمة.",
+        "tr": "Şirket limited mi, anonim mi? Anonim şirkette kural farklıdır."
+      }
+    },
+    {
+      "code": "TR-INV-PROFIT",
+      "effect": "LegalLimit",
+      "facts": [
+        "PROFIT_WITHOUT_LOSS"
+      ],
+      "contractTypes": [
+        "Partnership",
+        "Investment"
+      ],
+      "articles": [
+        "TBK-623"
+      ],
+      "title": {
+        "en": "Sharing profit but not loss",
+        "ar": "شريك يربح ولا يخسر",
+        "tr": "Zarara katılmadan kazanca katılma"
+      },
+      "reason": {
+        "en": "This is valid only for a partner who contributes nothing but work.",
+        "ar": "يصح ذلك فقط للشريك الذي يقدم عمله وحده دون مال.",
+        "tr": "Bu anlaşma yalnız katılım payı olarak emeğini koyan ortak için geçerlidir."
+      },
+      "condition": {
+        "en": "Is this an ordinary partnership, or a company with its own rules?",
+        "ar": "هل هي شركة عادية، أم شركة تجارية لها نظامها؟",
+        "tr": "Adi ortaklık mı, yoksa kendi kuralları olan bir ticaret şirketi mi?"
+      }
+    },
+    {
+      "code": "TR-INV-ARBITRATION",
+      "effect": "Enforceable",
+      "facts": [
+        "ARBITRATION"
+      ],
+      "contractTypes": [
+        "Investment"
+      ],
+      "articles": [
+        "DYYK-3"
+      ],
+      "title": {
+        "en": "Arbitration is available for investment contracts",
+        "ar": "التحكيم متاح في عقود الاستثمار",
+        "tr": "Yatırım sözleşmelerinde tahkim mümkün"
+      },
+      "reason": {
+        "en": "National or international arbitration is possible if the legal conditions are met and the parties agree.",
+        "ar": "يجوز اللجوء إلى التحكيم الوطني أو الدولي إذا تحققت الشروط القانونية واتفق الطرفان.",
+        "tr": "Kanuni koşullar oluşur ve taraflar anlaşırsa milli veya milletlerarası tahkime gidilebilir."
+      },
+      "condition": {
+        "en": "Is a foreign investor involved?",
+        "ar": "هل يوجد مستثمر أجنبي في العقد؟",
+        "tr": "Sözleşmede yabancı yatırımcı var mı?"
+      }
+    },
+    {
+      "code": "TR-ENERGY-LICENSE",
+      "effect": "LegalLimit",
+      "facts": [
+        "ELECTRICITY_ACTIVITY"
+      ],
+      "contractTypes": [
+        "Energy"
+      ],
+      "articles": [
+        "EPK-5"
+      ],
+      "title": {
+        "en": "Electricity activities need a licence",
+        "ar": "نشاط الكهرباء يحتاج إلى ترخيص",
+        "tr": "Elektrik piyasası faaliyeti lisansa bağlı"
+      },
+      "reason": {
+        "en": "A separate licence is needed for each activity and each facility before starting, apart from legal exceptions.",
+        "ar": "يلزم ترخيص مستقل لكل نشاط ولكل منشأة قبل البدء، إلا ما استثناه القانون.",
+        "tr": "Kanundaki istisnalar dışında, faaliyete başlamadan her faaliyet ve tesis için ayrı lisans gerekir."
+      },
+      "condition": {
+        "en": "Does the party hold a licence, or does it fall under unlicensed generation?",
+        "ar": "هل لدى الطرف ترخيص، أم يدخل في الإنتاج غير المرخص؟",
+        "tr": "Tarafın lisansı var mı, yoksa lisanssız üretim kapsamında mı?"
+      }
+    },
+    {
+      "code": "TR-ENERGY-TARIFF",
+      "effect": "LawyerQuestion",
+      "facts": [
+        "ELECTRICITY_PRICE"
+      ],
+      "contractTypes": [
+        "Energy"
+      ],
+      "articles": [
+        "EPK-17"
+      ],
+      "title": {
+        "en": "The price may be subject to an approved tariff",
+        "ar": "السعر قد يخضع لتعرفة معتمدة",
+        "tr": "Fiyat onaylı tarifeye tabi olabilir"
+      },
+      "reason": {
+        "en": "Tariffs approved by the energy regulator bind everyone subject to them.",
+        "ar": "التعرفة التي يعتمدها مجلس تنظيم سوق الطاقة ملزمة لكل من يخضع لها.",
+        "tr": "Kurul onaylı tarifeler, tabi olan herkesi bağlar."
+      },
+      "condition": {
+        "en": "Is the buyer free to choose its supplier, or subject to the tariff?",
+        "ar": "هل المشتري مستهلك حر يختار مورده، أم خاضع للتعرفة؟",
+        "tr": "Alıcı serbest tüketici mi, tarifeye tabi mi?"
+      }
+    },
+    {
+      "code": "TR-EDU-REFUND",
+      "effect": "LegalLimit",
+      "facts": [
+        "SCHOOL_FEE_NOT_REFUNDED"
+      ],
+      "contractTypes": [
+        "Education"
+      ],
+      "articles": [
+        "OOKY-56"
+      ],
+      "title": {
+        "en": "The school must refund part of the fee",
+        "ar": "المدرسة ملزمة برد جزء من الرسوم",
+        "tr": "Okul ücretin bir kısmını iade etmek zorunda"
+      },
+      "reason": {
+        "en": "Before the school year, everything above 10% is refunded. After it starts, the school keeps only 10% plus the days attended.",
+        "ar": "قبل بدء السنة يُرد ما يزيد على 10%. وبعدها تحتفظ المدرسة بنسبة 10% ومقابل أيام الدراسة فقط.",
+        "tr": "Öğretim yılı başlamadan %10 dışındaki kısım iade edilir. Başladıktan sonra yalnız %10 ve öğrenim görülen günlerin karşılığı kesilir."
+      },
+      "condition": {
+        "en": "Is it a private school under the Ministry of Education? Universities and courses follow other rules.",
+        "ar": "هل هي مدرسة خاصة خاضعة لوزارة التعليم؟ للجامعات والدورات قواعد أخرى.",
+        "tr": "MEB'e bağlı bir özel okul mu? Üniversite ve kurslarda kurallar farklıdır."
+      }
+    },
+    {
+      "code": "TR-GEN-GROSS",
+      "effect": "Void",
+      "facts": [
+        "GROSS_FAULT_EXCLUDED"
+      ],
+      "articles": [
+        "TBK-115"
+      ],
+      "title": {
+        "en": "No exemption for gross fault",
+        "ar": "الإعفاء من الخطأ الجسيم باطل",
+        "tr": "Ağır kusurda sorumsuzluk hükümsüz"
+      },
+      "reason": {
+        "en": "An advance agreement that frees a debtor from its own gross fault is absolutely void.",
+        "ar": "أي اتفاق مسبق يعفي المدين من خطئه الجسيم باطل بطلانًا مطلقًا.",
+        "tr": "Borçluyu ağır kusurundan önceden kurtaran anlaşma kesin olarak hükümsüzdür."
+      }
+    },
+    {
+      "code": "TR-GEN-LIABILITY",
+      "effect": "LegalLimit",
+      "facts": [
+        "LIABILITY_LIMITED"
+      ],
+      "articles": [
+        "TBK-115"
+      ],
+      "title": {
+        "en": "The liability limit does not cover every fault",
+        "ar": "تحديد المسؤولية لا يشمل كل خطأ",
+        "tr": "Sorumluluk sınırı her kusuru kapsamaz"
+      },
+      "reason": {
+        "en": "There is no exemption for gross fault. In licensed professions there is none even for slight fault.",
+        "ar": "لا يصح الإعفاء من الخطأ الجسيم. وفي المهن التي تحتاج إلى ترخيص لا يصح حتى عن الخطأ البسيط.",
+        "tr": "Ağır kusur için sorumsuzluk geçersizdir. İzne bağlı uzmanlık mesleklerinde hafif kusur için de geçersizdir."
+      },
+      "condition": {
+        "en": "Does the party practise a licensed profession?",
+        "ar": "هل يمارس الطرف مهنة تحتاج إلى ترخيص رسمي؟",
+        "tr": "Taraf, izne bağlı bir meslek mi yürütüyor?"
+      }
+    },
+    {
+      "code": "TR-GEN-CHANGE",
+      "effect": "Void",
+      "facts": [
+        "UNILATERAL_CHANGE",
+        "UNILATERAL_PRICE_CHANGE"
+      ],
+      "articles": [
+        "TBK-24",
+        "TBK-20"
+      ],
+      "title": {
+        "en": "Unilateral changes in standard terms",
+        "ar": "حق التعديل المنفرد في الشروط النموذجية",
+        "tr": "Standart şartlarda tek taraflı değişiklik yetkisi"
+      },
+      "reason": {
+        "en": "If the clause belongs to terms prepared in advance for many contracts, the right to change them alone counts as not written.",
+        "ar": "إذا كان البند من شروط أعدها طرف مسبقًا لعقود كثيرة، فإن حقه في تعديلها وحده يُعد كأنه لم يُكتب.",
+        "tr": "Madde, çok sayıda sözleşme için önceden hazırlanmış genel işlem koşuluysa tek taraflı değiştirme yetkisi yazılmamış sayılır."
+      },
+      "condition": {
+        "en": "Did the other side prepare these terms in advance for similar contracts?",
+        "ar": "هل أعد الطرف الآخر هذه الشروط مسبقًا لعقود متشابهة؟",
+        "tr": "Bu şartları karşı taraf benzer sözleşmeler için önceden mi hazırladı?"
+      }
+    },
+    {
+      "code": "TR-GEN-PENALTY",
+      "effect": "Adjustable",
+      "facts": [
+        "PENALTY"
+      ],
+      "relations": [
+        "Consumer",
+        "Private",
+        "Employment"
+      ],
+      "articles": [
+        "TBK-182",
+        "TBK-180"
+      ],
+      "title": {
+        "en": "A judge can reduce an excessive penalty",
+        "ar": "للقاضي تخفيض الجزاء المبالغ فيه",
+        "tr": "Hâkim aşırı cezayı indirir"
+      },
+      "reason": {
+        "en": "The penalty is due even without loss, but a judge reduces an excessive one on their own initiative.",
+        "ar": "يُستحق الجزاء حتى دون ضرر، لكن القاضي يخفض المبالغ فيه من تلقاء نفسه.",
+        "tr": "Ceza, zarar olmasa da ödenir; ancak hâkim aşırı bulduğu cezayı kendiliğinden indirir."
+      }
+    },
+    {
+      "code": "TR-GEN-LIMITATION",
+      "effect": "Void",
+      "facts": [
+        "LIMITATION_CHANGED"
+      ],
+      "articles": [
+        "TBK-148"
+      ],
+      "title": {
+        "en": "Limitation periods cannot be changed by contract",
+        "ar": "لا يجوز تغيير مدة التقادم بالعقد",
+        "tr": "Zamanaşımı süresi sözleşmeyle değiştirilemez"
+      },
+      "reason": {
+        "en": "The limitation periods set in this part of the code cannot be changed by agreement.",
+        "ar": "مدد التقادم المحددة في هذا القسم من القانون لا يغيرها الاتفاق.",
+        "tr": "Kanunun bu ayırımındaki zamanaşımı süreleri sözleşmeyle değiştirilemez."
+      },
+      "condition": {
+        "en": "Is this a general limitation period, or a special one under another rule?",
+        "ar": "هل المدة تقادم عام، أم مدة خاصة ينظمها نص آخر؟",
+        "tr": "Süre genel zamanaşımı mı, başka hükme tabi özel bir süre mi?"
+      }
+    },
+    {
+      "code": "TR-GEN-COURT",
+      "effect": "LegalLimit",
+      "facts": [
+        "COURT_CHOICE"
+      ],
+      "relations": [
+        "Private"
+      ],
+      "articles": [
+        "HMK-17"
+      ],
+      "title": {
+        "en": "Only merchants can choose the court",
+        "ar": "اختيار المحكمة للتجار فقط",
+        "tr": "Yetki sözleşmesi yalnız tacirlere açık"
+      },
+      "reason": {
+        "en": "Merchants and public bodies can agree on a court. Private individuals cannot.",
+        "ar": "اتفاق اختيار المحكمة متاح للتجار والجهات العامة، ولا يتاح للأفراد.",
+        "tr": "Yetki sözleşmesini tacirler ve kamu tüzel kişileri yapabilir; diğer kişiler yapamaz."
+      }
+    },
+    {
+      "code": "TR-GEN-LAW",
+      "effect": "LawyerQuestion",
+      "facts": [
+        "FOREIGN_LAW"
+      ],
+      "articles": [
+        "MOHUK-24",
+        "MOHUK-6"
+      ],
+      "title": {
+        "en": "The contract chooses foreign law",
+        "ar": "العقد يختار قانونًا أجنبيًا",
+        "tr": "Sözleşme yabancı hukuku seçiyor"
+      },
+      "reason": {
+        "en": "An express choice of law is respected, but Turkish overriding rules still apply. The other notes here may not.",
+        "ar": "تحترم تركيا اختيار القانون صراحةً، وتبقى قواعدها ذات التطبيق المباشر سارية. قد لا تنطبق بقية الملاحظات هنا.",
+        "tr": "Açık hukuk seçimi geçerlidir; ancak Türk hukukunun doğrudan uygulanan kuralları uygulanır. Buradaki diğer notlar uygulanmayabilir."
+      },
+      "condition": {
+        "en": "Does the relationship have a foreign element? Will disputes be heard in Türkiye?",
+        "ar": "هل في العلاقة عنصر أجنبي؟ وأي نزاع سيُنظر داخل تركيا؟",
+        "tr": "İlişkide yabancılık unsuru var mı? Uyuşmazlık Türkiye'de mi görülecek?"
+      }
+    },
+    {
+      "code": "TR-GEN-FOREIGN-COURT",
+      "effect": "LawyerQuestion",
+      "facts": [
+        "FOREIGN_COURT"
+      ],
+      "articles": [
+        "MOHUK-47"
+      ],
+      "title": {
+        "en": "Choosing a foreign court has conditions",
+        "ar": "اختيار محكمة أجنبية له شروط",
+        "tr": "Yabancı mahkeme seçimi koşullara bağlı"
+      },
+      "reason": {
+        "en": "It works for disputes about obligations with a foreign element. It cannot remove the Turkish courts' jurisdiction over employment, consumer and insurance cases.",
+        "ar": "يصح إذا كان النزاع ذا عنصر أجنبي وناشئًا عن التزام. ولا يسقط اختصاص المحاكم التركية في دعاوى العمل والمستهلك والتأمين.",
+        "tr": "Yabancılık unsuru taşıyan borç uyuşmazlıklarında geçerlidir. İş, tüketici ve sigorta davalarında Türk mahkemelerinin yetkisini kaldırmaz."
+      },
+      "condition": {
+        "en": "Can that court's judgment be enforced where the other side has assets?",
+        "ar": "هل يُنفذ حكم تلك المحكمة حيث توجد أموال الطرف الآخر؟",
+        "tr": "O mahkemenin kararı karşı tarafın malvarlığının bulunduğu yerde tenfiz edilebilir mi?"
+      }
+    },
+    {
+      "code": "TR-GEN-GUARANTEE",
+      "effect": "FormRequired",
+      "facts": [
+        "PERSONAL_GUARANTEE"
+      ],
+      "articles": [
+        "TBK-583",
+        "TBK-584"
+      ],
+      "title": {
+        "en": "A guarantee needs handwriting and spousal consent",
+        "ar": "الكفالة تحتاج إلى خط اليد وموافقة الزوج",
+        "tr": "Kefalet el yazısı ve eş rızası ister"
+      },
+      "reason": {
+        "en": "The guarantor writes the maximum amount, the date and any joint liability by hand. The spouse must consent in writing no later than signing.",
+        "ar": "يكتب الكفيل بخطه الحد الأقصى للمبلغ والتاريخ وصفته ككفيل متضامن. وتلزم موافقة مكتوبة من زوجه قبل التوقيع أو عنده.",
+        "tr": "Kefil azami miktarı, tarihi ve müteselsil kefil olduğunu el yazısıyla yazar. Eşin yazılı rızası en geç imza anında alınmalıdır."
+      },
+      "condition": {
+        "en": "Is the guarantor married? Do they own or manage the company? Spousal consent is not needed in some cases.",
+        "ar": "هل الكفيل متزوج؟ وهل هو صاحب الشركة أو مديرها؟ لا تلزم موافقة الزوج في بعض الحالات.",
+        "tr": "Kefil evli mi? Şirketin ortağı veya yöneticisi mi? Bazı hâllerde eş rızası aranmaz."
+      }
+    },
+    {
+      "code": "TR-GEN-FUTURE-WORKS",
+      "effect": "LegalLimit",
+      "facts": [
+        "FUTURE_WORKS_TRANSFER"
+      ],
+      "articles": [
+        "FSEK-48",
+        "FSEK-50"
+      ],
+      "title": {
+        "en": "Transfer of rights in future works is void",
+        "ar": "نقل حقوق عمل لم يُنجز بعد باطل",
+        "tr": "Henüz var olmayan eserin devri batıl"
+      },
+      "reason": {
+        "en": "Economic rights in a work that does not exist yet cannot be transferred. Only a promise is valid, so sign a transfer once the work is done.",
+        "ar": "لا تنتقل الحقوق المالية في عمل لم يوجد بعد. يصح التعهد بنقلها فقط، فيلزم توقيع نقل بعد الإنجاز.",
+        "tr": "Var olmayan eserin mali hakları devredilemez; yalnız devir taahhüdü geçerlidir. Eser bitince ayrıca devir imzalanmalıdır."
+      }
+    },
+    {
+      "code": "TR-GEN-COPYRIGHT",
+      "effect": "FormRequired",
+      "facts": [
+        "COPYRIGHT_TRANSFER"
+      ],
+      "articles": [
+        "FSEK-52"
+      ],
+      "title": {
+        "en": "A copyright transfer must list each right",
+        "ar": "نقل الحقوق الفكرية يذكر كل حق على حدة",
+        "tr": "Mali haklar tek tek yazılmalı"
+      },
+      "reason": {
+        "en": "The contract must be written and name each transferred right. “All rights” is not enough.",
+        "ar": "يكون العقد مكتوبًا ويذكر كل حق منقول على حدة. عبارة «جميع الحقوق» لا تكفي.",
+        "tr": "Sözleşme yazılı olmalı ve devredilen haklar ayrı ayrı gösterilmelidir. «Tüm haklar» ifadesi yetmez."
+      },
+      "condition": {
+        "en": "Does the clause name each right, such as adaptation, copying, distribution, performance and communication?",
+        "ar": "هل يذكر البند كل حق: النسخ والنشر والمعالجة والعرض والنقل؟",
+        "tr": "Madde işleme, çoğaltma, yayma, temsil ve iletim haklarını ayrı ayrı sayıyor mu?"
+      }
+    },
+    {
+      "code": "TR-EMP-IP",
+      "effect": "LegalLimit",
+      "facts": [
+        "BROAD_IP_ASSIGNMENT"
+      ],
+      "contractTypes": [
+        "Employment"
+      ],
+      "articles": [
+        "FSEK-18"
+      ],
+      "title": {
+        "en": "The employer's rights cover work done on the job",
+        "ar": "حق صاحب العمل يقتصر على أعمال الوظيفة",
+        "tr": "İşverenin hakkı iş kapsamındaki eserlerle sınırlı"
+      },
+      "reason": {
+        "en": "The law gives the employer economic rights in what the employee creates while doing the job, not in everything.",
+        "ar": "يعطي القانون صاحب العمل الحقوق المالية في ما ينجزه العامل أثناء عمله، لا في كل ما ينجزه.",
+        "tr": "Kanun işverene, işçinin işini görürken yarattığı eserlerin mali haklarını verir; her eserini değil."
+      }
+    },
+    {
+      "code": "TR-GEN-DATA",
+      "effect": "LegalLimit",
+      "facts": [
+        "DATA_MISUSE"
+      ],
+      "articles": [
+        "KVKK-5",
+        "KVKK-12"
+      ],
+      "title": {
+        "en": "Using personal data needs a legal basis",
+        "ar": "استخدام البيانات الشخصية يحتاج إلى أساس قانوني",
+        "tr": "Kişisel veri kullanımı hukuki sebebe bağlı"
+      },
+      "reason": {
+        "en": "The person's explicit consent or a reason listed in the law is needed. The data cannot be disclosed or used for another purpose.",
+        "ar": "يلزم رضا صريح من صاحب البيانات أو سبب يذكره القانون. ولا يجوز إفشاؤها أو استعمالها لغرض آخر.",
+        "tr": "İlgili kişinin açık rızası veya kanundaki bir sebep gerekir. Veriler açıklanamaz ve amaç dışı kullanılamaz."
+      },
+      "condition": {
+        "en": "Is the data personal, or only commercial?",
+        "ar": "هل البيانات شخصية، أم بيانات تجارية فقط؟",
+        "tr": "Veriler kişisel mi, yoksa yalnız ticari mi?"
+      }
+    },
+    {
+      "code": "TR-GEN-DATA-ABROAD",
+      "effect": "LegalLimit",
+      "facts": [
+        "DATA_ABROAD"
+      ],
+      "articles": [
+        "KVKK-9"
+      ],
+      "title": {
+        "en": "Sending personal data abroad is restricted",
+        "ar": "نقل البيانات الشخصية إلى الخارج مقيد",
+        "tr": "Yurt dışına veri aktarımı koşullu"
+      },
+      "reason": {
+        "en": "It needs an adequacy decision for the destination, or another safeguard the law accepts.",
+        "ar": "يلزم قرار كفاية لبلد الوجهة، أو ضمانة أخرى يقبلها القانون.",
+        "tr": "Gidilecek ülke için yeterlilik kararı veya kanunun kabul ettiği başka bir güvence gerekir."
+      },
+      "condition": {
+        "en": "Which safeguard is used, such as the standard contract?",
+        "ar": "ما الضمانة المستخدمة، مثل العقد القياسي؟",
+        "tr": "Standart sözleşme gibi hangi güvence kullanılıyor?"
+      }
+    },
+    {
+      "code": "TR-GEN-LANGUAGE",
+      "effect": "FormRequired",
+      "relations": [
+        "Business"
+      ],
+      "always": true,
+      "languageNot": "tr",
+      "articles": [
+        "K805-1",
+        "K805-4"
+      ],
+      "title": {
+        "en": "The contract is not in Turkish",
+        "ar": "العقد ليس بالتركية",
+        "tr": "Sözleşme Türkçe değil"
+      },
+      "reason": {
+        "en": "Turkish companies must keep contracts within Türkiye in Turkish. A document that breaks this rule is not considered in the company's favour.",
+        "ar": "تلتزم الشركات التركية بتحرير عقودها داخل تركيا بالتركية. ولا يُؤخذ بالمستند المخالف لصالح الشركة.",
+        "tr": "Türk şirketleri Türkiye içindeki sözleşmelerini Türkçe düzenlemek zorundadır. Aykırı belge şirket lehine dikkate alınmaz."
+      },
+      "condition": {
+        "en": "Are both parties Turkish companies? Is there a signed Turkish version?",
+        "ar": "هل الطرفان شركتان تركيتان؟ وهل توجد نسخة تركية موقعة؟",
+        "tr": "İki taraf da Türk şirketi mi? İmzalı Türkçe nüsha var mı?"
+      }
+    },
+    {
+      "code": "TR-GAP-NOTICE",
+      "effect": "LawFillsGap",
+      "contractTypes": [
+        "Employment"
+      ],
+      "missingTopic": "Termination",
+      "articles": [
+        "IsK-17"
+      ],
+      "title": {
+        "en": "The law sets the notice period",
+        "ar": "القانون يحدد مهلة إنهاء عقد العمل",
+        "tr": "Fesih bildirimini kanun belirler"
+      },
+      "reason": {
+        "en": "If an open-ended contract is silent, 2 to 8 weeks apply, depending on length of service.",
+        "ar": "إذا سكت العقد غير محدد المدة، تُطبق مهلة من أسبوعين إلى 8 أسابيع حسب مدة الخدمة.",
+        "tr": "Belirsiz süreli sözleşme susuyorsa kıdeme göre 2 ila 8 haftalık süre uygulanır."
+      }
+    },
+    {
+      "code": "TR-GAP-PAYMENT",
+      "effect": "LawFillsGap",
+      "relations": [
+        "Business"
+      ],
+      "contractTypes": [
+        "Services",
+        "Supply",
+        "Software",
+        "Sale",
+        "Construction",
+        "Distribution",
+        "Energy"
+      ],
+      "missingTopic": "PaymentTerms",
+      "articles": [
+        "TTK-1530/4"
+      ],
+      "title": {
+        "en": "The law sets the payment date",
+        "ar": "القانون يحدد موعد السداد",
+        "tr": "Ödeme süresini kanun belirler"
+      },
+      "reason": {
+        "en": "If the contract sets no date, the debtor is in default 30 days after receiving the invoice, without a reminder.",
+        "ar": "إذا لم يحدد العقد موعدًا، يُعد المدين متأخرًا بعد 30 يومًا من تسلم الفاتورة دون إنذار.",
+        "tr": "Sözleşmede süre yoksa borçlu, faturayı aldıktan 30 gün sonra ihtarsız temerrüde düşer."
+      }
+    },
+    {
+      "code": "TR-GAP-DEFECTS",
+      "effect": "LawFillsGap",
+      "relations": [
+        "Business"
+      ],
+      "contractTypes": [
+        "Sale",
+        "Supply"
+      ],
+      "missingTopic": "Warranties",
+      "articles": [
+        "TTK-23"
+      ],
+      "title": {
+        "en": "Short deadline to report defects",
+        "ar": "مهلة قصيرة للإبلاغ عن العيوب",
+        "tr": "Ayıp ihbarı için kısa süre"
+      },
+      "reason": {
+        "en": "Between merchants: two days for obvious defects, eight days to inspect and report others. Inspect goods on arrival.",
+        "ar": "بين التجار: يومان للعيب الظاهر، وثمانية أيام لفحص البضاعة والإبلاغ. احرص على الفحص فور الاستلام.",
+        "tr": "Tacirler arasında açık ayıpta iki gün, incelemeyle anlaşılan ayıpta sekiz gün. Malı teslimde inceleyin."
+      }
+    },
+    {
+      "code": "TR-GAP-WORK-EXIT",
+      "effect": "LawFillsGap",
+      "contractTypes": [
+        "Construction"
+      ],
+      "missingTopic": "Termination",
+      "articles": [
+        "TBK-484"
+      ],
+      "title": {
+        "en": "The client can end a contract for work",
+        "ar": "لصاحب العمل حق إنهاء المقاولة",
+        "tr": "İşsahibi eser sözleşmesini feshedebilir"
+      },
+      "reason": {
+        "en": "The client can end it before completion by paying for the finished part and all of the contractor's loss.",
+        "ar": "يستطيع الإنهاء قبل الإنجاز إذا دفع مقابل ما أُنجز وعوّض المقاول عن كل ضرره.",
+        "tr": "Eser tamamlanmadan, yapılan kısmın bedelini ve yüklenicinin tüm zararını ödeyerek feshedebilir."
+      }
+    },
+    {
+      "code": "TR-GAP-HARDSHIP",
+      "effect": "LawFillsGap",
+      "missingTopic": "ForceMajeure",
+      "exceptTypes": [
+        "Employment"
+      ],
+      "articles": [
+        "TBK-136",
+        "TBK-138"
+      ],
+      "title": {
+        "en": "The law covers impossibility and hardship",
+        "ar": "القانون يعالج القوة القاهرة والظروف الطارئة",
+        "tr": "Mücbir sebep ve aşırı ifa güçlüğü kanunda düzenli"
+      },
+      "reason": {
+        "en": "A duty ends if it becomes impossible through no fault of the debtor. If an unforeseeable event makes it too harsh, the debtor can ask for the contract to be adapted.",
+        "ar": "ينتهي الالتزام إذا استحال تنفيذه دون خطأ المدين. وللمدين طلب تعديل العقد إذا أرهقه ظرف استثنائي لم يتوقعه.",
+        "tr": "İfa, borçlunun kusuru olmadan imkânsızlaşırsa borç sona erer. Öngörülmeyen olağanüstü durumda borçlu uyarlama isteyebilir."
+      }
+    }
+  ]
+}

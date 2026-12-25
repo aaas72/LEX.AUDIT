@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json;
+using LexAudit.Application.Audit.Law;
 using LexAudit.Domain.Entities;
 using LexAudit.Domain.ValueObjects;
 
@@ -24,6 +25,8 @@ public class ContractDetailDto
     public string FileName { get; set; } = string.Empty;
     public DateTime UploadedAt { get; set; }
     public string UserPartyRole { get; set; } = string.Empty;
+    public string GoverningLaw { get; set; } = string.Empty;
+    public string PartyRelation { get; set; } = string.Empty;
     public AuditReportDto? Report { get; set; }
 }
 
@@ -33,6 +36,7 @@ public class AuditReportDto
     public string Language { get; set; } = string.Empty;
     public string Status { get; set; } = string.Empty;
     public string ErrorMessage { get; set; } = string.Empty;
+    public string ContractType { get; set; } = string.Empty;
     public string PlaybookVersion { get; set; } = string.Empty;
     public string Model { get; set; } = string.Empty;
     public int TotalClauses { get; set; }
@@ -42,6 +46,8 @@ public class AuditReportDto
     public string RiskClassification { get; set; } = string.Empty;
     public string ExecutiveSummary { get; set; } = string.Empty;
     public List<AuditFindingDto> Findings { get; set; } = new();
+    /// <summary>Null when the contract is not under a law that the system covers.</summary>
+    public LegalReview? LegalReview { get; set; }
 
     public static AuditReportDto From(AuditReport report) => new()
     {
@@ -49,6 +55,8 @@ public class AuditReportDto
         Language = report.Language,
         Status = report.Status.ToString(),
         ErrorMessage = report.ErrorMessage,
+        ContractType = report.InferredContractType,
+        LegalReview = LegalReview.FromJson(report.LegalReviewJson),
         PlaybookVersion = report.PlaybookVersion,
         Model = report.Model,
         TotalClauses = report.TotalClauses,

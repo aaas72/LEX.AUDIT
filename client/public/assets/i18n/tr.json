@@ -106,7 +106,9 @@
       "ERROR_UNREADABLE": "Dosya boş veya bozuk.",
       "ERROR_SCANNED": "Okunabilir metin bulunamadı; belge taranmış olabilir. Metni seçilebilen bir PDF yükleyin.",
       "ERROR_NOT_CONTRACT": "Bu belge bir sözleşmeye benzemiyor.",
-      "ERROR_ANALYSIS": "Analiz tamamlanamadı, bu nedenle bu sözleşme için sonuç yok. Lütfen tekrar deneyin."
+      "ERROR_ANALYSIS": "Analiz tamamlanamadı, bu nedenle bu sözleşme için sonuç yok. Lütfen tekrar deneyin.",
+      "ERROR_LAW": "Sözleşmeye uygulanan hukuku seçin.",
+      "ERROR_RELATION": "Tarafların kim olduğunu seçin."
     },
     "SCANNING": {
       "WATERMARK": "DENETİME GÜVEN"
@@ -150,6 +152,45 @@
       "Employer": "İşveren",
       "Employee": "Çalışan",
       "Other": "Diğer"
+    },
+    "LAWS": {
+      "QUESTION": "Sözleşmeye hangi hukuk uygulanıyor?",
+      "Turkey": "Türk hukuku",
+      "Other": "Başka bir hukuk veya bilmiyorum",
+      "OTHER_NOTE": "Şimdilik yalnız Türk hukukunu kontrol ediyoruz. Diğer hukuklarda hukuki inceleme olmadan ticari inceleme alırsınız."
+    },
+    "RELATIONS": {
+      "QUESTION": "Taraflar kim?",
+      "Business": "İki işletme",
+      "Consumer": "Bir işletme ve bir tüketici",
+      "Private": "Özel kişiler"
+    },
+    "LEGAL": {
+      "TITLE": "Türk hukuku ne diyor",
+      "NONE_TITLE": "Hukuki inceleme yok",
+      "NONE": "Bu rapor yalnız ticari riski kapsar. Sözleşmeyi hiçbir ülkenin hukukuna göre incelemez.",
+      "FIELD": "Alan",
+      "COVERAGE": {
+        "Core": "Kütüphane bu alanın ana kurallarını kapsar, tamamını değil.",
+        "Initial": "Bu alanın kapsamı henüz başlangıç düzeyinde: yalnız birkaç kuralı kontrol ediliyor."
+      },
+      "GENERAL_ONLY": "Kütüphanede bu sözleşme türü için bir alan olmadığından yalnız genel sözleşme kuralları kontrol edildi.",
+      "NOT_APPROVED": "Bu kuralları henüz ruhsatlı bir avukat onaylamadı. Güvenmeden önce bir avukata doğrulatın.",
+      "NO_FINDINGS": "Kütüphanedeki hiçbir kural bu sözleşmeyle eşleşmedi. Bu, sözleşmenin hukuka uygun olduğu anlamına gelmez.",
+      "EFFECTS": {
+        "Void": "Hükümsüz olabilir",
+        "LegalLimit": "Kanunla sınırlı",
+        "FormRequired": "Belirli şekil gerekir",
+        "Adjustable": "Hâkim indirebilir",
+        "Enforceable": "Büyük olasılıkla geçerli",
+        "LawFillsGap": "Boşluğu kanun doldurur",
+        "LawyerQuestion": "Avukata sorun"
+      },
+      "NOT_CONFIRMED": "Kontrol doğrulamadı",
+      "CHECK": "Önce kontrol edin",
+      "LAW_TEXT": "Kanun metni",
+      "CITATION": "{{number}} sayılı {{law}}, madde {{article}}",
+      "VERSION": "Hukuk kütüphanesi sürümü {{version}}. Maddeler {{date}} tarihinde resmî metinlerle karşılaştırıldı."
     }
   },
   "PRIVACY_PAGE": {

@@ -25,6 +25,10 @@ export class AuditResultsComponent {
     return Math.max(0, this.report.totalClauses - this.report.analyzedClauses);
   }
 
+  get hasUnapprovedRules(): boolean {
+    return this.report.legalReview!.findings.some(f => !f.approved);
+  }
+
   // The browser's own PDF output keeps Arabic and Turkish text correct
   exportPdf() {
     window.print();

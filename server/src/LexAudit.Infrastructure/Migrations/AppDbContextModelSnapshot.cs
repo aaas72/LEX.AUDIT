@@ -117,6 +117,9 @@ namespace LexAudit.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("LegalReviewJson")
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("Model")
                         .IsRequired()
                         .HasColumnType("TEXT");
@@ -159,7 +162,13 @@ namespace LexAudit.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<int>("GoverningLaw")
+                        .HasColumnType("INTEGER");
+
                     b.Property<int>("PageCount")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("PartyRelation")
                         .HasColumnType("INTEGER");
 
                     b.Property<DateTime>("UploadedAt")

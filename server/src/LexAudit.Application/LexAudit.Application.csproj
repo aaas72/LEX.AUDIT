@@ -17,6 +17,7 @@
 
   <ItemGroup>
     <EmbeddedResource Include="Audit\Rules\playbook.json" LogicalName="LexAudit.playbook.json" />
+    <EmbeddedResource Include="Audit\Law\turkey.json" LogicalName="LexAudit.turkey.json" />
   </ItemGroup>
 
 </Project>

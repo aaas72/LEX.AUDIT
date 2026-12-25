@@ -106,7 +106,9 @@
       "ERROR_UNREADABLE": "The file is empty or damaged.",
       "ERROR_SCANNED": "No readable text was found, so this may be a scanned document. Upload a PDF with selectable text.",
       "ERROR_NOT_CONTRACT": "This document does not look like a contract.",
-      "ERROR_ANALYSIS": "The analysis could not be completed, so there is no result for this contract. Please try again."
+      "ERROR_ANALYSIS": "The analysis could not be completed, so there is no result for this contract. Please try again.",
+      "ERROR_LAW": "Choose the law that governs the contract.",
+      "ERROR_RELATION": "Say who the two parties are."
     },
     "SCANNING": {
       "WATERMARK": "TRUST THE AUDIT"
@@ -150,6 +152,45 @@
       "Employer": "Employer",
       "Employee": "Employee",
       "Other": "Other"
+    },
+    "LAWS": {
+      "QUESTION": "Which law governs the contract?",
+      "Turkey": "Turkish law",
+      "Other": "Another law, or I do not know",
+      "OTHER_NOTE": "We check only Turkish law for now. For other laws you get the commercial review without a legal one."
+    },
+    "RELATIONS": {
+      "QUESTION": "Who are the two parties?",
+      "Business": "Two businesses",
+      "Consumer": "A business and a consumer",
+      "Private": "Private persons"
+    },
+    "LEGAL": {
+      "TITLE": "What Turkish law says",
+      "NONE_TITLE": "No legal review",
+      "NONE": "This report covers commercial risk only. It does not check the contract against the law of any country.",
+      "FIELD": "Field",
+      "COVERAGE": {
+        "Core": "The library covers the main rules of this field, not all of them.",
+        "Initial": "Coverage of this field is still initial: only a few of its rules are checked."
+      },
+      "GENERAL_ONLY": "Only the general rules of contract law were checked, because the library has no field for this type of contract.",
+      "NOT_APPROVED": "No licensed lawyer has approved these rules yet. Confirm them with a lawyer before you rely on them.",
+      "NO_FINDINGS": "None of the rules in the library matched this contract. That does not mean the contract complies with the law.",
+      "EFFECTS": {
+        "Void": "May be void",
+        "LegalLimit": "Limited by law",
+        "FormRequired": "Needs a set form",
+        "Adjustable": "A judge can reduce it",
+        "Enforceable": "Likely enforceable",
+        "LawFillsGap": "The law fills the gap",
+        "LawyerQuestion": "Ask a lawyer"
+      },
+      "NOT_CONFIRMED": "Not confirmed by the check",
+      "CHECK": "Check first",
+      "LAW_TEXT": "Text of the law",
+      "CITATION": "{{law}} no. {{number}}, article {{article}}",
+      "VERSION": "Law library version {{version}}. Articles compared with the official texts on {{date}}."
     }
   },
   "PRIVACY_PAGE": {

@@ -19,7 +19,7 @@ public class PlaybookAuditor(Playbook playbook)
         var byId = clauses.ToDictionary(c => c.Id);
         var findings = new List<AuditFinding>();
 
-        foreach (var fact in reading.Facts.Select(f => EvidenceChecker.Check(f, byId[f.ClauseId])))
+        foreach (var fact in reading.Facts.Where(f => playbook.Find(f.Code) != null).Select(f => EvidenceChecker.Check(f, byId[f.ClauseId])))
         {
             var rule = playbook.Find(fact.Code)!;
             var level = rule.Judge(fact);

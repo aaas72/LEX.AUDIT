@@ -1,5 +1,6 @@
 using System.Text.Json;
 using LexAudit.Application.Audit;
+using LexAudit.Application.Audit.Law;
 using LexAudit.Application.Audit.Pipeline;
 using LexAudit.Application.DTOs;
 using LexAudit.Application.Interfaces;
@@ -150,6 +151,59 @@ public class AuditPipelineTests
         Assert.That((report.Status, report.ErrorMessage), Is.EqualTo((AuditStatus.Failed, "AUDIT.UPLOAD.ERROR_ANALYSIS")));
     }
 
+    [Test]
+    public async Task ContractUnderTurkishLaw_GetsALegalReviewThatLeavesTheScoreAlone()
+    {
+        _model.Facts["C001"] = [Fact("GROSS_FAULT_EXCLUDED", "liability shall not exceed", harms: "other")];
+
+        var report = await Run(law: GoverningLaw.Turkey);
+
+        var review = AuditReportDto.From(report).LegalReview!;
+        var gross = review.Findings.Single(f => f.Code == "TR-GEN-GROSS");
+        Assert.Multiple(() =>
+        {
+            Assert.That((gross.Effect, gross.ClauseId, gross.NeedsReview), Is.EqualTo((LegalEffect.Void, "C001", false)));
+            Assert.That(gross.Citations.Single().Text, Is.Not.Empty);
+            Assert.That(review.Findings.Select(f => f.Code), Does.Contain("TR-GEN-LANGUAGE"));
+            Assert.That(report.Findings, Is.Empty);
+            Assert.That(report.OverallRiskScore, Is.Zero);
+            // The browser reads names, not numbers
+            Assert.That(JsonSerializer.Serialize(AuditReportDto.From(report)), Does.Contain("\"Effect\":\"Void\""));
+        });
+    }
+
+    [Test]
+    public async Task LegalFindingThatTheReviewRejects_StaysForReview()
+    {
+        _model.Facts["C001"] = [Fact("GROSS_FAULT_EXCLUDED", "liability shall not exceed", harms: "other")];
+        _model.Supported = false;
+
+        var review = AuditReportDto.From(await Run(law: GoverningLaw.Turkey)).LegalReview!;
+
+        Assert.That(review.Findings.Single(f => f.Code == "TR-GEN-GROSS").NeedsReview, Is.True);
+    }
+
+    [Test]
+    public async Task FactOfTheLawAlone_IsNoCommercialFinding()
+    {
+        _model.Facts["C004"] = [Fact("COURT_CHOICE", "settled by the courts")];
+
+        Assert.That((await Run(law: GoverningLaw.Turkey)).Findings, Is.Empty);
+    }
+
+    [Test]
+    public async Task ContractUnderAnotherLaw_HasNoLegalReview() =>
+        Assert.That(AuditReportDto.From(await Run()).LegalReview, Is.Null);
+
+    [Test]
+    public async Task RoleOfEmployee_MakesItAnEmploymentContract()
+    {
+        var report = await Run(law: GoverningLaw.Turkey, role: UserRole.Employee);
+
+        Assert.That(report.InferredContractType, Is.EqualTo("Employment"));
+        Assert.That(AuditReportDto.From(report).LegalReview!.Field, Is.EqualTo("Employment"));
+    }
+
     [TestCase(0, "AUDIT.UPLOAD.ERROR_UNREADABLE")]
     [TestCase(20, "AUDIT.UPLOAD.ERROR_SCANNED")]
     public async Task FileWithoutText_IsRejected(int pages, string error)
@@ -163,12 +217,16 @@ public class AuditPipelineTests
     private static object Fact(string code, string quote, string harms = "user", double? value = null, string unit = "none") =>
         new { code, harms, quote, value, unit, unlimited = false };
 
-    private Task<AuditReport> Run(string[]? clauses = null, int pages = 1)
+    private Task<AuditReport> Run(
+        string[]? clauses = null, int pages = 1, GoverningLaw law = GoverningLaw.Other, UserRole role = UserRole.Client)
     {
         var lines = (clauses ?? [Liability, Termination, Payment, Disputes]).Select(c => new TextLine(c, 1, false)).ToList();
         var pdf = Mock.Of<IPdfExtractor>(p => p.Extract(It.IsAny<Stream>()) == new ExtractedDocument(pages, lines));
         var orchestrator = new AuditOrchestrator(pdf, _model, Mock.Of<IAuditProgressNotifier>(), NullLogger<AuditOrchestrator>.Instance);
-        var contract = new Contract { UserPartyRole = UserRole.Client, User = new User { GeminiApiKey = "test" } };
+        var contract = new Contract
+        {
+            UserPartyRole = role, GoverningLaw = law, PartyRelation = PartyRelation.Business, User = new User { GeminiApiKey = "test" }
+        };
         return orchestrator.RunAuditAsync(contract, Stream.Null, "en", CancellationToken.None);
     }
 
@@ -194,7 +252,7 @@ public class AuditPipelineTests
             string[] Ids(string list) => input.GetProperty(list).EnumerateArray().Select(c => c.GetProperty("id").GetString()!).ToArray();
 
             var (step, answer) =
-                Has("isContract") ? ("overview", new { isContract = IsContract, rejectionReason = "This is an invoice.", contractType = "Services", conflicts = Conflicts })
+                Has("isContract") ? ("overview", new { isContract = IsContract, rejectionReason = "This is an invoice.", contractType = "Services", contractLanguage = "en", conflicts = Conflicts })
                 : Has("clauses") ? ("clauses", new { clauses = ReadClauses(input).ToArray() })
                 : Has("reviews") ? ("reviews", new { reviews = Ids("claims").Select(id => new { id, supported = Supported }) })
                 : Has("advice") ? ("advice", new

@@ -14,6 +14,8 @@ public class Contract
     public int PageCount { get; set; } = 0;
     
     public UserRole UserPartyRole { get; set; } = UserRole.Other; // Mandatory Input
+    public GoverningLaw GoverningLaw { get; set; } = GoverningLaw.Unknown;
+    public PartyRelation PartyRelation { get; set; } = PartyRelation.Unknown;
     
     public DateTime UploadedAt { get; set; } = DateTime.UtcNow;
     

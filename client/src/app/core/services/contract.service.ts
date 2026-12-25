@@ -2,7 +2,14 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { ContractSummary, ContractDetail, UserRole } from '../models/contract.models';
+import { ContractSummary, ContractDetail, GoverningLaw, PartyRelation, UserRole } from '../models/contract.models';
+
+export interface UploadRequest {
+  file: File;
+  role: UserRole;
+  law: GoverningLaw;
+  relation: PartyRelation | null; // only asked when the legal review needs it
+}
 
 export interface UploadResponse {
   contractId: string;
@@ -16,10 +23,12 @@ export class ContractService {
   private readonly http = inject(HttpClient);
   private readonly apiUrl = `${environment.apiUrl}/contracts`;
 
-  uploadContract(file: File, userRole: UserRole, language: string): Observable<UploadResponse> {
+  uploadContract({ file, role, law, relation }: UploadRequest, language: string): Observable<UploadResponse> {
     const formData = new FormData();
     formData.append('file', file);
-    formData.append('userRole', userRole.toString());
+    formData.append('userRole', role.toString());
+    formData.append('governingLaw', law.toString());
+    if (relation !== null) formData.append('partyRelation', relation.toString());
 
     // We do not set Content-Type header manually when using FormData, 
     // the browser sets it automatically with the correct boundary.
