@@ -33,6 +33,9 @@ public class AuditReportDto
     public string Language { get; set; } = string.Empty;
     public string Status { get; set; } = string.Empty;
     public string ErrorMessage { get; set; } = string.Empty;
+    public string PlaybookVersion { get; set; } = string.Empty;
+    public string Model { get; set; } = string.Empty;
+    public int TotalClauses { get; set; }
     public int AnalyzedClauses { get; set; }
     public int FlaggedFindings { get; set; }
     public int OverallRiskScore { get; set; }
@@ -46,6 +49,9 @@ public class AuditReportDto
         Language = report.Language,
         Status = report.Status.ToString(),
         ErrorMessage = report.ErrorMessage,
+        PlaybookVersion = report.PlaybookVersion,
+        Model = report.Model,
+        TotalClauses = report.TotalClauses,
         AnalyzedClauses = report.AnalyzedClauses,
         FlaggedFindings = report.FlaggedFindings,
         OverallRiskScore = report.OverallRiskScore,
@@ -53,6 +59,7 @@ public class AuditReportDto
         ExecutiveSummary = report.ExecutiveSummary,
         Findings = report.Findings
             .OrderByDescending(f => f.RiskLevel)
+            .ThenBy(f => f.NeedsReview)
             .ThenBy(f => f.ClauseId, StringComparer.Ordinal)
             .Select(AuditFindingDto.From)
             .ToList()
@@ -63,6 +70,8 @@ public class AuditFindingDto
 {
     public Guid Id { get; set; }
     public string ClauseId { get; set; } = string.Empty;
+    public string RuleCode { get; set; } = string.Empty;
+    public bool NeedsReview { get; set; }
     public string VerbatimQuote { get; set; } = string.Empty;
     public string RiskTitle { get; set; } = string.Empty;
     public string RiskLevel { get; set; } = string.Empty;
@@ -74,6 +83,8 @@ public class AuditFindingDto
     {
         Id = finding.Id,
         ClauseId = finding.ClauseId,
+        RuleCode = finding.RuleCode,
+        NeedsReview = finding.NeedsReview,
         VerbatimQuote = finding.VerbatimQuote,
         RiskTitle = finding.RiskTitle,
         RiskLevel = finding.RiskLevel.ToString(),

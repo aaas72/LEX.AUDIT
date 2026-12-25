@@ -128,7 +128,7 @@
       "YOUR_ROLE": "Your role",
       "SUMMARY": "Summary",
       "FINDINGS": "Findings",
-      "NO_FINDINGS": "The clause checks flagged nothing. Read the summary for risks across the whole contract.",
+      "NO_FINDINGS": "No clause was flagged by the checks.",
       "CONTRACT_TEXT": "Contract text",
       "WORST_CASE": "Worst case",
       "ALTERNATIVES": "Suggested wording",
@@ -136,7 +136,12 @@
       "NO_REPORT": "There is no saved report for this contract. Upload it again to audit it.",
       "NOT_FOUND": "This contract was not found in your account.",
       "LOAD_FAILED": "The report could not be loaded. Please try again.",
-      "LOADING": "Loading report"
+      "LOADING": "Loading report",
+      "NEEDS_REVIEW": "Needs a lawyer's review",
+      "NEEDS_REVIEW_NOTE": "An automatic check could not confirm this finding, so it counts one level lower in the score.",
+      "MISSING_FROM_CONTRACT": "We found no clause on this subject in the contract.",
+      "UNREAD": "Clauses that could not be read: {{count}}. This result does not cover them. Review them yourself or run the audit again.",
+      "METHOD": "Rules version {{version}} · Model {{model}}"
     },
     "ROLES": {
       "QUESTION": "What is your role in this contract?",

@@ -61,10 +61,6 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         };
     });
 
-// Register Configuration
-builder.Services.Configure<LexAudit.Application.Configuration.AuditPromptsOptions>(
-    builder.Configuration.GetSection(LexAudit.Application.Configuration.AuditPromptsOptions.SectionName));
-
 // Register Application Services
 // Reading a long contract can take the model longer than the default 100 seconds
 builder.Services.AddHttpClient<LexAudit.Application.Interfaces.IGeminiProvider, LexAudit.Infrastructure.Services.GeminiProvider>(

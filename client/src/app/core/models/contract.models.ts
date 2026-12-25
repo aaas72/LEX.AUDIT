@@ -31,6 +31,9 @@ export interface AuditReport {
   language: string;
   status: string;
   errorMessage: string;
+  playbookVersion: string;
+  model: string;
+  totalClauses: number;
   analyzedClauses: number;
   flaggedFindings: number;
   overallRiskScore: number;
@@ -42,7 +45,9 @@ export interface AuditReport {
 export interface AuditFinding {
   id: string;
   clauseId: string;
-  verbatimQuote: string;
+  ruleCode: string;
+  needsReview: boolean;
+  verbatimQuote: string; // empty when the finding is about a missing clause
   riskTitle: string;
   riskLevel: RiskLevel;
   reasoningText: string;

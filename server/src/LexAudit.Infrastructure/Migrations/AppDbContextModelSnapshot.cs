@@ -46,6 +46,9 @@ namespace LexAudit.Infrastructure.Migrations
                     b.Property<int>("MarketDeviationScore")
                         .HasColumnType("INTEGER");
 
+                    b.Property<bool>("NeedsReview")
+                        .HasColumnType("INTEGER");
+
                     b.Property<string>("ReasoningText")
                         .IsRequired()
                         .HasColumnType("TEXT");
@@ -54,6 +57,10 @@ namespace LexAudit.Infrastructure.Migrations
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("RiskTitle")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("RuleCode")
                         .IsRequired()
                         .HasColumnType("TEXT");
 
@@ -110,8 +117,16 @@ namespace LexAudit.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("Model")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
                     b.Property<int>("OverallRiskScore")
                         .HasColumnType("INTEGER");
+
+                    b.Property<string>("PlaybookVersion")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
 
                     b.Property<int>("RiskClassification")
                         .HasColumnType("INTEGER");

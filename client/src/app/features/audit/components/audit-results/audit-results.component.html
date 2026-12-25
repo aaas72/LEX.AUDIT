@@ -65,6 +65,7 @@
   <section class="w-full max-w-7xl mt-12">
     <h2 class="text-2xl font-black text-brandYellow mb-4">{{ 'AUDIT.RESULTS.SUMMARY' | translate }}</h2>
     <p class="text-lg text-brandYellowMuted leading-relaxed whitespace-pre-line" dir="auto">{{ report.executiveSummary }}</p>
+    <p *ngIf="unreadClauses > 0" class="mt-4 p-4 rounded-xl border border-brandYellow font-bold text-brandYellow">{{ 'AUDIT.RESULTS.UNREAD' | translate:{ count: unreadClauses } }}</p>
   </section>
 
   <section class="w-full max-w-7xl mt-12">
@@ -75,11 +76,16 @@
       <div class="flex flex-wrap items-center gap-3 mb-4">
         <h3 class="text-xl font-bold text-brandYellow" dir="auto">{{ finding.riskTitle }}</h3>
         <span class="px-3 py-1 rounded-full border border-brandYellow text-xs font-bold text-brandYellow">{{ ('AUDIT.RESULTS.LEVELS.' + finding.riskLevel) | translate }}</span>
+        <span *ngIf="finding.needsReview" class="px-3 py-1 rounded-full border border-dashed border-brandYellowMuted text-xs font-bold text-brandYellowMuted">{{ 'AUDIT.RESULTS.NEEDS_REVIEW' | translate }}</span>
       </div>
+      <p *ngIf="finding.needsReview" class="text-sm text-brandYellowMuted mb-4">{{ 'AUDIT.RESULTS.NEEDS_REVIEW_NOTE' | translate }}</p>
       <p class="text-brandYellowMuted leading-relaxed mb-6" dir="auto">{{ finding.reasoningText }}</p>
 
       <h4 class="font-bold text-brandYellow mb-2">{{ 'AUDIT.RESULTS.CONTRACT_TEXT' | translate }}</h4>
-      <blockquote class="p-4 rounded-xl bg-blackMuted text-brandYellow leading-relaxed mb-6" dir="auto">{{ finding.verbatimQuote }}</blockquote>
+      <blockquote *ngIf="finding.verbatimQuote; else missing" class="p-4 rounded-xl bg-blackMuted text-brandYellow leading-relaxed mb-6 whitespace-pre-line" dir="auto">{{ finding.verbatimQuote }}</blockquote>
+      <ng-template #missing>
+        <p class="text-brandYellowMuted leading-relaxed mb-6">{{ 'AUDIT.RESULTS.MISSING_FROM_CONTRACT' | translate }}</p>
+      </ng-template>
 
       <ng-container *ngIf="finding.worstCaseScenario">
         <h4 class="font-bold text-brandYellow mb-2">{{ 'AUDIT.RESULTS.WORST_CASE' | translate }}</h4>
@@ -100,4 +106,5 @@
   </section>
 
   <p class="w-full max-w-7xl mt-8 pt-6 border-t border-brandYellowMuted/30 text-sm text-brandYellowMuted">{{ 'AUDIT.RESULTS.DISCLAIMER' | translate }}</p>
+  <p *ngIf="report.playbookVersion" class="w-full max-w-7xl mt-2 text-sm text-brandYellowMuted">{{ 'AUDIT.RESULTS.METHOD' | translate:{ version: report.playbookVersion, model: report.model } }}</p>
 </div>

@@ -15,6 +15,12 @@ public class AuditFinding
     public string ClauseId { get; set; } = string.Empty;
     public ClauseCategory Category { get; set; } = ClauseCategory.Unknown;
     
+    /// <summary>The playbook rule behind this finding.</summary>
+    public string RuleCode { get; set; } = string.Empty;
+
+    /// <summary>True when an automatic check could not confirm the finding, so a lawyer should.</summary>
+    public bool NeedsReview { get; set; }
+
     public string VerbatimQuote { get; set; } = string.Empty;
     public string RiskTitle { get; set; } = string.Empty;
     public RiskLevel RiskLevel { get; set; } = RiskLevel.Low;

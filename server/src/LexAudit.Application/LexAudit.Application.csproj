@@ -15,4 +15,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <EmbeddedResource Include="Audit\Rules\playbook.json" LogicalName="LexAudit.playbook.json" />
+  </ItemGroup>
+
 </Project>

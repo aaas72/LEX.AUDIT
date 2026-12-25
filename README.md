@@ -12,8 +12,8 @@ AI-powered legal-tech platform that audits contracts for risky clauses — such 
 ## How It Works
 
 1. **Upload** a contract (PDF) through the Angular client.
-2. **Extract** — the API parses the document text with PdfPig and sanitizes it.
-3. **Analyze** — an audit pipeline sends the text to Google Gemini, constrained to return strict JSON instead of free-form prose.
+2. **Extract** — the API rebuilds the text with PdfPig, including Arabic, and splits it into clauses.
+3. **Analyze** — Google Gemini reports what each clause says, code checks every quote against the contract, and a versioned rule set decides the risk.
 4. **Deliver** — results are persisted and pushed back to the client in real time over SignalR, then rendered as a health score, severity-ranked findings and suggested rewrites.
 
 ## Features

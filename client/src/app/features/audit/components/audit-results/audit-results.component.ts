@@ -20,6 +20,11 @@ export class AuditResultsComponent {
     return this.contract.report!;
   }
 
+  // Reports from before clause counting have a total of 0
+  get unreadClauses(): number {
+    return Math.max(0, this.report.totalClauses - this.report.analyzedClauses);
+  }
+
   // The browser's own PDF output keeps Arabic and Turkish text correct
   exportPdf() {
     window.print();

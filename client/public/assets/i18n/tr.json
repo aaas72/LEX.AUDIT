@@ -128,7 +128,7 @@
       "YOUR_ROLE": "Rolünüz",
       "SUMMARY": "Özet",
       "FINDINGS": "Bulgular",
-      "NO_FINDINGS": "Madde kontrolleri bir şey işaretlemedi. Sözleşmenin genelindeki riskler için özeti okuyun.",
+      "NO_FINDINGS": "Kontroller hiçbir maddeyi işaretlemedi.",
       "CONTRACT_TEXT": "Sözleşme metni",
       "WORST_CASE": "En kötü senaryo",
       "ALTERNATIVES": "Önerilen ifadeler",
@@ -136,7 +136,12 @@
       "NO_REPORT": "Bu sözleşme için kayıtlı rapor yok. Denetlemek için yeniden yükleyin.",
       "NOT_FOUND": "Bu sözleşme hesabınızda bulunamadı.",
       "LOAD_FAILED": "Rapor yüklenemedi. Lütfen tekrar deneyin.",
-      "LOADING": "Rapor yükleniyor"
+      "LOADING": "Rapor yükleniyor",
+      "NEEDS_REVIEW": "Avukat incelemesi gerekli",
+      "NEEDS_REVIEW_NOTE": "Otomatik kontrol bu bulguyu doğrulayamadı; bu nedenle puana bir seviye düşük yansır.",
+      "MISSING_FROM_CONTRACT": "Sözleşmede bu konuda bir madde bulunamadı.",
+      "UNREAD": "Okunamayan madde sayısı: {{count}}. Bu sonuç onları kapsamıyor. Bu maddeleri kendiniz inceleyin veya denetimi yeniden çalıştırın.",
+      "METHOD": "Kural sürümü {{version}} · Model {{model}}"
     },
     "ROLES": {
       "QUESTION": "Bu sözleşmedeki rolünüz nedir?",
