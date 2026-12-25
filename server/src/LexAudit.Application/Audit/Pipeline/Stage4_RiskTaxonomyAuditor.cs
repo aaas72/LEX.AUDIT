@@ -8,7 +8,7 @@ namespace LexAudit.Application.Audit.Pipeline;
 
 public class Stage4_RiskTaxonomyAuditor
 {
-    public async Task AuditRisksAsync(List<AuditFinding> findings, UserRole userRole, CancellationToken ct)
+    public async Task AuditRisksAsync(List<AuditFinding> findings, UserRole userRole, CancellationToken ct, string language = "en")
     {
         // Deterministic Risk Assessment based on role.
         // Example: High Liability Cap is GOOD for ServiceProvider but BAD for Client.
@@ -21,8 +21,7 @@ public class Stage4_RiskTaxonomyAuditor
                 if (userRole == UserRole.Client)
                 {
                     finding.RiskLevel = RiskLevel.High;
-                    finding.RiskTitle = "Uncapped Liability Exposure";
-                    finding.ReasoningText = "As a client, allowing the service provider to limit their liability exposes you to high risk in case of a breach.";
+                    (finding.RiskTitle, finding.ReasoningText) = ClientLiabilityText(language);
                     finding.ImpactScore = 8;
                 }
                 else
@@ -37,4 +36,14 @@ public class Stage4_RiskTaxonomyAuditor
             await Task.Yield();
         }
     }
+
+    private static (string Title, string Reasoning) ClientLiabilityText(string language) => language switch
+    {
+        "ar" => ("بند مسؤولية يحتاج إلى مراجعة",
+            "يتناول هذا البند المسؤولية. إن كان يحدّ مما يمكنك المطالبة به من مقدم الخدمة، فقد تتحمل بنفسك خسائر إخلاله بالعقد."),
+        "tr" => ("İncelenmesi gereken sorumluluk maddesi",
+            "Bu madde sorumluluğu düzenliyor. Hizmet sağlayıcıdan talep edebileceğiniz tutarı sınırlıyorsa, sözleşme ihlalinden doğan zararı siz üstlenebilirsiniz."),
+        _ => ("Liability clause to review",
+            "This clause deals with liability. If it limits what you can claim from the service provider, you may bear the losses from its breach yourself.")
+    };
 }

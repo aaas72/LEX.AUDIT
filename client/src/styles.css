@@ -42,3 +42,30 @@
     opacity: 1;
   }
 }
+
+/* A saved report prints as dark text on white paper */
+@media print {
+  body,
+  body div {
+    background: #fff !important;
+  }
+
+  .audit-report,
+  .audit-report * {
+    animation: none !important;
+    background: transparent !important;
+    color: #000 !important;
+    border-color: #999 !important;
+  }
+
+  .audit-report article h3,
+  .audit-report article h4,
+  .audit-report h2 {
+    break-after: avoid;
+  }
+
+  .audit-report blockquote,
+  .audit-report li {
+    break-inside: avoid;
+  }
+}

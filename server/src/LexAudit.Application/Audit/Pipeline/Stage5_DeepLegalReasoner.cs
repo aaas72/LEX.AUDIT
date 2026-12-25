@@ -31,18 +31,24 @@ public class Stage5_DeepLegalReasoner
         {
             ct.ThrowIfCancellationRequested();
 
-            var prompt = string.Format(_prompts.DeepLegalReasonerPromptTemplate, role, finding.VerbatimQuote, finding.Category, finding.RiskLevel, language);
+            var prompt = PromptTemplate.Fill(_prompts.DeepLegalReasonerPromptTemplate, role, finding.VerbatimQuote, finding.Category, finding.RiskLevel, AuditLanguage.PromptName(language));
             var systemInstruction = _prompts.DeepLegalReasonerSystemInstruction;
             
             try 
             {
                 var worstCase = await _geminiProvider.GenerateContentAsync(systemInstruction, prompt, apiKey, ct);
-                finding.WorstCaseScenario = worstCase;
+                finding.WorstCaseScenario = ModelJson.Parse<WorstCaseResult>(worstCase)?.WorstCase ?? string.Empty;
             }
-            catch (Exception)
+            catch (Exception ex) when (ex is not OperationCanceledException)
             {
-                finding.WorstCaseScenario = "Analysis unavailable due to AI service timeout.";
+                // The report leaves this section out rather than showing an error as analysis
+                finding.WorstCaseScenario = string.Empty;
             }
         }
+    }
+
+    private class WorstCaseResult
+    {
+        public string? WorstCase { get; set; }
     }
 }

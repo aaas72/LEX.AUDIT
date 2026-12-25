@@ -6,6 +6,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Options;
+using LexAudit.Application.Audit;
 using LexAudit.Application.Interfaces;
 using LexAudit.Application.Configuration;
 
@@ -66,7 +67,7 @@ public class GeminiProvider : IGeminiProvider
 
     public async Task<string> AnalyzeHolisticRiskAsync(string contractText, string userRole, string language, string apiKey, CancellationToken ct)
     {
-        var systemInstruction = string.Format(_prompts.HolisticRiskSystemInstruction, userRole, language);
+        var systemInstruction = PromptTemplate.Fill(_prompts.HolisticRiskSystemInstruction, userRole, language);
         return await GenerateContentAsync(systemInstruction, contractText, apiKey, ct);
     }
 

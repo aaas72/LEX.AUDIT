@@ -1,8 +1,14 @@
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Component, EventEmitter, Output, inject, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { NgIconComponent, provideIcons } from '@ng-icons/core';
 import { heroDocumentArrowUp } from '@ng-icons/heroicons/outline';
+import { UserRole } from '../../../../core/models/contract.models';
+
+export interface UploadRequest {
+  file: File;
+  role: UserRole;
+}
 
 @Component({
   selector: 'app-upload-zone',
@@ -13,9 +19,29 @@ import { heroDocumentArrowUp } from '@ng-icons/heroicons/outline';
   styles: ``
 })
 export class UploadZoneComponent {
-  @Output() fileSelected = new EventEmitter<File>();
+  @Input() errorMessage = '';
+  @Output() uploadRequested = new EventEmitter<UploadRequest>();
+
+  readonly roles = [
+    { value: UserRole.Client, labelKey: 'AUDIT.ROLES.Client' },
+    { value: UserRole.ServiceProvider, labelKey: 'AUDIT.ROLES.ServiceProvider' },
+    { value: UserRole.Employer, labelKey: 'AUDIT.ROLES.Employer' },
+    { value: UserRole.Employee, labelKey: 'AUDIT.ROLES.Employee' },
+    { value: UserRole.Other, labelKey: 'AUDIT.ROLES.Other' }
+  ];
+  selectedRole: UserRole | null = null;
   isDragging = false;
-  private translate = inject(TranslateService);
+
+  selectRole(role: UserRole) {
+    this.selectedRole = role;
+    this.errorMessage = '';
+  }
+
+  openFilePicker(input: HTMLInputElement) {
+    if (this.requireRole()) {
+      input.click();
+    }
+  }
 
   onDragOver(event: DragEvent) {
     event.preventDefault();
@@ -44,32 +70,21 @@ export class UploadZoneComponent {
     }
   }
 
-  uploadStep = 0;
-  uploadStatus = '';
-  @Input() errorMessage = '';
-
   private handleFile(file: File) {
+    if (!this.requireRole()) return;
+
     if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
-      this.errorMessage = this.translate.instant('AUDIT.UPLOAD.ERROR_PDF_ONLY');
+      this.errorMessage = 'AUDIT.UPLOAD.ERROR_PDF_ONLY';
       return;
     }
-    
-    this.errorMessage = '';
-    this.uploadStep = 1;
-    this.uploadStatus = this.translate.instant('AUDIT.UPLOAD.STATUS_VERIFYING');
-    
-    setTimeout(() => {
-      this.uploadStep = 2;
-      this.uploadStatus = this.translate.instant('AUDIT.UPLOAD.STATUS_PREPARING');
-      
-      setTimeout(() => {
-        this.uploadStep = 3;
-        this.uploadStatus = this.translate.instant('AUDIT.UPLOAD.STATUS_ROUTING');
-        
-        setTimeout(() => {
-          this.fileSelected.emit(file);
-        }, 1500);
-      }, 1500);
-    }, 1500);
+
+    this.uploadRequested.emit({ file, role: this.selectedRole! });
+  }
+
+  // The same clause can protect one party and harm the other, so the audit needs the role first
+  private requireRole(): boolean {
+    if (this.selectedRole !== null) return true;
+    this.errorMessage = 'AUDIT.UPLOAD.ERROR_ROLE';
+    return false;
   }
 }

@@ -1,18 +1,20 @@
-import { Component, inject } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
-import { UploadZoneComponent } from '../components/upload-zone/upload-zone.component';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
+import { UploadRequest, UploadZoneComponent } from '../components/upload-zone/upload-zone.component';
 import { ScanningProgressComponent } from '../components/scanning-progress/scanning-progress.component';
 import { AuditResultsComponent } from '../components/audit-results/audit-results.component';
 import { LanguageSelectorComponent } from '../../../shared/components/ui/language-selector/language-selector.component';
 import { TranslatePipe } from '@ngx-translate/core';
 import { LanguageService } from '../../../core/services/language.service';
 import { ContractService } from '../../../core/services/contract.service';
+import { ContractDetail } from '../../../core/models/contract.models';
 import { UserService } from '../../../core/services/user.service';
 import { NgIconComponent, provideIcons } from '@ng-icons/core';
 import { lucideArrowLeft, lucideArrowRight } from '@ng-icons/lucide';
 
-export type AuditState = 'upload' | 'processing' | 'results';
+export type AuditState = 'upload' | 'processing' | 'loading' | 'results' | 'unavailable';
 
 @Component({
   selector: 'app-audit-workspace',
@@ -33,16 +35,29 @@ export type AuditState = 'upload' | 'processing' | 'results';
   templateUrl: './audit-workspace.component.html',
   styles: ``
 })
-export class AuditWorkspaceComponent {
+export class AuditWorkspaceComponent implements OnInit {
   public langService = inject(LanguageService);
   private contractService = inject(ContractService);
   private userService = inject(UserService);
+  private route = inject(ActivatedRoute);
+  private router = inject(Router);
+  private destroyRef = inject(DestroyRef);
 
   currentState: AuditState = 'upload';
   uploadedFile: File | null = null;
+  contract: ContractDetail | null = null;
   errorMessage = '';
 
-  onFileUploaded(file: File) {
+  ngOnInit() {
+    this.route.paramMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(params => {
+      const id = params.get('id');
+      if (id) {
+        this.loadReport(id);
+      }
+    });
+  }
+
+  onUpload({ file, role }: UploadRequest) {
     this.uploadedFile = file;
     this.currentState = 'processing';
     this.errorMessage = '';
@@ -51,51 +66,58 @@ export class AuditWorkspaceComponent {
     this.userService.verifyApiKey().subscribe({
       next: (res) => {
         if (!res.isValid) {
-          this.currentState = 'upload';
-          this.errorMessage = 'Your Gemini API Key is missing or invalid. Please update it in Settings.';
+          this.showUploadError('AUDIT.UPLOAD.ERROR_API_KEY');
           return;
         }
         
         // Key is valid, proceed with upload
-        this.processUpload(file);
+        this.processUpload(file, role);
       },
-      error: () => {
-        this.currentState = 'upload';
-        this.errorMessage = 'Failed to verify API Key. Please try again.';
+      error: () => this.showUploadError('AUDIT.UPLOAD.ERROR_API_KEY_CHECK')
+    });
+  }
+
+  private processUpload(file: File, role: UploadRequest['role']) {
+    this.contractService.uploadContract(file, role, this.langService.currentLang()).subscribe({
+      next: ({ contractId }) => this.router.navigate(['/audit', contractId]),
+      error: (err) => this.showUploadError(this.uploadErrorMessage(err))
+    });
+  }
+
+  private loadReport(id: string) {
+    this.currentState = 'loading';
+    this.contractService.getContractDetails(id).subscribe({
+      next: (contract) => {
+        this.contract = contract;
+        if (contract.report?.status === 'Completed') {
+          this.currentState = 'results';
+        } else {
+          this.errorMessage = contract.report?.errorMessage || 'AUDIT.RESULTS.NO_REPORT';
+          this.currentState = 'unavailable';
+        }
+      },
+      error: (err) => {
+        this.errorMessage = err.status === 404 ? 'AUDIT.RESULTS.NOT_FOUND' : 'AUDIT.RESULTS.LOAD_FAILED';
+        this.currentState = 'unavailable';
       }
     });
   }
 
-  private processUpload(file: File) {
-    // UserRole mapping should be implemented properly based on UI selection. Using 0 (FirstParty) for now.
-    this.contractService.uploadContract(file, 1).subscribe({
-      next: (response) => {
-        // The backend triggers SignalR events to track progress, but for now we'll simulate moving to results.
-        setTimeout(() => {
-          this.currentState = 'results';
-        }, 3000);
-      },
-      error: (err) => {
-        console.error('Upload Error Details:', err); // Log the full error to console
-        this.currentState = 'upload';
-        
-        if (err.error && err.error.errors) {
-          // ASP.NET Core Validation Problem Details
-          const firstKey = Object.keys(err.error.errors)[0];
-          this.errorMessage = err.error.errors[firstKey][0];
-        } else if (err.error && err.error.error) {
-          // Specific reason provided by backend (e.g. AI extraction failed)
-          this.errorMessage = err.error.error;
-        } else if (err.error && err.error.title) {
-          this.errorMessage = err.error.title;
-        } else if (err.status === 0) {
-          this.errorMessage = 'AUDIT.UPLOAD.ERROR_NETWORK';
-        } else if (err.status === 500) {
-          this.errorMessage = 'AUDIT.UPLOAD.ERROR_SERVER';
-        } else {
-          this.errorMessage = 'AUDIT.UPLOAD.ERROR_GENERIC';
-        }
-      }
-    });
+  private showUploadError(message: string) {
+    this.currentState = 'upload';
+    this.errorMessage = message;
+  }
+
+  private uploadErrorMessage(err: any): string {
+    if (err.error?.errors) {
+      // ASP.NET Core Validation Problem Details
+      const firstKey = Object.keys(err.error.errors)[0];
+      return err.error.errors[firstKey][0];
+    }
+    if (err.error?.error) return err.error.error; // Specific reason provided by backend
+    if (err.error?.title) return err.error.title;
+    if (err.status === 0) return 'AUDIT.UPLOAD.ERROR_NETWORK';
+    if (err.status === 500) return 'AUDIT.UPLOAD.ERROR_SERVER';
+    return 'AUDIT.UPLOAD.ERROR_GENERIC';
   }
 }

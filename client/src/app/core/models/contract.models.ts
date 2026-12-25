@@ -1,56 +1,58 @@
+export type RiskLevel = 'Low' | 'Medium' | 'High' | 'Critical';
+
+// Values match the UserRole enum on the server
+export enum UserRole {
+  Client = 1,
+  ServiceProvider = 2,
+  Employer = 3,
+  Employee = 4,
+  Other = 5
+}
+
 export interface ContractSummary {
   id: string;
   fileName: string;
   uploadedAt: string;
-  status: string;
-  riskLevel: string;
-  overallRiskScore: number;
+  status: string; // AuditStatus on the server, or "NoReport"
+  riskLevel: RiskLevel | null;
+  overallRiskScore: number | null;
 }
 
 export interface ContractDetail {
   id: string;
   fileName: string;
   uploadedAt: string;
-  userPartyRole: string;
+  userPartyRole: keyof typeof UserRole;
   report: AuditReport | null;
 }
 
 export interface AuditReport {
   id: string;
-  contractId: string;
   language: string;
-  inferredContractType: string;
-  inferredIndustry: string;
-  status: string; // "Pending", "Processing", "Completed", "Failed"
+  status: string;
   errorMessage: string;
-  totalClauses: number;
   analyzedClauses: number;
   flaggedFindings: number;
   overallRiskScore: number;
-  riskClassification: string; // "Low", "Medium", "High", "Critical"
+  riskClassification: RiskLevel;
   executiveSummary: string;
-  completedAt: string;
   findings: AuditFinding[];
 }
 
 export interface AuditFinding {
   id: string;
-  auditReportId: string;
   clauseId: string;
-  category: string; 
   verbatimQuote: string;
   riskTitle: string;
-  riskLevel: string; 
-  asymmetryScore: number;
-  marketDeviationScore: number;
-  impactScore: number;
+  riskLevel: RiskLevel;
   reasoningText: string;
   worstCaseScenario: string;
-  alternativesJson: string; // JSON string containing alternative suggestions
+  alternatives: RedlineAlternative[];
 }
 
 export interface RedlineAlternative {
-  originalText: string;
-  suggestedText: string;
-  explanation: string;
+  level: string;
+  label: string;
+  redlinedText: string;
+  justification: string;
 }

@@ -1,10 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using LexAudit.Domain.Entities;
 using LexAudit.Domain.Enums;
+using LexAudit.Domain.ValueObjects;
 using Microsoft.Extensions.Options;
 using LexAudit.Application.Interfaces;
 using LexAudit.Application.Configuration;
@@ -31,18 +33,16 @@ public class Stage6_RemediationAgent
         {
             ct.ThrowIfCancellationRequested();
 
-            var prompt = string.Format(_prompts.RemediationAgentPromptTemplate, role, finding.VerbatimQuote, language);
+            var prompt = PromptTemplate.Fill(_prompts.RemediationAgentPromptTemplate, role, finding.VerbatimQuote, AuditLanguage.PromptName(language));
 
             try 
             {
                 var alternativesJson = await _geminiProvider.GenerateContentAsync(_prompts.RemediationAgentSystemInstruction, prompt, apiKey, ct);
                 
-                // Clean markdown if Gemini accidentally adds it
-                alternativesJson = alternativesJson.Replace("```json", "").Replace("```", "").Trim();
-                
-                finding.AlternativesJson = alternativesJson;
+                var alternatives = ModelJson.Parse<List<RedlineAlternative>>(alternativesJson) ?? new List<RedlineAlternative>();
+                finding.AlternativesJson = JsonSerializer.Serialize(alternatives);
             }
-            catch (Exception)
+            catch (Exception ex) when (ex is not OperationCanceledException)
             {
                 finding.AlternativesJson = "[]";
             }

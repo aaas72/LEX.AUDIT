@@ -1,28 +1,33 @@
-<div class="w-full flex flex-col justify-center items-center p-4 md:p-8 animate-fade-in-up">
+<div class="audit-report w-full flex flex-col justify-center items-center p-4 md:p-8 animate-fade-in-up">
+
+  <div class="w-full max-w-7xl mb-8">
+    <h1 class="text-2xl md:text-3xl font-black text-brandYellow break-words" dir="auto">{{ contract.fileName }}</h1>
+    <p class="text-brandYellowMuted font-medium mt-1">{{ 'AUDIT.RESULTS.YOUR_ROLE' | translate }}: {{ ('AUDIT.ROLES.' + contract.userPartyRole) | translate }} · {{ contract.uploadedAt | date:'yyyy-MM-dd' }}</p>
+  </div>
   
   <div class="w-full max-w-7xl flex flex-col md:flex-row gap-8 items-stretch">
     
     <!-- Left Column (Classification) -->
     <div class="flex-1 p-6 rounded-3xl border border-brandYellowMuted/30 flex flex-col items-center justify-center text-center bg-transparent">
       <span class="text-xs font-bold text-brandYellowMuted uppercase tracking-widest mb-4">{{ 'AUDIT.RESULTS.CLASSIFICATION' | translate }}</span>
-      <h3 class="text-4xl md:text-5xl font-black text-brandYellow tracking-tighter">{{ riskClassificationKey | translate }}</h3>
-      <p class="text-brandYellowMuted text-sm mt-6 max-w-[200px] font-medium">{{ 'AUDIT.RESULTS.CLASSIFICATION_NOTE' | translate }}</p>
+      <h3 class="text-4xl md:text-5xl font-black text-brandYellow tracking-tighter">{{ ('AUDIT.RESULTS.LEVELS.' + report.riskClassification) | translate }}</h3>
+      <p *ngIf="report.flaggedFindings > 0" class="text-brandYellowMuted text-sm mt-6 max-w-[200px] font-medium">{{ 'AUDIT.RESULTS.CLASSIFICATION_NOTE' | translate }}</p>
       
       <!-- Quick Stats -->
       <div class="mt-8 flex gap-6 text-start">
         <div class="flex flex-col">
           <span class="text-xs font-bold text-brandYellowDim uppercase tracking-widest">{{ 'AUDIT.RESULTS.ANALYZED' | translate }}</span>
-          <span class="text-2xl font-black text-brandYellow">{{ totalClauses }}</span>
+          <span class="text-2xl font-black text-brandYellow">{{ report.analyzedClauses }}</span>
         </div>
         <div class="flex flex-col">
           <span class="text-xs font-bold text-brandYellowDim uppercase tracking-widest">{{ 'AUDIT.RESULTS.FLAGGED' | translate }}</span>
-          <span class="text-2xl font-black text-brandYellow">{{ flaggedIssues }}</span>
+          <span class="text-2xl font-black text-brandYellow">{{ report.flaggedFindings }}</span>
         </div>
       </div>
     </div>
 
     <!-- Middle Primary Score Card -->
-    <div class="flex-[1.5] py-8 px-12 rounded-3xl border border-brandYellowMuted/30 transition-all duration-500 flex flex-col items-center justify-center text-center cursor-pointer relative z-0 overflow-hidden group hover:border-brandYellow">
+    <div class="flex-[1.5] py-8 px-12 rounded-3xl border border-brandYellowMuted/30 transition-all duration-500 flex flex-col items-center justify-center text-center relative z-0 overflow-hidden group hover:border-brandYellow">
       
       <!-- Interactive Background Lens -->
       <span class="absolute top-[96px] left-1/2 w-0 h-0 bg-brandYellow rounded-full -translate-x-1/2 -translate-y-1/2 group-hover:w-[1200px] group-hover:h-[1200px] transition-all duration-700 ease-out -z-10"></span>
@@ -36,12 +41,12 @@
       
       <!-- Massive Brutalist Typography -->
       <div class="relative z-10 text-[6rem] md:text-[8rem] leading-none font-black text-brandYellow tracking-tighter transition-colors duration-500 group-hover:text-black">
-        {{ overallScore }}
+        {{ report.overallRiskScore }}
       </div>
     </div>
 
     <!-- Right Column (Export Action Card) -->
-    <div (click)="exportPdf()" class="flex-1 p-6 rounded-3xl border border-brandYellowMuted/30 transition-all duration-500 flex flex-col items-center justify-center text-center cursor-pointer relative z-0 overflow-hidden group hover:border-brandYellow">
+    <button type="button" (click)="exportPdf()" class="print:hidden flex-1 p-6 rounded-3xl border border-brandYellowMuted/30 transition-all duration-500 flex flex-col items-center justify-center text-center cursor-pointer relative z-0 overflow-hidden group hover:border-brandYellow">
       
       <!-- White Lens -->
       <span class="absolute top-[72px] left-1/2 w-0 h-0 bg-brandYellow rounded-full -translate-x-1/2 -translate-y-1/2 group-hover:w-[800px] group-hover:h-[800px] transition-all duration-700 ease-out -z-10"></span>
@@ -53,7 +58,46 @@
 
       <h4 class="relative z-10 text-2xl font-bold text-brandYellow transition-colors duration-500 group-hover:text-black mb-2">{{ 'AUDIT.RESULTS.EXPORT_PDF' | translate }}</h4>
       <span class="relative z-10 text-xs font-bold text-brandYellowMuted transition-colors duration-500 group-hover:text-black uppercase tracking-widest">{{ 'AUDIT.RESULTS.DETAILED_REPORT' | translate }}</span>
-    </div>
+    </button>
 
   </div>
+
+  <section class="w-full max-w-7xl mt-12">
+    <h2 class="text-2xl font-black text-brandYellow mb-4">{{ 'AUDIT.RESULTS.SUMMARY' | translate }}</h2>
+    <p class="text-lg text-brandYellowMuted leading-relaxed whitespace-pre-line" dir="auto">{{ report.executiveSummary }}</p>
+  </section>
+
+  <section class="w-full max-w-7xl mt-12">
+    <h2 class="text-2xl font-black text-brandYellow mb-4">{{ 'AUDIT.RESULTS.FINDINGS' | translate }}</h2>
+    <p *ngIf="report.findings.length === 0" class="text-lg text-brandYellowMuted">{{ 'AUDIT.RESULTS.NO_FINDINGS' | translate }}</p>
+
+    <article *ngFor="let finding of report.findings" class="py-8 border-t border-brandYellowMuted/30">
+      <div class="flex flex-wrap items-center gap-3 mb-4">
+        <h3 class="text-xl font-bold text-brandYellow" dir="auto">{{ finding.riskTitle }}</h3>
+        <span class="px-3 py-1 rounded-full border border-brandYellow text-xs font-bold text-brandYellow">{{ ('AUDIT.RESULTS.LEVELS.' + finding.riskLevel) | translate }}</span>
+      </div>
+      <p class="text-brandYellowMuted leading-relaxed mb-6" dir="auto">{{ finding.reasoningText }}</p>
+
+      <h4 class="font-bold text-brandYellow mb-2">{{ 'AUDIT.RESULTS.CONTRACT_TEXT' | translate }}</h4>
+      <blockquote class="p-4 rounded-xl bg-blackMuted text-brandYellow leading-relaxed mb-6" dir="auto">{{ finding.verbatimQuote }}</blockquote>
+
+      <ng-container *ngIf="finding.worstCaseScenario">
+        <h4 class="font-bold text-brandYellow mb-2">{{ 'AUDIT.RESULTS.WORST_CASE' | translate }}</h4>
+        <p class="text-brandYellowMuted leading-relaxed mb-6" dir="auto">{{ finding.worstCaseScenario }}</p>
+      </ng-container>
+
+      <ng-container *ngIf="finding.alternatives.length > 0">
+        <h4 class="font-bold text-brandYellow mb-2">{{ 'AUDIT.RESULTS.ALTERNATIVES' | translate }}</h4>
+        <ul class="flex flex-col gap-4">
+          <li *ngFor="let alternative of finding.alternatives" class="p-4 rounded-xl border border-brandYellowMuted/30">
+            <p class="font-bold text-brandYellow mb-2" dir="auto">{{ alternative.label }}</p>
+            <p class="text-brandYellow leading-relaxed mb-2" dir="auto">{{ alternative.redlinedText }}</p>
+            <p class="text-brandYellowMuted leading-relaxed" dir="auto">{{ alternative.justification }}</p>
+          </li>
+        </ul>
+      </ng-container>
+    </article>
+  </section>
+
+  <p class="w-full max-w-7xl mt-8 pt-6 border-t border-brandYellowMuted/30 text-sm text-brandYellowMuted">{{ 'AUDIT.RESULTS.DISCLAIMER' | translate }}</p>
 </div>

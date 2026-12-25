@@ -27,12 +27,12 @@
     "TITLE": "How it works.",
     "SUBTITLE": "Three simple steps to secure, transparent, and balanced contracts.",
     "STEPS": {
-      "S1_TITLE": "Upload & Configure",
-      "S1_DESC": "Upload your contract securely. Select the opposing party type and set your risk tolerance (Aggressive, Standard, or Lenient).",
-      "S2_TITLE": "AI Analysis & Rewriting",
-      "S2_DESC": "Our proprietary AI scans the document, flags risky clauses, and automatically suggests balanced, market-standard redlines.",
+      "S1_TITLE": "Upload",
+      "S1_DESC": "Choose your role in the contract, then upload the PDF. The same clause can protect one party and harm the other.",
+      "S2_TITLE": "AI Analysis",
+      "S2_DESC": "AI reads the contract, flags risky clauses and suggests alternative wording.",
       "S3_TITLE": "Review & Export",
-      "S3_DESC": "Accept or reject the AI suggestions. Once satisfied, export a clean PDF or a fully tracked Microsoft Word document."
+      "S3_DESC": "Read each finding next to the contract text it came from, then export the report as a PDF."
     }
   },
   "USE_CASES": {
@@ -47,43 +47,31 @@
       "C3_DESC": "Standardize risk assessment across thousands of vendor agreements. Ensure corporate compliance without slowing down the procurement process."
     }
   },
-  "SOCIAL_PROOF": {
-    "TITLE": "Trusted by the best.",
-    "SUBTITLE": "Leading legal teams and independent professionals rely on LEX.AUDIT to mitigate risks and negotiate with confidence.",
-    "METRICS": {
-      "M1_LABEL": "Contracts Audited",
-      "M1_VALUE": "10,000+",
-      "M2_LABEL": "Hidden Risks Detected",
-      "M2_VALUE": "2.5M+",
-      "M3_LABEL": "Average Time Saved",
-      "M3_VALUE": "85%"
-    }
-  },
   "CTA": {
     "TITLE": "Ready to audit?",
     "SUBTITLE": "Don't leave your contracts to chance. Upload your first contract today and let our AI engine reveal what's hidden between the lines.",
-    "BUTTON": "Start your free trial"
+    "BUTTON": "Start now"
   },
   "FEATURES_PAGE": {
     "HERO_TITLE": "UNLEASH PRECISION.",
     "HERO_SUBTITLE": "Discover the cutting-edge capabilities that power LEX.AUDIT, designed to transform how you analyze and negotiate contracts.",
-    "HERO_BUTTON": "Start Free Trial",
+    "HERO_BUTTON": "Start Now",
     "CARDS": {
       "F1_TITLE": "AI-Powered Risk Detection",
-      "F1_DESC": "Our proprietary models scan contracts instantly to identify hidden clauses, skewed liabilities, and regulatory risks.",
-      "F2_TITLE": "Automated Clause Rewriting",
-      "F2_DESC": "Don't just find the problem. Let our AI suggest fairer, balanced alternatives based on standard legal precedents.",
-      "F3_TITLE": "Compliance & Governance",
-      "F3_DESC": "Ensure every contract adheres to your internal playbooks and external compliance standards automatically.",
-      "F4_TITLE": "Real-time Collaboration",
-      "F4_DESC": "Work seamlessly with your legal and sales teams. Leave comments, approve changes, and track version history in one place.",
-      "F5_TITLE": "Custom Playbook Integration",
-      "F5_DESC": "Train our AI on your specific company playbooks to ensure audits are tailored precisely to your risk tolerance.",
-      "F6_TITLE": "Instant Execution",
-      "F6_DESC": "Turn weeks of manual review into minutes. Accelerate your deal cycles and close contracts faster than ever before."
+      "F1_DESC": "AI reads the contract and points out one-sided clauses, uneven liability and other risks.",
+      "F2_TITLE": "Suggested Rewrites",
+      "F2_DESC": "For high-risk clauses, get alternative wording you can take into the negotiation.",
+      "F3_TITLE": "Evidence From the Contract",
+      "F3_DESC": "Every finding shows the contract text it is based on, so you can check it yourself.",
+      "F4_TITLE": "Your Side of the Deal",
+      "F4_DESC": "Risk is judged from your role: client, service provider, employer or employee.",
+      "F5_TITLE": "Your Own Gemini Key",
+      "F5_DESC": "Audits run with your own Google Gemini key, so the terms of your Google account apply.",
+      "F6_TITLE": "Three Languages",
+      "F6_DESC": "Get the report in Arabic, English or Turkish."
     },
     "CTA_TITLE": "READY TO UPGRADE YOUR CONTRACTS?",
-    "CTA_SUBTITLE": "Join hundreds of forward-thinking legal teams securing their deals with AI precision.",
+    "CTA_SUBTITLE": "Upload a contract and see what needs your attention before you sign.",
     "CTA_BUTTON": "Book a Demo"
   },
   "CONTACT": {
@@ -112,10 +100,13 @@
       "ERROR_SERVER": "An internal server error occurred while analyzing the document.",
       "ERROR_NO_FILE": "No file was attached.",
       "ERROR_PDF_ONLY_API": "File must be in PDF format.",
-      "STATUS_VERIFYING": "Verifying file integrity...",
-      "STATUS_PREPARING": "Preparing document for analysis...",
-      "STATUS_ROUTING": "Routing to processing engine...",
-      "STATUS_SECURE": "Secure sequence initiated..."
+      "ERROR_ROLE": "Choose your role in the contract first.",
+      "ERROR_API_KEY": "Your Gemini API key is missing or invalid. Update it in Settings.",
+      "ERROR_API_KEY_CHECK": "We could not check your API key. Please try again.",
+      "ERROR_UNREADABLE": "The file is empty or damaged.",
+      "ERROR_SCANNED": "No readable text was found, so this may be a scanned document. Upload a PDF with selectable text.",
+      "ERROR_NOT_CONTRACT": "This document does not look like a contract.",
+      "ERROR_ANALYSIS": "The analysis could not be completed, so there is no result for this contract. Please try again."
     },
     "SCANNING": {
       "WATERMARK": "TRUST THE AUDIT"
@@ -123,28 +114,49 @@
     "RESULTS": {
       "CLASSIFICATION": "Classification",
       "LEVELS": {
-        "HIGH_RISK": "HIGH RISK",
-        "MEDIUM_RISK": "MEDIUM RISK",
-        "LOW_RISK": "LOW RISK"
+        "Low": "LOW RISK",
+        "Medium": "MEDIUM RISK",
+        "High": "HIGH RISK",
+        "Critical": "CRITICAL RISK"
       },
       "CLASSIFICATION_NOTE": "Requires immediate review of flagged clauses.",
       "ANALYZED": "Analyzed",
       "FLAGGED": "Flagged",
       "OVERALL_RISK_SCORE": "Overall Risk Score",
       "EXPORT_PDF": "Export PDF",
-      "DETAILED_REPORT": "Detailed Report"
+      "DETAILED_REPORT": "Detailed Report",
+      "YOUR_ROLE": "Your role",
+      "SUMMARY": "Summary",
+      "FINDINGS": "Findings",
+      "NO_FINDINGS": "The clause checks flagged nothing. Read the summary for risks across the whole contract.",
+      "CONTRACT_TEXT": "Contract text",
+      "WORST_CASE": "Worst case",
+      "ALTERNATIVES": "Suggested wording",
+      "DISCLAIMER": "This automated analysis can miss risks and is not legal advice. Have a lawyer review the contract before you sign.",
+      "NO_REPORT": "There is no saved report for this contract. Upload it again to audit it.",
+      "NOT_FOUND": "This contract was not found in your account.",
+      "LOAD_FAILED": "The report could not be loaded. Please try again.",
+      "LOADING": "Loading report"
+    },
+    "ROLES": {
+      "QUESTION": "What is your role in this contract?",
+      "Client": "Client",
+      "ServiceProvider": "Service provider",
+      "Employer": "Employer",
+      "Employee": "Employee",
+      "Other": "Other"
     }
   },
   "PRIVACY_PAGE": {
     "TITLE": "PRIVACY POLICY",
     "SEC1_TITLE": "1. DATA COLLECTION",
-    "SEC1_DESC": "We collect only the essential data required to provide our AI-driven contract analysis services. All uploaded documents are temporarily stored in volatile memory and are permanently expunged post-analysis.",
+    "SEC1_DESC": "We collect only the data needed to analyze your contracts. We do not keep the uploaded file after the analysis. We do keep the report, which quotes the flagged clauses, in your account.",
     "SEC2_TITLE": "2. CONFIDENTIALITY",
-    "SEC2_DESC": "Your legal documents are strictly confidential. We do not use your contracts to train our models unless explicitly opted-in by the enterprise administrator.",
+    "SEC2_DESC": "We do not use your contracts to train AI models.",
     "SEC3_TITLE": "3. THIRD-PARTY SHARING",
-    "SEC3_DESC": "We do not sell, rent, or trade your personal or corporate data to third parties. Our infrastructure operates on secure, isolated instances.",
-    "SEC4_TITLE": "4. COMPLIANCE",
-    "SEC4_DESC": "Our platform adheres to GDPR, CCPA, and SOC 2 Type II standards to ensure maximum security and privacy."
+    "SEC3_DESC": "We do not sell, rent or trade your data. To analyze a contract, we send its text to Google Gemini using the API key you provide.",
+    "SEC4_TITLE": "4. YOUR GEMINI ACCOUNT",
+    "SEC4_DESC": "Google's terms for your Gemini key decide how Google handles the text. Google asks users not to send confidential information to its unpaid services, so use a paid key for confidential contracts."
   },
   "TERMS_PAGE": {
     "TITLE": "TERMS OF SERVICE",
@@ -324,6 +336,10 @@
     "NEW_AUDIT": "New Audit",
     "EMPTY_TITLE": "No Contracts Found",
     "EMPTY_DESC": "You haven't audited any contracts yet.",
-    "RISK": "Risk"
+    "STATUS": {
+      "Completed": "Completed",
+      "Failed": "Failed",
+      "NoReport": "No report"
+    }
   }
 }

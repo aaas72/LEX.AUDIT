@@ -5,6 +5,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using LexAudit.Domain.Entities;
 using LexAudit.Domain.Enums;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using LexAudit.Application.Audit.Pipeline;
 using LexAudit.Application.Interfaces;
@@ -24,8 +25,9 @@ public class AuditOrchestrator
     private readonly Stage7_GroundingVerifier _verifier;
     private readonly Stage8_ReportAssembler _assembler;
     private readonly IAuditProgressNotifier _notifier;
+    private readonly ILogger<AuditOrchestrator> _logger;
 
-    public AuditOrchestrator(IPdfExtractor pdfExtractor, IGeminiProvider geminiProvider, IAuditProgressNotifier notifier, IOptions<AuditPromptsOptions> options)
+    public AuditOrchestrator(IPdfExtractor pdfExtractor, IGeminiProvider geminiProvider, IAuditProgressNotifier notifier, IOptions<AuditPromptsOptions> options, ILogger<AuditOrchestrator> logger)
     {
         _gatekeeper = new Stage0_GatekeeperValidator(pdfExtractor, geminiProvider);
         _extractor = new Stage1_StructuralExtractor(pdfExtractor);
@@ -37,6 +39,7 @@ public class AuditOrchestrator
         _verifier = new Stage7_GroundingVerifier();
         _assembler = new Stage8_ReportAssembler(geminiProvider);
         _notifier = notifier;
+        _logger = logger;
     }
 
     public async Task<AuditReport> RunAuditAsync(Contract contract, Stream fileStream, string targetLanguage, CancellationToken ct)
@@ -52,7 +55,7 @@ public class AuditOrchestrator
         try
         {
             await _notifier.NotifyStageCompleteAsync(contractIdStr, "Starting Stage 0: Gatekeeper", 5, ct);
-            var (isValid, errorMsg) = await _gatekeeper.ValidateAsync(contract, fileStream, ct);
+            var (isValid, errorMsg) = await _gatekeeper.ValidateAsync(contract, fileStream, targetLanguage, ct);
             if (!isValid)
             {
                 report.Status = AuditStatus.Failed;
@@ -74,7 +77,7 @@ public class AuditOrchestrator
             
             report.Status = AuditStatus.Analyzing;
             await _notifier.NotifyStageCompleteAsync(contractIdStr, "Stage 4: Risk Auditor", 55, ct);
-            await _auditor.AuditRisksAsync(findings, contract.UserPartyRole, ct);
+            await _auditor.AuditRisksAsync(findings, contract.UserPartyRole, ct, targetLanguage);
             
             var apiKey = contract.User?.GeminiApiKey ?? string.Empty;
 
@@ -102,8 +105,9 @@ public class AuditOrchestrator
         catch (Exception ex)
         {
             report.Status = AuditStatus.Failed;
-            report.ErrorMessage = ex.Message;
-            await _notifier.NotifyErrorAsync(contractIdStr, "Unexpected Error: " + ex.Message, ct);
+            report.ErrorMessage = "AUDIT.UPLOAD.ERROR_ANALYSIS";
+            _logger.LogError(ex, "Audit of contract {ContractId} failed", contract.Id);
+            await _notifier.NotifyErrorAsync(contractIdStr, report.ErrorMessage, CancellationToken.None);
         }
 
         return report;

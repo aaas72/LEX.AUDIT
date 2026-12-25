@@ -3,7 +3,6 @@ using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Linq;
-using System.Text.Json;
 using LexAudit.Domain.Entities;
 using LexAudit.Application.Interfaces;
 
@@ -20,20 +19,20 @@ public class Stage0_GatekeeperValidator
         _geminiProvider = geminiProvider;
     }
 
-    public async Task<(bool isValid, string errorMessage)> ValidateAsync(Contract contract, Stream fileStream, CancellationToken ct)
+    public async Task<(bool isValid, string errorMessage)> ValidateAsync(Contract contract, Stream fileStream, string language, CancellationToken ct)
     {
         // 1. Check Heuristics (Size and Text)
         var (isText, pageCount) = _pdfExtractor.ExtractHeuristics(fileStream);
         if (pageCount == 0)
         {
-            return (false, "الملف المرفق فارغ أو معطوب.");
+            return (false, "AUDIT.UPLOAD.ERROR_UNREADABLE");
         }
         
         contract.PageCount = pageCount; // Update entity count
 
         if (!isText)
         {
-            return (false, "الملف عبارة عن صورة أو مستند ممسوح ضوئياً غير قابل للقراءة. الرجاء رفع عقد نصي.");
+            return (false, "AUDIT.UPLOAD.ERROR_SCANNED");
         }
 
         // 2. Quota Check Removed (BYOK)
@@ -45,7 +44,7 @@ public class Stage0_GatekeeperValidator
         
         if (string.IsNullOrWhiteSpace(sampleText))
         {
-             return (false, "لم يتم العثور على أي نصوص في الصفحات الأولى من هذا الملف.");
+             return (false, "AUDIT.UPLOAD.ERROR_SCANNED");
         }
 
         var systemPrompt = @"You are a strict Gatekeeper for a legal contract auditing system.
@@ -54,30 +53,18 @@ If the text is obviously a cooking recipe, a casual letter, a random article, or
 Respond STRICTLY in JSON format:
 {
   ""isContract"": true or false,
-  ""reason"": ""If false, explain in Arabic why this document is rejected. If true, leave empty.""
+  ""reason"": ""If false, explain in {0} why this document is rejected. If true, leave empty.""
 }";
 
         var apiKey = contract.User?.GeminiApiKey ?? string.Empty;
-        var response = await _geminiProvider.GenerateContentAsync(systemPrompt, sampleText, apiKey, ct);
+        var response = await _geminiProvider.GenerateContentAsync(
+            PromptTemplate.Fill(systemPrompt, AuditLanguage.PromptName(language)), sampleText, apiKey, ct);
         
-        try 
+        // An unreadable answer must not block a legitimate contract
+        var result = ModelJson.Parse<GatekeeperResult>(response);
+        if (result is { IsContract: false })
         {
-            // Clean up potential markdown formatting from Gemini
-            var jsonStr = response.Trim();
-            if (jsonStr.StartsWith("```json")) jsonStr = jsonStr.Substring(7);
-            if (jsonStr.StartsWith("```")) jsonStr = jsonStr.Substring(3);
-            if (jsonStr.EndsWith("```")) jsonStr = jsonStr.Substring(0, jsonStr.Length - 3);
-            
-            var result = JsonSerializer.Deserialize<GatekeeperResult>(jsonStr, new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
-            
-            if (result != null && !result.IsContract)
-            {
-                return (false, result.Reason ?? "تم رفض الملف لأن الذكاء الاصطناعي لم يتمكن من التعرف عليه كعقد قانوني.");
-            }
-        }
-        catch 
-        {
-            // Ignore JSON parse errors for now to not block legitimate contracts
+            return (false, string.IsNullOrWhiteSpace(result.Reason) ? "AUDIT.UPLOAD.ERROR_NOT_CONTRACT" : result.Reason);
         }
 
         return (true, string.Empty);

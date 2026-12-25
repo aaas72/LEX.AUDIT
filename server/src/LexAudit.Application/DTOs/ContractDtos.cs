@@ -1,5 +1,9 @@
 using System;
-using LexAudit.Domain.Enums;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text.Json;
+using LexAudit.Domain.Entities;
+using LexAudit.Domain.ValueObjects;
 
 namespace LexAudit.Application.DTOs;
 
@@ -9,8 +13,9 @@ public class ContractSummaryDto
     public string FileName { get; set; } = string.Empty;
     public DateTime UploadedAt { get; set; }
     public string Status { get; set; } = string.Empty;
-    public string RiskLevel { get; set; } = string.Empty;
-    public int OverallRiskScore { get; set; }
+    /// <summary>Null until an audit completes.</summary>
+    public string? RiskLevel { get; set; }
+    public int? OverallRiskScore { get; set; }
 }
 
 public class ContractDetailDto
@@ -18,16 +23,62 @@ public class ContractDetailDto
     public Guid Id { get; set; }
     public string FileName { get; set; } = string.Empty;
     public DateTime UploadedAt { get; set; }
-    public UserRole UserPartyRole { get; set; }
+    public string UserPartyRole { get; set; } = string.Empty;
     public AuditReportDto? Report { get; set; }
 }
 
 public class AuditReportDto
 {
     public Guid Id { get; set; }
-    public AuditStatus Status { get; set; }
-    public RiskLevel RiskClassification { get; set; }
+    public string Language { get; set; } = string.Empty;
+    public string Status { get; set; } = string.Empty;
+    public string ErrorMessage { get; set; } = string.Empty;
+    public int AnalyzedClauses { get; set; }
+    public int FlaggedFindings { get; set; }
     public int OverallRiskScore { get; set; }
+    public string RiskClassification { get; set; } = string.Empty;
     public string ExecutiveSummary { get; set; } = string.Empty;
-    public object Findings { get; set; } = new(); // Simplification for now
+    public List<AuditFindingDto> Findings { get; set; } = new();
+
+    public static AuditReportDto From(AuditReport report) => new()
+    {
+        Id = report.Id,
+        Language = report.Language,
+        Status = report.Status.ToString(),
+        ErrorMessage = report.ErrorMessage,
+        AnalyzedClauses = report.AnalyzedClauses,
+        FlaggedFindings = report.FlaggedFindings,
+        OverallRiskScore = report.OverallRiskScore,
+        RiskClassification = report.RiskClassification.ToString(),
+        ExecutiveSummary = report.ExecutiveSummary,
+        Findings = report.Findings
+            .OrderByDescending(f => f.RiskLevel)
+            .ThenBy(f => f.ClauseId, StringComparer.Ordinal)
+            .Select(AuditFindingDto.From)
+            .ToList()
+    };
+}
+
+public class AuditFindingDto
+{
+    public Guid Id { get; set; }
+    public string ClauseId { get; set; } = string.Empty;
+    public string VerbatimQuote { get; set; } = string.Empty;
+    public string RiskTitle { get; set; } = string.Empty;
+    public string RiskLevel { get; set; } = string.Empty;
+    public string ReasoningText { get; set; } = string.Empty;
+    public string WorstCaseScenario { get; set; } = string.Empty;
+    public List<RedlineAlternative> Alternatives { get; set; } = new();
+
+    public static AuditFindingDto From(AuditFinding finding) => new()
+    {
+        Id = finding.Id,
+        ClauseId = finding.ClauseId,
+        VerbatimQuote = finding.VerbatimQuote,
+        RiskTitle = finding.RiskTitle,
+        RiskLevel = finding.RiskLevel.ToString(),
+        ReasoningText = finding.ReasoningText,
+        WorstCaseScenario = finding.WorstCaseScenario,
+        Alternatives = JsonSerializer.Deserialize<List<RedlineAlternative>>(finding.AlternativesJson) ?? new()
+    };
 }
